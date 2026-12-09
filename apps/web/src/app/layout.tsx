@@ -1,0 +1,56 @@
+import type { Metadata } from "next";
+import { Inter, Unbounded } from "next/font/google";
+import "./globals.css";
+import { site } from "@/lib/site";
+import { CartProvider } from "@/components/cart/cart-provider";
+import { CartDrawer } from "@/components/cart/cart-drawer";
+import { SiteHeader } from "@/components/layout/site-header";
+import { SiteFooter } from "@/components/layout/site-footer";
+
+const inter = Inter({
+  variable: "--font-inter",
+  subsets: ["latin", "cyrillic"],
+  display: "swap",
+});
+
+const unbounded = Unbounded({
+  variable: "--font-unbounded",
+  subsets: ["latin", "cyrillic"],
+  weight: ["400", "500", "700", "900"],
+  display: "swap",
+});
+
+export const metadata: Metadata = {
+  metadataBase: new URL("https://nomadproject.mn"),
+  title: {
+    default: `${site.fullName} — ${site.tagline}`,
+    template: `%s | ${site.name}`,
+  },
+  description: site.description,
+  openGraph: {
+    type: "website",
+    locale: "en_US",
+    siteName: site.fullName,
+    title: site.fullName,
+    description: site.description,
+  },
+};
+
+export default function RootLayout({ children }: LayoutProps<"/">) {
+  return (
+    <html
+      lang="en"
+      data-scroll-behavior="smooth"
+      className={`${inter.variable} ${unbounded.variable} h-full`}
+    >
+      <body className="flex min-h-full flex-col">
+        <CartProvider>
+          <SiteHeader />
+          <main className="flex-1">{children}</main>
+          <SiteFooter />
+          <CartDrawer />
+        </CartProvider>
+      </body>
+    </html>
+  );
+}

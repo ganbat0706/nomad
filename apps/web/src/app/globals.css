@@ -1,0 +1,99 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------
+   NOMAD дизайн систем
+   Монохром editorial streetwear. Бүх өнгө энд токен болж тодорхойлогдоно —
+   компонент дотор hex бичихгүй.
+   ------------------------------------------------------------------ */
+
+@theme {
+  /* Өнгө */
+  --color-ink: #0d0d0d;
+  --color-ink-soft: #2b2a28;
+  --color-bone: #f6f3ee;
+  --color-paper: #ffffff;
+  --color-muted: #7a756c;
+  --color-line: #e3ded5;
+  --color-line-strong: #c9c2b5;
+  --color-accent: #d9452c;
+  --color-accent-soft: #f6e4e0;
+  --color-success: #2f6b4f;
+
+  /* Фонт */
+  --font-display: var(--font-unbounded), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  /* Хөдөлгөөн */
+  --ease-out-soft: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Хэмжээ */
+  --spacing-gutter: 1.25rem;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-line);
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-bone);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+  }
+
+  /* Фокусын тойрог — гар утсанд харагдахгүй, клавиатурт тод */
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background-color: var(--color-ink);
+    color: var(--color-bone);
+  }
+}
+
+@layer components {
+  /* Хуудасны стандарт хажуугийн зай. Бүх хэсэг үүнийг ашиглана. */
+  .container-page {
+    width: 100%;
+    margin-inline: auto;
+    max-width: 90rem;
+    padding-inline: 1.25rem;
+  }
+  @media (min-width: 768px) {
+    .container-page {
+      padding-inline: 2rem;
+    }
+  }
+  @media (min-width: 1280px) {
+    .container-page {
+      padding-inline: 3rem;
+    }
+  }
+
+  /* Жижиг том үсэгтэй шошго — ангилал, нэр томьёонд */
+  .eyebrow {
+    font-size: 0.6875rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+}
+
+/* Хөдөлгөөн багасгах тохиргоотой хэрэглэгчид бүх анимацийг зогсооно */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
