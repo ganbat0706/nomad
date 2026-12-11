@@ -2,197 +2,103 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
 import { AnimatePresence, motion, type Variants } from "motion/react";
-import { getProducts } from "@/lib/catalog";
-import type { Category } from "@/lib/types";
-import { cn } from "@/lib/cn";
+import { getCategoryBySlug } from "@/lib/catalog";
+import type { MenuGroup } from "@/lib/navigation";
 import { EASE_OUT_SOFT } from "./use-overlay";
 
 interface MegaMenuProps {
   id: string;
   open: boolean;
-  categories: Category[];
+  group: MenuGroup | null;
   /** Холбоос дарахад цэсийг хаана */
   onNavigate: () => void;
 }
 
-interface MenuLink {
-  href: string;
-  label: string;
-  red?: boolean;
-}
-
-const HELP_LINKS: MenuLink[] = [
-  { href: "/shipping-returns", label: "Shipping & Returns" },
-  { href: "/tracking", label: "Track Order" },
-  { href: "/stores", label: "Stores" },
-  { href: "/faq", label: "FAQ" },
-];
-
-interface Highlight {
-  category: Category;
-  /** Зураг дээрх жижиг шошго */
-  tag: string;
-  red?: boolean;
-}
-
-/** Зураг гаргах ангилалууд болон тэдний шошго. Олдохгүй бол эхний хоёр */
-const HIGHLIGHT_SLUGS: (Omit<Highlight, "category"> & { slug: string })[] = [
-  { slug: "new-arrivals", tag: "New" },
-  { slug: "sale", tag: "Sale", red: true },
-];
-
 /** Багана, зургууд ээлжлэн гарч ирнэ — нэг дор биш */
 const gridVariants: Variants = {
   hidden: {},
-  show: { transition: { staggerChildren: 0.05, delayChildren: 0.06 } },
+  show: { transition: { staggerChildren: 0.05, delayChildren: 0.04 } },
 };
 
 const columnVariants: Variants = {
   hidden: { opacity: 0, y: 10 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.5, ease: EASE_OUT_SOFT } },
+  show: { opacity: 1, y: 0, transition: { duration: 0.45, ease: EASE_OUT_SOFT } },
 };
 
-function MenuColumn({
-  title,
-  links,
-  onNavigate,
-}: {
-  title: string;
-  links: MenuLink[];
-  onNavigate: () => void;
-}) {
-  return (
-    <motion.div variants={columnVariants}>
-      <p className="eyebrow border-b border-line pb-3 text-muted">{title}</p>
-      <ul className="mt-4 space-y-1">
-        {links.map((link) => (
-          <li key={link.href}>
-            <Link
-              href={link.href}
-              onClick={onNavigate}
-              className={cn(
-                "group/link inline-flex items-center gap-2 py-1 text-[15px] leading-snug transition-colors duration-300",
-                link.red ? "text-red" : "text-ink hover:text-muted",
-              )}
-            >
-              <span
-                className={cn(
-                  "relative after:absolute after:inset-x-0 after:-bottom-px after:h-px after:origin-right after:scale-x-0",
-                  "after:bg-current after:transition-transform after:duration-500 after:ease-[var(--ease-out-soft)]",
-                  "group-hover/link:after:origin-left group-hover/link:after:scale-x-100",
-                )}
-              >
-                {link.label}
-              </span>
-            </Link>
-          </li>
-        ))}
-      </ul>
-    </motion.div>
-  );
-}
-
-function HighlightCard({
-  category,
-  tag,
-  red,
-  onNavigate,
-}: Highlight & { onNavigate: () => void }) {
-  const count = getProducts({ category: category.slug }).length;
-  return (
-    <motion.div variants={columnVariants}>
-      <Link
-        href={`/collections/${category.slug}`}
-        onClick={onNavigate}
-        className="group block"
-      >
-        <span className="relative block aspect-[4/5] overflow-hidden bg-line">
-          <Image
-            src={category.image}
-            alt=""
-            fill
-            sizes="(min-width: 1280px) 20vw, 24vw"
-            className="object-cover transition-transform duration-700 ease-[var(--ease-out-soft)] group-hover:scale-[1.04]"
-          />
-          <span
-            className={cn(
-              "eyebrow absolute left-3 top-3 px-2 py-1 leading-none",
-              red ? "bg-red text-white" : "bg-ivory text-ink",
-            )}
-          >
-            {tag}
-          </span>
-        </span>
-        <span className="mt-3 flex items-start justify-between gap-3">
-          <span className="min-w-0">
-            <span className="font-display block text-sm font-bold leading-tight tracking-tight">
-              {category.name}
-            </span>
-            <span className="mt-1 block text-xs text-muted">{count} {count === 1 ? "item" : "items"}</span>
-          </span>
-          <ArrowUpRight
-            className="mt-0.5 h-4 w-4 shrink-0 text-ink transition-transform duration-500 ease-[var(--ease-out-soft)] group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-            strokeWidth={1.5}
-            aria-hidden="true"
-          />
-        </span>
-      </Link>
-    </motion.div>
-  );
-}
-
-/** Desktop-ийн бүтэн өргөнтэй цэс. Нээх/хаахыг толгой хэсэг удирдана */
-export function MegaMenu({ id, open, categories, onNavigate }: MegaMenuProps) {
-  const shopLinks: MenuLink[] = categories
-    .filter((c) => c.group === "shop")
-    .map((c) => ({ href: `/collections/${c.slug}`, label: c.name }));
-  shopLinks.push({ href: "/collections", label: "All products" });
-
-  const collectionLinks: MenuLink[] = categories
-    .filter((c) => c.group === "collection")
-    .map((c) => ({ href: `/collections/${c.slug}`, label: c.name, red: c.slug === "sale" }));
-
-  const highlights: Highlight[] = [];
-  for (const { slug, tag, red } of HIGHLIGHT_SLUGS) {
-    const category = categories.find((c) => c.slug === slug);
-    if (category) highlights.push({ category, tag, red });
-  }
-  const featured: Highlight[] =
-    highlights.length === HIGHLIGHT_SLUGS.length
-      ? highlights
-      : categories.slice(0, 2).map((category) => ({ category, tag: "Collection" }));
+/**
+ * Desktop-ийн бүтэн өргөнтэй цэс. Brandbook: ivory дэвсгэр, доод талдаа
+ * 6px улаан хил. Нээх/хаахыг толгой хэсэг удирдана.
+ */
+export function MegaMenu({ id, open, group, onNavigate }: MegaMenuProps) {
+  const promos = (group?.promoSlugs ?? [])
+    .map((slug) => getCategoryBySlug(slug))
+    .filter((category) => category !== undefined);
 
   return (
     <AnimatePresence>
-      {open && (
+      {open && group && (
         <motion.nav
           id={id}
-          key="mega-menu"
-          aria-label="Shop menu"
-          className="absolute inset-x-0 top-full hidden border-b border-line bg-ivory md:block"
+          key={group.id}
+          aria-label={`${group.label} menu`}
+          className="absolute inset-x-0 top-full hidden border-b-[6px] border-red bg-ivory text-ink lg:block"
           initial={{ opacity: 0, y: -6 }}
-          animate={{ opacity: 1, y: 0, transition: { duration: 0.45, ease: EASE_OUT_SOFT } }}
-          exit={{ opacity: 0, y: -4, transition: { duration: 0.25, ease: "easeOut" } }}
+          animate={{ opacity: 1, y: 0, transition: { duration: 0.4, ease: EASE_OUT_SOFT } }}
+          exit={{ opacity: 0, y: -4, transition: { duration: 0.2, ease: "easeOut" } }}
         >
           <motion.div
-            className="container-page grid grid-cols-12 gap-8 py-10 lg:gap-12 lg:py-12"
+            className="container-page grid grid-cols-4 gap-8 pb-10 pt-8"
             variants={gridVariants}
             initial="hidden"
             animate="show"
           >
-            <div className="col-span-7 grid grid-cols-3 gap-8 lg:col-span-6">
-              <MenuColumn title="Shop" links={shopLinks} onNavigate={onNavigate} />
-              <MenuColumn title="Collections" links={collectionLinks} onNavigate={onNavigate} />
-              <MenuColumn title="Help" links={HELP_LINKS} onNavigate={onNavigate} />
-            </div>
+            {group.columns.map((column) => (
+              <motion.div key={column.title} variants={columnVariants}>
+                <p className="eyebrow mb-3">{column.title}</p>
+                <ul className="space-y-2 text-[15px]">
+                  {column.links.map((link) => (
+                    <li key={`${link.href}-${link.label}`}>
+                      <Link
+                        href={link.href}
+                        onClick={onNavigate}
+                        className="inline-flex items-center gap-2 py-0.5 transition-colors duration-300 hover:text-red"
+                      >
+                        {link.label}
+                        {link.tag && (
+                          <span className="rounded-full bg-red px-1.5 py-0.5 text-[11px] font-bold leading-none text-ivory">
+                            {link.tag}
+                          </span>
+                        )}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </motion.div>
+            ))}
 
-            <div className="col-span-5 grid grid-cols-2 gap-5 lg:col-span-6 lg:gap-6">
-              {featured.map((item) => (
-                <HighlightCard key={item.category.id} {...item} onNavigate={onNavigate} />
-              ))}
-            </div>
+            {promos.map((category) => (
+              <motion.div key={category.id} variants={columnVariants}>
+                <Link
+                  href={`/collections/${category.slug}`}
+                  onClick={onNavigate}
+                  className="group block"
+                >
+                  <span className="relative block aspect-[4/5] overflow-hidden bg-blush">
+                    <Image
+                      src={category.image}
+                      alt=""
+                      fill
+                      sizes="(min-width: 1280px) 20vw, 24vw"
+                      className="object-cover transition-transform duration-700 ease-[var(--ease-out-soft)] group-hover:scale-[1.04]"
+                    />
+                  </span>
+                  <span className="eyebrow mt-3 block transition-colors duration-300 group-hover:text-red">
+                    {category.name}
+                  </span>
+                </Link>
+              </motion.div>
+            ))}
           </motion.div>
         </motion.nav>
       )}
