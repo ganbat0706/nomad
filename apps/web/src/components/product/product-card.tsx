@@ -84,17 +84,17 @@ export function ProductCard({
         {!soldOut && <CardQuickAdd product={product} />}
       </div>
 
-      <div className="mt-2.5 flex flex-wrap items-baseline justify-between gap-x-2.5 gap-y-1">
-        <p className="text-sm font-medium uppercase underline underline-offset-4 tabular-nums">
-          {onSale && product.compareAtPrice && (
-            <s className="mr-1.5 font-normal normal-case text-muted no-underline line-through">
-              {formatPrice(product.compareAtPrice)}
-            </s>
-          )}
-          <span className={cn(onSale && "text-red")}>{formatPrice(product.price)}</span>
-        </p>
-        <p className="truncate text-xs text-muted">{product.subtitle}</p>
-      </div>
+      {/* Mockup-д картан дээр үнэ байхгүй — дэлгүүрт үнэгүй жагсаалт утгагүй
+          тул үлдээв. Зөвхөн үнэ: дэд гарчиг хажууд нь байвал хөрш картынхтай
+          холилдож, үнэ алга мэт уншигддаг байв. */}
+      <p className="mt-2.5 px-0.5 text-sm font-medium uppercase underline underline-offset-4 tabular-nums">
+        {onSale && product.compareAtPrice && (
+          <s className="mr-1.5 font-normal normal-case text-muted no-underline line-through">
+            {formatPrice(product.compareAtPrice)}
+          </s>
+        )}
+        <span className={cn(onSale && "text-red")}>{formatPrice(product.price)}</span>
+      </p>
     </article>
   );
 }
