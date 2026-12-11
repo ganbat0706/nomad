@@ -1,0 +1,6159 @@
+{
+  "generatedFrom": "apps/web/src/lib/catalog.ts",
+  "categories": [
+    {
+      "slug": "new-arrivals",
+      "name": "New Arrivals",
+      "description": "The latest drops of the season. Updated weekly.",
+      "image": "https://images.unsplash.com/photo-1523381210434-271e8be1f52b?auto=format&fit=crop&w=1200&q=80",
+      "sortOrder": 1
+    },
+    {
+      "slug": "hoodies",
+      "name": "Hoodies & Sweatshirts",
+      "description": "Heavyweight cotton, relaxed fit. Your everyday base layer.",
+      "image": "https://images.unsplash.com/photo-1588117305388-c2631a279f82?auto=format&fit=crop&w=1200&q=80",
+      "sortOrder": 2
+    },
+    {
+      "slug": "t-shirts",
+      "name": "T-Shirts",
+      "description": "240 gsm cotton that holds its shape wash after wash.",
+      "image": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=1200&q=80",
+      "sortOrder": 3
+    },
+    {
+      "slug": "outerwear",
+      "name": "Outerwear",
+      "description": "Jackets and coats built for the Mongolian winter.",
+      "image": "https://images.unsplash.com/photo-1551488831-00ddcb6c6bd3?auto=format&fit=crop&w=1200&q=80",
+      "sortOrder": 4
+    },
+    {
+      "slug": "knitwear",
+      "name": "Knitwear",
+      "description": "Mongolian cashmere and merino wool knits.",
+      "image": "https://images.unsplash.com/photo-1503341504253-dff4815485f1?auto=format&fit=crop&w=1200&q=80",
+      "sortOrder": 5
+    },
+    {
+      "slug": "pants",
+      "name": "Pants",
+      "description": "Cargo, denim, sweats — all cut wide.",
+      "image": "https://images.unsplash.com/photo-1551232864-3f0890e580d9?auto=format&fit=crop&w=1200&q=80",
+      "sortOrder": 6
+    },
+    {
+      "slug": "accessories",
+      "name": "Accessories",
+      "description": "Caps, bags, socks — the finishing details.",
+      "image": "https://images.unsplash.com/photo-1611312449408-fcece27cdbb7?auto=format&fit=crop&w=1200&q=80",
+      "sortOrder": 7
+    },
+    {
+      "slug": "sale",
+      "name": "Sale",
+      "description": "Limited quantities. Once it's gone, it's gone.",
+      "image": "https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1200&q=80",
+      "sortOrder": 8
+    }
+  ],
+  "products": [
+    {
+      "slug": "redline-heavyweight-hoodie",
+      "name": "REDLINE Heavyweight Hoodie",
+      "subtitle": "480 gsm cotton",
+      "description": "An oversized hoodie cut from heavyweight 480 gsm cotton. Drop-shoulder seams, a double-layered hood, and a clean build with no metal hardware. Pre-washed so it keeps its shape after the first wash.",
+      "details": [
+        "100% combed cotton, 480 gsm",
+        "Drop-shoulder relaxed cut",
+        "Double-layered hood, cotton drawcord",
+        "Pre-washed — no shrinkage",
+        "Machine wash cold (30°C) with like colors"
+      ],
+      "categorySlug": "hoodies",
+      "price": 289000,
+      "compareAtPrice": 0,
+      "isFeatured": true,
+      "images": [
+        "https://images.unsplash.com/photo-1588117305388-c2631a279f82?auto=format&fit=crop&w=1200&q=80",
+        "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=1200&q=80",
+        "https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=1200&q=80"
+      ],
+      "colors": [
+        {
+          "name": "Black",
+          "value": "black",
+          "hex": "#111111"
+        },
+        {
+          "name": "Cream",
+          "value": "cream",
+          "hex": "#E3D9C6"
+        },
+        {
+          "name": "Olive",
+          "value": "olive",
+          "hex": "#5A5F3D"
+        }
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "variants": [
+        {
+          "sku": "HOD-001-BLA-XS",
+          "color": "black",
+          "size": "XS",
+          "price": 289000,
+          "compareAtPrice": 0,
+          "stock": 3
+        },
+        {
+          "sku": "HOD-001-BLA-S",
+          "color": "black",
+          "size": "S",
+          "price": 289000,
+          "compareAtPrice": 0,
+          "stock": 8
+        },
+        {
+          "sku": "HOD-001-BLA-M",
+          "color": "black",
+          "size": "M",
+          "price": 289000,
+          "compareAtPrice": 0,
+          "stock": 13
+        },
+        {
+          "sku": "HOD-001-BLA-L",
+          "color": "black",
+          "size": "L",
+          "price": 289000,
+          "compareAtPrice": 0,
+          "stock": 6
+        },
+        {
+          "sku": "HOD-001-BLA-XL",
+          "color": "black",
+          "size": "XL",
+          "price": 289000,
+          "compareAtPrice": 0,
+          "stock": 11
+        },
+        {
+          "sku": "HOD-001-BLA-XXL",
+          "color": "black",
+          "size": "XXL",
+          "price": 289000,
+          "compareAtPrice": 0,
+          "stock": 4
+        },
+        {
+          "sku": "HOD-001-CRE-XS",
+          "color": "cream",
+          "size": "XS",
+          "price": 289000,
+          "compareAtPrice": 0,
+          "stock": 10
+        },
+        {
+          "sku": "HOD-001-CRE-S",
+          "color": "cream",
+          "size": "S",
+          "price": 289000,
+          "compareAtPrice": 0,
+          "stock": 3
+        },
+        {
+          "sku": "HOD-001-CRE-M",
+          "color": "cream",
+          "size": "M",
+          "price": 289000,
+          "compareAtPrice": 0,
+          "stock": 8
+        },
+        {
+          "sku": "HOD-001-CRE-L",
+          "color": "cream",
+          "size": "L",
+          "price": 289000,
+          "compareAtPrice": 0,
+          "stock": 13
+        },
+        {
+          "sku": "HOD-001-CRE-XL",
+          "color": "cream",
+          "size": "XL",
+          "price": 289000,
+          "compareAtPrice": 0,
+          "stock": 6
+        },
+        {
+          "sku": "HOD-001-CRE-XXL",
+          "color": "cream",
+          "size": "XXL",
+          "price": 289000,
+          "compareAtPrice": 0,
+          "stock": 0
+        },
+        {
+          "sku": "HOD-001-OLI-XS",
+          "color": "olive",
+          "size": "XS",
+          "price": 289000,
+          "compareAtPrice": 0,
+          "stock": 0
+        },
+        {
+          "sku": "HOD-001-OLI-S",
+          "color": "olive",
+          "size": "S",
+          "price": 289000,
+          "compareAtPrice": 0,
+          "stock": 10
+        },
+        {
+          "sku": "HOD-001-OLI-M",
+          "color": "olive",
+          "size": "M",
+          "price": 289000,
+          "compareAtPrice": 0,
+          "stock": 3
+        },
+        {
+          "sku": "HOD-001-OLI-L",
+          "color": "olive",
+          "size": "L",
+          "price": 289000,
+          "compareAtPrice": 0,
+          "stock": 8
+        },
+        {
+          "sku": "HOD-001-OLI-XL",
+          "color": "olive",
+          "size": "XL",
+          "price": 289000,
+          "compareAtPrice": 0,
+          "stock": 13
+        },
+        {
+          "sku": "HOD-001-OLI-XXL",
+          "color": "olive",
+          "size": "XXL",
+          "price": 289000,
+          "compareAtPrice": 0,
+          "stock": 6
+        }
+      ]
+    },
+    {
+      "slug": "steppe-zip-hoodie",
+      "name": "Steppe Zip Hoodie",
+      "subtitle": "Full zip, fleece-lined",
+      "description": "A full-zip hoodie with a soft fleece lining — wear it solo on cool autumn days or layer it up through winter. YKK zipper, hidden side pockets.",
+      "details": [
+        "80% cotton, 20% polyester",
+        "YKK metal zipper",
+        "Brushed fleece lining",
+        "Hidden side pockets"
+      ],
+      "categorySlug": "hoodies",
+      "price": 319000,
+      "compareAtPrice": 379000,
+      "isFeatured": true,
+      "images": [
+        "https://images.unsplash.com/photo-1593030761757-71fae45fa0e7?auto=format&fit=crop&w=1200&q=80",
+        "https://images.unsplash.com/photo-1626497764746-6dc36546b388?auto=format&fit=crop&w=1200&q=80"
+      ],
+      "colors": [
+        {
+          "name": "Black",
+          "value": "black",
+          "hex": "#111111"
+        },
+        {
+          "name": "Grey",
+          "value": "grey",
+          "hex": "#8A8A8A"
+        },
+        {
+          "name": "Navy",
+          "value": "navy",
+          "hex": "#1F2A44"
+        }
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "variants": [
+        {
+          "sku": "HOD-002-BLA-XS",
+          "color": "black",
+          "size": "XS",
+          "price": 319000,
+          "compareAtPrice": 379000,
+          "stock": 3
+        },
+        {
+          "sku": "HOD-002-BLA-S",
+          "color": "black",
+          "size": "S",
+          "price": 319000,
+          "compareAtPrice": 379000,
+          "stock": 8
+        },
+        {
+          "sku": "HOD-002-BLA-M",
+          "color": "black",
+          "size": "M",
+          "price": 319000,
+          "compareAtPrice": 379000,
+          "stock": 13
+        },
+        {
+          "sku": "HOD-002-BLA-L",
+          "color": "black",
+          "size": "L",
+          "price": 319000,
+          "compareAtPrice": 379000,
+          "stock": 6
+        },
+        {
+          "sku": "HOD-002-BLA-XL",
+          "color": "black",
+          "size": "XL",
+          "price": 319000,
+          "compareAtPrice": 379000,
+          "stock": 11
+        },
+        {
+          "sku": "HOD-002-BLA-XXL",
+          "color": "black",
+          "size": "XXL",
+          "price": 319000,
+          "compareAtPrice": 379000,
+          "stock": 4
+        },
+        {
+          "sku": "HOD-002-GRE-XS",
+          "color": "grey",
+          "size": "XS",
+          "price": 319000,
+          "compareAtPrice": 379000,
+          "stock": 10
+        },
+        {
+          "sku": "HOD-002-GRE-S",
+          "color": "grey",
+          "size": "S",
+          "price": 319000,
+          "compareAtPrice": 379000,
+          "stock": 3
+        },
+        {
+          "sku": "HOD-002-GRE-M",
+          "color": "grey",
+          "size": "M",
+          "price": 319000,
+          "compareAtPrice": 379000,
+          "stock": 8
+        },
+        {
+          "sku": "HOD-002-GRE-L",
+          "color": "grey",
+          "size": "L",
+          "price": 319000,
+          "compareAtPrice": 379000,
+          "stock": 13
+        },
+        {
+          "sku": "HOD-002-GRE-XL",
+          "color": "grey",
+          "size": "XL",
+          "price": 319000,
+          "compareAtPrice": 379000,
+          "stock": 6
+        },
+        {
+          "sku": "HOD-002-GRE-XXL",
+          "color": "grey",
+          "size": "XXL",
+          "price": 319000,
+          "compareAtPrice": 379000,
+          "stock": 11
+        },
+        {
+          "sku": "HOD-002-NAV-XS",
+          "color": "navy",
+          "size": "XS",
+          "price": 319000,
+          "compareAtPrice": 379000,
+          "stock": 5
+        },
+        {
+          "sku": "HOD-002-NAV-S",
+          "color": "navy",
+          "size": "S",
+          "price": 319000,
+          "compareAtPrice": 379000,
+          "stock": 10
+        },
+        {
+          "sku": "HOD-002-NAV-M",
+          "color": "navy",
+          "size": "M",
+          "price": 319000,
+          "compareAtPrice": 379000,
+          "stock": 3
+        },
+        {
+          "sku": "HOD-002-NAV-L",
+          "color": "navy",
+          "size": "L",
+          "price": 319000,
+          "compareAtPrice": 379000,
+          "stock": 8
+        },
+        {
+          "sku": "HOD-002-NAV-XL",
+          "color": "navy",
+          "size": "XL",
+          "price": 319000,
+          "compareAtPrice": 379000,
+          "stock": 13
+        },
+        {
+          "sku": "HOD-002-NAV-XXL",
+          "color": "navy",
+          "size": "XXL",
+          "price": 319000,
+          "compareAtPrice": 379000,
+          "stock": 6
+        }
+      ]
+    },
+    {
+      "slug": "arc-crewneck-sweatshirt",
+      "name": "Arc Crewneck Sweatshirt",
+      "subtitle": "Crewneck sweatshirt",
+      "description": "A classic crewneck sweatshirt. Embroidered logo on the chest, woven label at the side seam. Ribbed collar, cuffs and hem.",
+      "details": [
+        "340 gsm French terry",
+        "Embroidered logo",
+        "Ribbed collar and cuffs"
+      ],
+      "categorySlug": "hoodies",
+      "price": 239000,
+      "compareAtPrice": 0,
+      "isFeatured": false,
+      "images": [
+        "https://images.unsplash.com/photo-1612336307429-8a898d10e223?auto=format&fit=crop&w=1200&q=80",
+        "https://images.unsplash.com/photo-1529720317453-c8da503f2051?auto=format&fit=crop&w=1200&q=80"
+      ],
+      "colors": [
+        {
+          "name": "Cream",
+          "value": "cream",
+          "hex": "#E3D9C6"
+        },
+        {
+          "name": "Grey",
+          "value": "grey",
+          "hex": "#8A8A8A"
+        },
+        {
+          "name": "Black",
+          "value": "black",
+          "hex": "#111111"
+        }
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "variants": [
+        {
+          "sku": "HOD-003-CRE-XS",
+          "color": "cream",
+          "size": "XS",
+          "price": 239000,
+          "compareAtPrice": 0,
+          "stock": 3
+        },
+        {
+          "sku": "HOD-003-CRE-S",
+          "color": "cream",
+          "size": "S",
+          "price": 239000,
+          "compareAtPrice": 0,
+          "stock": 8
+        },
+        {
+          "sku": "HOD-003-CRE-M",
+          "color": "cream",
+          "size": "M",
+          "price": 239000,
+          "compareAtPrice": 0,
+          "stock": 13
+        },
+        {
+          "sku": "HOD-003-CRE-L",
+          "color": "cream",
+          "size": "L",
+          "price": 239000,
+          "compareAtPrice": 0,
+          "stock": 6
+        },
+        {
+          "sku": "HOD-003-CRE-XL",
+          "color": "cream",
+          "size": "XL",
+          "price": 239000,
+          "compareAtPrice": 0,
+          "stock": 11
+        },
+        {
+          "sku": "HOD-003-CRE-XXL",
+          "color": "cream",
+          "size": "XXL",
+          "price": 239000,
+          "compareAtPrice": 0,
+          "stock": 4
+        },
+        {
+          "sku": "HOD-003-GRE-XS",
+          "color": "grey",
+          "size": "XS",
+          "price": 239000,
+          "compareAtPrice": 0,
+          "stock": 10
+        },
+        {
+          "sku": "HOD-003-GRE-S",
+          "color": "grey",
+          "size": "S",
+          "price": 239000,
+          "compareAtPrice": 0,
+          "stock": 3
+        },
+        {
+          "sku": "HOD-003-GRE-M",
+          "color": "grey",
+          "size": "M",
+          "price": 239000,
+          "compareAtPrice": 0,
+          "stock": 8
+        },
+        {
+          "sku": "HOD-003-GRE-L",
+          "color": "grey",
+          "size": "L",
+          "price": 239000,
+          "compareAtPrice": 0,
+          "stock": 13
+        },
+        {
+          "sku": "HOD-003-GRE-XL",
+          "color": "grey",
+          "size": "XL",
+          "price": 239000,
+          "compareAtPrice": 0,
+          "stock": 6
+        },
+        {
+          "sku": "HOD-003-GRE-XXL",
+          "color": "grey",
+          "size": "XXL",
+          "price": 239000,
+          "compareAtPrice": 0,
+          "stock": 11
+        },
+        {
+          "sku": "HOD-003-BLA-XS",
+          "color": "black",
+          "size": "XS",
+          "price": 239000,
+          "compareAtPrice": 0,
+          "stock": 5
+        },
+        {
+          "sku": "HOD-003-BLA-S",
+          "color": "black",
+          "size": "S",
+          "price": 239000,
+          "compareAtPrice": 0,
+          "stock": 10
+        },
+        {
+          "sku": "HOD-003-BLA-M",
+          "color": "black",
+          "size": "M",
+          "price": 239000,
+          "compareAtPrice": 0,
+          "stock": 3
+        },
+        {
+          "sku": "HOD-003-BLA-L",
+          "color": "black",
+          "size": "L",
+          "price": 239000,
+          "compareAtPrice": 0,
+          "stock": 8
+        },
+        {
+          "sku": "HOD-003-BLA-XL",
+          "color": "black",
+          "size": "XL",
+          "price": 239000,
+          "compareAtPrice": 0,
+          "stock": 13
+        },
+        {
+          "sku": "HOD-003-BLA-XXL",
+          "color": "black",
+          "size": "XXL",
+          "price": 239000,
+          "compareAtPrice": 0,
+          "stock": 6
+        }
+      ]
+    },
+    {
+      "slug": "essential-boxy-tee",
+      "name": "Essential Boxy Tee",
+      "subtitle": "240 gsm cotton",
+      "description": "A wide, cropped boxy tee. The reinforced collar won't stretch out. A daily essential built to be worn on repeat.",
+      "details": [
+        "100% organic cotton, 240 gsm",
+        "Boxy cut",
+        "Reinforced collar",
+        "Made in Mongolia"
+      ],
+      "categorySlug": "t-shirts",
+      "price": 129000,
+      "compareAtPrice": 0,
+      "isFeatured": true,
+      "images": [
+        "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=1200&q=80",
+        "https://images.unsplash.com/photo-1618354691373-d851c5c3a990?auto=format&fit=crop&w=1200&q=80"
+      ],
+      "colors": [
+        {
+          "name": "White",
+          "value": "white",
+          "hex": "#F4F2ED"
+        },
+        {
+          "name": "Black",
+          "value": "black",
+          "hex": "#111111"
+        },
+        {
+          "name": "Cream",
+          "value": "cream",
+          "hex": "#E3D9C6"
+        },
+        {
+          "name": "Grey",
+          "value": "grey",
+          "hex": "#8A8A8A"
+        }
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "variants": [
+        {
+          "sku": "TEE-001-WHI-XS",
+          "color": "white",
+          "size": "XS",
+          "price": 129000,
+          "compareAtPrice": 0,
+          "stock": 0
+        },
+        {
+          "sku": "TEE-001-WHI-S",
+          "color": "white",
+          "size": "S",
+          "price": 129000,
+          "compareAtPrice": 0,
+          "stock": 8
+        },
+        {
+          "sku": "TEE-001-WHI-M",
+          "color": "white",
+          "size": "M",
+          "price": 129000,
+          "compareAtPrice": 0,
+          "stock": 13
+        },
+        {
+          "sku": "TEE-001-WHI-L",
+          "color": "white",
+          "size": "L",
+          "price": 129000,
+          "compareAtPrice": 0,
+          "stock": 6
+        },
+        {
+          "sku": "TEE-001-WHI-XL",
+          "color": "white",
+          "size": "XL",
+          "price": 129000,
+          "compareAtPrice": 0,
+          "stock": 11
+        },
+        {
+          "sku": "TEE-001-WHI-XXL",
+          "color": "white",
+          "size": "XXL",
+          "price": 129000,
+          "compareAtPrice": 0,
+          "stock": 4
+        },
+        {
+          "sku": "TEE-001-BLA-XS",
+          "color": "black",
+          "size": "XS",
+          "price": 129000,
+          "compareAtPrice": 0,
+          "stock": 10
+        },
+        {
+          "sku": "TEE-001-BLA-S",
+          "color": "black",
+          "size": "S",
+          "price": 129000,
+          "compareAtPrice": 0,
+          "stock": 3
+        },
+        {
+          "sku": "TEE-001-BLA-M",
+          "color": "black",
+          "size": "M",
+          "price": 129000,
+          "compareAtPrice": 0,
+          "stock": 8
+        },
+        {
+          "sku": "TEE-001-BLA-L",
+          "color": "black",
+          "size": "L",
+          "price": 129000,
+          "compareAtPrice": 0,
+          "stock": 13
+        },
+        {
+          "sku": "TEE-001-BLA-XL",
+          "color": "black",
+          "size": "XL",
+          "price": 129000,
+          "compareAtPrice": 0,
+          "stock": 6
+        },
+        {
+          "sku": "TEE-001-BLA-XXL",
+          "color": "black",
+          "size": "XXL",
+          "price": 129000,
+          "compareAtPrice": 0,
+          "stock": 11
+        },
+        {
+          "sku": "TEE-001-CRE-XS",
+          "color": "cream",
+          "size": "XS",
+          "price": 129000,
+          "compareAtPrice": 0,
+          "stock": 5
+        },
+        {
+          "sku": "TEE-001-CRE-S",
+          "color": "cream",
+          "size": "S",
+          "price": 129000,
+          "compareAtPrice": 0,
+          "stock": 10
+        },
+        {
+          "sku": "TEE-001-CRE-M",
+          "color": "cream",
+          "size": "M",
+          "price": 129000,
+          "compareAtPrice": 0,
+          "stock": 3
+        },
+        {
+          "sku": "TEE-001-CRE-L",
+          "color": "cream",
+          "size": "L",
+          "price": 129000,
+          "compareAtPrice": 0,
+          "stock": 8
+        },
+        {
+          "sku": "TEE-001-CRE-XL",
+          "color": "cream",
+          "size": "XL",
+          "price": 129000,
+          "compareAtPrice": 0,
+          "stock": 13
+        },
+        {
+          "sku": "TEE-001-CRE-XXL",
+          "color": "cream",
+          "size": "XXL",
+          "price": 129000,
+          "compareAtPrice": 0,
+          "stock": 6
+        },
+        {
+          "sku": "TEE-001-GRE-XS",
+          "color": "grey",
+          "size": "XS",
+          "price": 129000,
+          "compareAtPrice": 0,
+          "stock": 12
+        },
+        {
+          "sku": "TEE-001-GRE-S",
+          "color": "grey",
+          "size": "S",
+          "price": 129000,
+          "compareAtPrice": 0,
+          "stock": 5
+        },
+        {
+          "sku": "TEE-001-GRE-M",
+          "color": "grey",
+          "size": "M",
+          "price": 129000,
+          "compareAtPrice": 0,
+          "stock": 10
+        },
+        {
+          "sku": "TEE-001-GRE-L",
+          "color": "grey",
+          "size": "L",
+          "price": 129000,
+          "compareAtPrice": 0,
+          "stock": 3
+        },
+        {
+          "sku": "TEE-001-GRE-XL",
+          "color": "grey",
+          "size": "XL",
+          "price": 129000,
+          "compareAtPrice": 0,
+          "stock": 8
+        },
+        {
+          "sku": "TEE-001-GRE-XXL",
+          "color": "grey",
+          "size": "XXL",
+          "price": 129000,
+          "compareAtPrice": 0,
+          "stock": 13
+        }
+      ]
+    },
+    {
+      "slug": "graphic-tee-soyombo",
+      "name": "Soyombo Graphic Tee",
+      "subtitle": "Limited edition",
+      "description": "The Soyombo symbol reworked as a modern graphic, in a limited run. Printed with water-based ink so it sits flat on the fabric instead of stacking up.",
+      "details": [
+        "100% cotton, 220 gsm",
+        "Water-based print",
+        "Limited to 300 pieces"
+      ],
+      "categorySlug": "t-shirts",
+      "price": 149000,
+      "compareAtPrice": 0,
+      "isFeatured": true,
+      "images": [
+        "https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?auto=format&fit=crop&w=1200&q=80",
+        "https://images.unsplash.com/photo-1503341504253-dff4815485f1?auto=format&fit=crop&w=1200&q=80"
+      ],
+      "colors": [
+        {
+          "name": "Black",
+          "value": "black",
+          "hex": "#111111"
+        },
+        {
+          "name": "White",
+          "value": "white",
+          "hex": "#F4F2ED"
+        }
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "variants": [
+        {
+          "sku": "TEE-002-BLA-S",
+          "color": "black",
+          "size": "S",
+          "price": 149000,
+          "compareAtPrice": 0,
+          "stock": 0
+        },
+        {
+          "sku": "TEE-002-BLA-M",
+          "color": "black",
+          "size": "M",
+          "price": 149000,
+          "compareAtPrice": 0,
+          "stock": 8
+        },
+        {
+          "sku": "TEE-002-BLA-L",
+          "color": "black",
+          "size": "L",
+          "price": 149000,
+          "compareAtPrice": 0,
+          "stock": 13
+        },
+        {
+          "sku": "TEE-002-BLA-XL",
+          "color": "black",
+          "size": "XL",
+          "price": 149000,
+          "compareAtPrice": 0,
+          "stock": 6
+        },
+        {
+          "sku": "TEE-002-WHI-S",
+          "color": "white",
+          "size": "S",
+          "price": 149000,
+          "compareAtPrice": 0,
+          "stock": 10
+        },
+        {
+          "sku": "TEE-002-WHI-M",
+          "color": "white",
+          "size": "M",
+          "price": 149000,
+          "compareAtPrice": 0,
+          "stock": 3
+        },
+        {
+          "sku": "TEE-002-WHI-L",
+          "color": "white",
+          "size": "L",
+          "price": 149000,
+          "compareAtPrice": 0,
+          "stock": 8
+        },
+        {
+          "sku": "TEE-002-WHI-XL",
+          "color": "white",
+          "size": "XL",
+          "price": 149000,
+          "compareAtPrice": 0,
+          "stock": 13
+        }
+      ]
+    },
+    {
+      "slug": "long-sleeve-base-tee",
+      "name": "Long Sleeve Base Tee",
+      "subtitle": "Long sleeve",
+      "description": "A lightweight but tightly knit long-sleeve tee. Wear it on its own or as a base layer under a hoodie.",
+      "details": [
+        "95% cotton, 5% elastane",
+        "Slim cut",
+        "Ribbed cuffs"
+      ],
+      "categorySlug": "t-shirts",
+      "price": 159000,
+      "compareAtPrice": 189000,
+      "isFeatured": false,
+      "images": [
+        "https://images.unsplash.com/photo-1517445312882-bc9910d016b7?auto=format&fit=crop&w=1200&q=80",
+        "https://images.unsplash.com/photo-1554568218-0f1715e72254?auto=format&fit=crop&w=1200&q=80"
+      ],
+      "colors": [
+        {
+          "name": "Black",
+          "value": "black",
+          "hex": "#111111"
+        },
+        {
+          "name": "White",
+          "value": "white",
+          "hex": "#F4F2ED"
+        },
+        {
+          "name": "Navy",
+          "value": "navy",
+          "hex": "#1F2A44"
+        }
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "variants": [
+        {
+          "sku": "TEE-003-BLA-XS",
+          "color": "black",
+          "size": "XS",
+          "price": 159000,
+          "compareAtPrice": 189000,
+          "stock": 3
+        },
+        {
+          "sku": "TEE-003-BLA-S",
+          "color": "black",
+          "size": "S",
+          "price": 159000,
+          "compareAtPrice": 189000,
+          "stock": 8
+        },
+        {
+          "sku": "TEE-003-BLA-M",
+          "color": "black",
+          "size": "M",
+          "price": 159000,
+          "compareAtPrice": 189000,
+          "stock": 13
+        },
+        {
+          "sku": "TEE-003-BLA-L",
+          "color": "black",
+          "size": "L",
+          "price": 159000,
+          "compareAtPrice": 189000,
+          "stock": 6
+        },
+        {
+          "sku": "TEE-003-BLA-XL",
+          "color": "black",
+          "size": "XL",
+          "price": 159000,
+          "compareAtPrice": 189000,
+          "stock": 11
+        },
+        {
+          "sku": "TEE-003-BLA-XXL",
+          "color": "black",
+          "size": "XXL",
+          "price": 159000,
+          "compareAtPrice": 189000,
+          "stock": 4
+        },
+        {
+          "sku": "TEE-003-WHI-XS",
+          "color": "white",
+          "size": "XS",
+          "price": 159000,
+          "compareAtPrice": 189000,
+          "stock": 10
+        },
+        {
+          "sku": "TEE-003-WHI-S",
+          "color": "white",
+          "size": "S",
+          "price": 159000,
+          "compareAtPrice": 189000,
+          "stock": 3
+        },
+        {
+          "sku": "TEE-003-WHI-M",
+          "color": "white",
+          "size": "M",
+          "price": 159000,
+          "compareAtPrice": 189000,
+          "stock": 8
+        },
+        {
+          "sku": "TEE-003-WHI-L",
+          "color": "white",
+          "size": "L",
+          "price": 159000,
+          "compareAtPrice": 189000,
+          "stock": 13
+        },
+        {
+          "sku": "TEE-003-WHI-XL",
+          "color": "white",
+          "size": "XL",
+          "price": 159000,
+          "compareAtPrice": 189000,
+          "stock": 6
+        },
+        {
+          "sku": "TEE-003-WHI-XXL",
+          "color": "white",
+          "size": "XXL",
+          "price": 159000,
+          "compareAtPrice": 189000,
+          "stock": 11
+        },
+        {
+          "sku": "TEE-003-NAV-XS",
+          "color": "navy",
+          "size": "XS",
+          "price": 159000,
+          "compareAtPrice": 189000,
+          "stock": 5
+        },
+        {
+          "sku": "TEE-003-NAV-S",
+          "color": "navy",
+          "size": "S",
+          "price": 159000,
+          "compareAtPrice": 189000,
+          "stock": 10
+        },
+        {
+          "sku": "TEE-003-NAV-M",
+          "color": "navy",
+          "size": "M",
+          "price": 159000,
+          "compareAtPrice": 189000,
+          "stock": 3
+        },
+        {
+          "sku": "TEE-003-NAV-L",
+          "color": "navy",
+          "size": "L",
+          "price": 159000,
+          "compareAtPrice": 189000,
+          "stock": 8
+        },
+        {
+          "sku": "TEE-003-NAV-XL",
+          "color": "navy",
+          "size": "XL",
+          "price": 159000,
+          "compareAtPrice": 189000,
+          "stock": 13
+        },
+        {
+          "sku": "TEE-003-NAV-XXL",
+          "color": "navy",
+          "size": "XXL",
+          "price": 159000,
+          "compareAtPrice": 189000,
+          "stock": 6
+        }
+      ]
+    },
+    {
+      "slug": "ger-puffer-jacket",
+      "name": "Ger Puffer Jacket",
+      "subtitle": "Rated to -25°C",
+      "description": "A lightweight down jacket tested for the Mongolian winter. The shell is treated to block wind and snow. Inside, a dedicated pocket for your phone.",
+      "details": [
+        "Shell: 100% nylon, water-repellent",
+        "Fill: 90/10 duck down",
+        "Rated to -25°C",
+        "Detachable hood",
+        "Interior pocket"
+      ],
+      "categorySlug": "outerwear",
+      "price": 749000,
+      "compareAtPrice": 0,
+      "isFeatured": true,
+      "images": [
+        "https://images.unsplash.com/photo-1551488831-00ddcb6c6bd3?auto=format&fit=crop&w=1200&q=80",
+        "https://images.unsplash.com/photo-1603252109303-2751441dd157?auto=format&fit=crop&w=1200&q=80",
+        "https://images.unsplash.com/photo-1527719327859-c6ce80353573?auto=format&fit=crop&w=1200&q=80"
+      ],
+      "colors": [
+        {
+          "name": "Black",
+          "value": "black",
+          "hex": "#111111"
+        },
+        {
+          "name": "Olive",
+          "value": "olive",
+          "hex": "#5A5F3D"
+        },
+        {
+          "name": "Cream",
+          "value": "cream",
+          "hex": "#E3D9C6"
+        }
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "variants": [
+        {
+          "sku": "OUT-001-BLA-XS",
+          "color": "black",
+          "size": "XS",
+          "price": 749000,
+          "compareAtPrice": 0,
+          "stock": 3
+        },
+        {
+          "sku": "OUT-001-BLA-S",
+          "color": "black",
+          "size": "S",
+          "price": 749000,
+          "compareAtPrice": 0,
+          "stock": 8
+        },
+        {
+          "sku": "OUT-001-BLA-M",
+          "color": "black",
+          "size": "M",
+          "price": 749000,
+          "compareAtPrice": 0,
+          "stock": 13
+        },
+        {
+          "sku": "OUT-001-BLA-L",
+          "color": "black",
+          "size": "L",
+          "price": 749000,
+          "compareAtPrice": 0,
+          "stock": 6
+        },
+        {
+          "sku": "OUT-001-BLA-XL",
+          "color": "black",
+          "size": "XL",
+          "price": 749000,
+          "compareAtPrice": 0,
+          "stock": 11
+        },
+        {
+          "sku": "OUT-001-BLA-XXL",
+          "color": "black",
+          "size": "XXL",
+          "price": 749000,
+          "compareAtPrice": 0,
+          "stock": 4
+        },
+        {
+          "sku": "OUT-001-OLI-XS",
+          "color": "olive",
+          "size": "XS",
+          "price": 749000,
+          "compareAtPrice": 0,
+          "stock": 10
+        },
+        {
+          "sku": "OUT-001-OLI-S",
+          "color": "olive",
+          "size": "S",
+          "price": 749000,
+          "compareAtPrice": 0,
+          "stock": 3
+        },
+        {
+          "sku": "OUT-001-OLI-M",
+          "color": "olive",
+          "size": "M",
+          "price": 749000,
+          "compareAtPrice": 0,
+          "stock": 8
+        },
+        {
+          "sku": "OUT-001-OLI-L",
+          "color": "olive",
+          "size": "L",
+          "price": 749000,
+          "compareAtPrice": 0,
+          "stock": 13
+        },
+        {
+          "sku": "OUT-001-OLI-XL",
+          "color": "olive",
+          "size": "XL",
+          "price": 749000,
+          "compareAtPrice": 0,
+          "stock": 6
+        },
+        {
+          "sku": "OUT-001-OLI-XXL",
+          "color": "olive",
+          "size": "XXL",
+          "price": 749000,
+          "compareAtPrice": 0,
+          "stock": 11
+        },
+        {
+          "sku": "OUT-001-CRE-XS",
+          "color": "cream",
+          "size": "XS",
+          "price": 749000,
+          "compareAtPrice": 0,
+          "stock": 0
+        },
+        {
+          "sku": "OUT-001-CRE-S",
+          "color": "cream",
+          "size": "S",
+          "price": 749000,
+          "compareAtPrice": 0,
+          "stock": 0
+        },
+        {
+          "sku": "OUT-001-CRE-M",
+          "color": "cream",
+          "size": "M",
+          "price": 749000,
+          "compareAtPrice": 0,
+          "stock": 3
+        },
+        {
+          "sku": "OUT-001-CRE-L",
+          "color": "cream",
+          "size": "L",
+          "price": 749000,
+          "compareAtPrice": 0,
+          "stock": 8
+        },
+        {
+          "sku": "OUT-001-CRE-XL",
+          "color": "cream",
+          "size": "XL",
+          "price": 749000,
+          "compareAtPrice": 0,
+          "stock": 13
+        },
+        {
+          "sku": "OUT-001-CRE-XXL",
+          "color": "cream",
+          "size": "XXL",
+          "price": 749000,
+          "compareAtPrice": 0,
+          "stock": 6
+        }
+      ]
+    },
+    {
+      "slug": "field-work-jacket",
+      "name": "Field Work Jacket",
+      "subtitle": "Four pockets",
+      "description": "A sturdy cotton jacket inspired by workwear tradition. Four exterior pockets, copper buttons. The canvas breaks in and molds to you over time.",
+      "details": [
+        "100% cotton canvas, 320 gsm",
+        "Copper buttons",
+        "4 exterior pockets",
+        "For autumn and spring"
+      ],
+      "categorySlug": "outerwear",
+      "price": 489000,
+      "compareAtPrice": 0,
+      "isFeatured": true,
+      "images": [
+        "https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=1200&q=80",
+        "https://images.unsplash.com/photo-1536766820879-059fec98ec0a?auto=format&fit=crop&w=1200&q=80"
+      ],
+      "colors": [
+        {
+          "name": "Olive",
+          "value": "olive",
+          "hex": "#5A5F3D"
+        },
+        {
+          "name": "Brown",
+          "value": "brown",
+          "hex": "#6B4A33"
+        },
+        {
+          "name": "Black",
+          "value": "black",
+          "hex": "#111111"
+        }
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "variants": [
+        {
+          "sku": "OUT-002-OLI-XS",
+          "color": "olive",
+          "size": "XS",
+          "price": 489000,
+          "compareAtPrice": 0,
+          "stock": 3
+        },
+        {
+          "sku": "OUT-002-OLI-S",
+          "color": "olive",
+          "size": "S",
+          "price": 489000,
+          "compareAtPrice": 0,
+          "stock": 8
+        },
+        {
+          "sku": "OUT-002-OLI-M",
+          "color": "olive",
+          "size": "M",
+          "price": 489000,
+          "compareAtPrice": 0,
+          "stock": 13
+        },
+        {
+          "sku": "OUT-002-OLI-L",
+          "color": "olive",
+          "size": "L",
+          "price": 489000,
+          "compareAtPrice": 0,
+          "stock": 6
+        },
+        {
+          "sku": "OUT-002-OLI-XL",
+          "color": "olive",
+          "size": "XL",
+          "price": 489000,
+          "compareAtPrice": 0,
+          "stock": 11
+        },
+        {
+          "sku": "OUT-002-OLI-XXL",
+          "color": "olive",
+          "size": "XXL",
+          "price": 489000,
+          "compareAtPrice": 0,
+          "stock": 4
+        },
+        {
+          "sku": "OUT-002-BRO-XS",
+          "color": "brown",
+          "size": "XS",
+          "price": 489000,
+          "compareAtPrice": 0,
+          "stock": 10
+        },
+        {
+          "sku": "OUT-002-BRO-S",
+          "color": "brown",
+          "size": "S",
+          "price": 489000,
+          "compareAtPrice": 0,
+          "stock": 3
+        },
+        {
+          "sku": "OUT-002-BRO-M",
+          "color": "brown",
+          "size": "M",
+          "price": 489000,
+          "compareAtPrice": 0,
+          "stock": 8
+        },
+        {
+          "sku": "OUT-002-BRO-L",
+          "color": "brown",
+          "size": "L",
+          "price": 489000,
+          "compareAtPrice": 0,
+          "stock": 13
+        },
+        {
+          "sku": "OUT-002-BRO-XL",
+          "color": "brown",
+          "size": "XL",
+          "price": 489000,
+          "compareAtPrice": 0,
+          "stock": 6
+        },
+        {
+          "sku": "OUT-002-BRO-XXL",
+          "color": "brown",
+          "size": "XXL",
+          "price": 489000,
+          "compareAtPrice": 0,
+          "stock": 11
+        },
+        {
+          "sku": "OUT-002-BLA-XS",
+          "color": "black",
+          "size": "XS",
+          "price": 489000,
+          "compareAtPrice": 0,
+          "stock": 5
+        },
+        {
+          "sku": "OUT-002-BLA-S",
+          "color": "black",
+          "size": "S",
+          "price": 489000,
+          "compareAtPrice": 0,
+          "stock": 10
+        },
+        {
+          "sku": "OUT-002-BLA-M",
+          "color": "black",
+          "size": "M",
+          "price": 489000,
+          "compareAtPrice": 0,
+          "stock": 3
+        },
+        {
+          "sku": "OUT-002-BLA-L",
+          "color": "black",
+          "size": "L",
+          "price": 489000,
+          "compareAtPrice": 0,
+          "stock": 8
+        },
+        {
+          "sku": "OUT-002-BLA-XL",
+          "color": "black",
+          "size": "XL",
+          "price": 489000,
+          "compareAtPrice": 0,
+          "stock": 13
+        },
+        {
+          "sku": "OUT-002-BLA-XXL",
+          "color": "black",
+          "size": "XXL",
+          "price": 489000,
+          "compareAtPrice": 0,
+          "stock": 6
+        }
+      ]
+    },
+    {
+      "slug": "wind-shell-anorak",
+      "name": "Wind Shell Anorak",
+      "subtitle": "Light and windproof",
+      "description": "A 180-gram featherweight anorak. Packs into its own pocket, so it lives in your bag year-round.",
+      "details": [
+        "100% ripstop nylon",
+        "Water-repellent coating",
+        "Packs into its own pocket",
+        "180 g"
+      ],
+      "categorySlug": "outerwear",
+      "price": 359000,
+      "compareAtPrice": 429000,
+      "isFeatured": false,
+      "images": [
+        "https://images.unsplash.com/photo-1581655353564-df123a1eb820?auto=format&fit=crop&w=1200&q=80",
+        "https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=1200&q=80"
+      ],
+      "colors": [
+        {
+          "name": "Black",
+          "value": "black",
+          "hex": "#111111"
+        },
+        {
+          "name": "Rust",
+          "value": "rust",
+          "hex": "#A8432B"
+        }
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "variants": [
+        {
+          "sku": "OUT-003-BLA-S",
+          "color": "black",
+          "size": "S",
+          "price": 359000,
+          "compareAtPrice": 429000,
+          "stock": 3
+        },
+        {
+          "sku": "OUT-003-BLA-M",
+          "color": "black",
+          "size": "M",
+          "price": 359000,
+          "compareAtPrice": 429000,
+          "stock": 8
+        },
+        {
+          "sku": "OUT-003-BLA-L",
+          "color": "black",
+          "size": "L",
+          "price": 359000,
+          "compareAtPrice": 429000,
+          "stock": 13
+        },
+        {
+          "sku": "OUT-003-BLA-XL",
+          "color": "black",
+          "size": "XL",
+          "price": 359000,
+          "compareAtPrice": 429000,
+          "stock": 6
+        },
+        {
+          "sku": "OUT-003-RUS-S",
+          "color": "rust",
+          "size": "S",
+          "price": 359000,
+          "compareAtPrice": 429000,
+          "stock": 10
+        },
+        {
+          "sku": "OUT-003-RUS-M",
+          "color": "rust",
+          "size": "M",
+          "price": 359000,
+          "compareAtPrice": 429000,
+          "stock": 3
+        },
+        {
+          "sku": "OUT-003-RUS-L",
+          "color": "rust",
+          "size": "L",
+          "price": 359000,
+          "compareAtPrice": 429000,
+          "stock": 8
+        },
+        {
+          "sku": "OUT-003-RUS-XL",
+          "color": "rust",
+          "size": "XL",
+          "price": 359000,
+          "compareAtPrice": 429000,
+          "stock": 13
+        }
+      ]
+    },
+    {
+      "slug": "cashmere-crew-knit",
+      "name": "Cashmere Crew Knit",
+      "subtitle": "100% Mongolian cashmere",
+      "description": "Pure cashmere from Gobi goats, knitted in Mongolia. Two-ply for warmth without the weight. An investment piece you'll wear year after year.",
+      "details": [
+        "100% Mongolian cashmere, 2-ply",
+        "Knitted in Mongolia",
+        "Hand wash or dry clean",
+        "Store folded — never hang"
+      ],
+      "categorySlug": "knitwear",
+      "price": 689000,
+      "compareAtPrice": 0,
+      "isFeatured": true,
+      "images": [
+        "https://images.unsplash.com/photo-1503341504253-dff4815485f1?auto=format&fit=crop&w=1200&q=80",
+        "https://images.unsplash.com/photo-1529720317453-c8da503f2051?auto=format&fit=crop&w=1200&q=80"
+      ],
+      "colors": [
+        {
+          "name": "Cream",
+          "value": "cream",
+          "hex": "#E3D9C6"
+        },
+        {
+          "name": "Grey",
+          "value": "grey",
+          "hex": "#8A8A8A"
+        },
+        {
+          "name": "Black",
+          "value": "black",
+          "hex": "#111111"
+        },
+        {
+          "name": "Brown",
+          "value": "brown",
+          "hex": "#6B4A33"
+        }
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "variants": [
+        {
+          "sku": "KNT-001-CRE-S",
+          "color": "cream",
+          "size": "S",
+          "price": 689000,
+          "compareAtPrice": 0,
+          "stock": 3
+        },
+        {
+          "sku": "KNT-001-CRE-M",
+          "color": "cream",
+          "size": "M",
+          "price": 689000,
+          "compareAtPrice": 0,
+          "stock": 8
+        },
+        {
+          "sku": "KNT-001-CRE-L",
+          "color": "cream",
+          "size": "L",
+          "price": 689000,
+          "compareAtPrice": 0,
+          "stock": 13
+        },
+        {
+          "sku": "KNT-001-CRE-XL",
+          "color": "cream",
+          "size": "XL",
+          "price": 689000,
+          "compareAtPrice": 0,
+          "stock": 6
+        },
+        {
+          "sku": "KNT-001-GRE-S",
+          "color": "grey",
+          "size": "S",
+          "price": 689000,
+          "compareAtPrice": 0,
+          "stock": 10
+        },
+        {
+          "sku": "KNT-001-GRE-M",
+          "color": "grey",
+          "size": "M",
+          "price": 689000,
+          "compareAtPrice": 0,
+          "stock": 3
+        },
+        {
+          "sku": "KNT-001-GRE-L",
+          "color": "grey",
+          "size": "L",
+          "price": 689000,
+          "compareAtPrice": 0,
+          "stock": 8
+        },
+        {
+          "sku": "KNT-001-GRE-XL",
+          "color": "grey",
+          "size": "XL",
+          "price": 689000,
+          "compareAtPrice": 0,
+          "stock": 13
+        },
+        {
+          "sku": "KNT-001-BLA-S",
+          "color": "black",
+          "size": "S",
+          "price": 689000,
+          "compareAtPrice": 0,
+          "stock": 5
+        },
+        {
+          "sku": "KNT-001-BLA-M",
+          "color": "black",
+          "size": "M",
+          "price": 689000,
+          "compareAtPrice": 0,
+          "stock": 10
+        },
+        {
+          "sku": "KNT-001-BLA-L",
+          "color": "black",
+          "size": "L",
+          "price": 689000,
+          "compareAtPrice": 0,
+          "stock": 3
+        },
+        {
+          "sku": "KNT-001-BLA-XL",
+          "color": "black",
+          "size": "XL",
+          "price": 689000,
+          "compareAtPrice": 0,
+          "stock": 8
+        },
+        {
+          "sku": "KNT-001-BRO-S",
+          "color": "brown",
+          "size": "S",
+          "price": 689000,
+          "compareAtPrice": 0,
+          "stock": 0
+        },
+        {
+          "sku": "KNT-001-BRO-M",
+          "color": "brown",
+          "size": "M",
+          "price": 689000,
+          "compareAtPrice": 0,
+          "stock": 5
+        },
+        {
+          "sku": "KNT-001-BRO-L",
+          "color": "brown",
+          "size": "L",
+          "price": 689000,
+          "compareAtPrice": 0,
+          "stock": 10
+        },
+        {
+          "sku": "KNT-001-BRO-XL",
+          "color": "brown",
+          "size": "XL",
+          "price": 689000,
+          "compareAtPrice": 0,
+          "stock": 3
+        }
+      ]
+    },
+    {
+      "slug": "merino-half-zip",
+      "name": "Merino Half-Zip",
+      "subtitle": "Half zip",
+      "description": "A merino wool half-zip sweater. Natural fiber that regulates body heat — no sweat, no odor.",
+      "details": [
+        "100% merino wool",
+        "Odor-resistant",
+        "Half zip, high collar"
+      ],
+      "categorySlug": "knitwear",
+      "price": 429000,
+      "compareAtPrice": 0,
+      "isFeatured": false,
+      "images": [
+        "https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?auto=format&fit=crop&w=1200&q=80",
+        "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=1200&q=80"
+      ],
+      "colors": [
+        {
+          "name": "Navy",
+          "value": "navy",
+          "hex": "#1F2A44"
+        },
+        {
+          "name": "Grey",
+          "value": "grey",
+          "hex": "#8A8A8A"
+        },
+        {
+          "name": "Olive",
+          "value": "olive",
+          "hex": "#5A5F3D"
+        }
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "variants": [
+        {
+          "sku": "KNT-002-NAV-S",
+          "color": "navy",
+          "size": "S",
+          "price": 429000,
+          "compareAtPrice": 0,
+          "stock": 3
+        },
+        {
+          "sku": "KNT-002-NAV-M",
+          "color": "navy",
+          "size": "M",
+          "price": 429000,
+          "compareAtPrice": 0,
+          "stock": 8
+        },
+        {
+          "sku": "KNT-002-NAV-L",
+          "color": "navy",
+          "size": "L",
+          "price": 429000,
+          "compareAtPrice": 0,
+          "stock": 13
+        },
+        {
+          "sku": "KNT-002-NAV-XL",
+          "color": "navy",
+          "size": "XL",
+          "price": 429000,
+          "compareAtPrice": 0,
+          "stock": 6
+        },
+        {
+          "sku": "KNT-002-GRE-S",
+          "color": "grey",
+          "size": "S",
+          "price": 429000,
+          "compareAtPrice": 0,
+          "stock": 10
+        },
+        {
+          "sku": "KNT-002-GRE-M",
+          "color": "grey",
+          "size": "M",
+          "price": 429000,
+          "compareAtPrice": 0,
+          "stock": 3
+        },
+        {
+          "sku": "KNT-002-GRE-L",
+          "color": "grey",
+          "size": "L",
+          "price": 429000,
+          "compareAtPrice": 0,
+          "stock": 8
+        },
+        {
+          "sku": "KNT-002-GRE-XL",
+          "color": "grey",
+          "size": "XL",
+          "price": 429000,
+          "compareAtPrice": 0,
+          "stock": 13
+        },
+        {
+          "sku": "KNT-002-OLI-S",
+          "color": "olive",
+          "size": "S",
+          "price": 429000,
+          "compareAtPrice": 0,
+          "stock": 5
+        },
+        {
+          "sku": "KNT-002-OLI-M",
+          "color": "olive",
+          "size": "M",
+          "price": 429000,
+          "compareAtPrice": 0,
+          "stock": 10
+        },
+        {
+          "sku": "KNT-002-OLI-L",
+          "color": "olive",
+          "size": "L",
+          "price": 429000,
+          "compareAtPrice": 0,
+          "stock": 3
+        },
+        {
+          "sku": "KNT-002-OLI-XL",
+          "color": "olive",
+          "size": "XL",
+          "price": 429000,
+          "compareAtPrice": 0,
+          "stock": 8
+        }
+      ]
+    },
+    {
+      "slug": "chunky-cable-knit",
+      "name": "Chunky Cable Knit",
+      "subtitle": "Chunky knit",
+      "description": "A traditional hand-knit cable pattern worked in chunky yarn into an oversized sweater. Each one takes 14 hours to knit.",
+      "details": [
+        "70% wool, 30% alpaca",
+        "Hand-knit cable pattern",
+        "Relaxed oversized cut"
+      ],
+      "categorySlug": "knitwear",
+      "price": 549000,
+      "compareAtPrice": 629000,
+      "isFeatured": true,
+      "images": [
+        "https://images.unsplash.com/photo-1434389677669-e08b4cac3105?auto=format&fit=crop&w=1200&q=80",
+        "https://images.unsplash.com/photo-1467043237213-65f2da53396f?auto=format&fit=crop&w=1200&q=80"
+      ],
+      "colors": [
+        {
+          "name": "Cream",
+          "value": "cream",
+          "hex": "#E3D9C6"
+        },
+        {
+          "name": "Rust",
+          "value": "rust",
+          "hex": "#A8432B"
+        }
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "variants": [
+        {
+          "sku": "KNT-003-CRE-S",
+          "color": "cream",
+          "size": "S",
+          "price": 549000,
+          "compareAtPrice": 629000,
+          "stock": 3
+        },
+        {
+          "sku": "KNT-003-CRE-M",
+          "color": "cream",
+          "size": "M",
+          "price": 549000,
+          "compareAtPrice": 629000,
+          "stock": 8
+        },
+        {
+          "sku": "KNT-003-CRE-L",
+          "color": "cream",
+          "size": "L",
+          "price": 549000,
+          "compareAtPrice": 629000,
+          "stock": 13
+        },
+        {
+          "sku": "KNT-003-CRE-XL",
+          "color": "cream",
+          "size": "XL",
+          "price": 549000,
+          "compareAtPrice": 629000,
+          "stock": 6
+        },
+        {
+          "sku": "KNT-003-RUS-S",
+          "color": "rust",
+          "size": "S",
+          "price": 549000,
+          "compareAtPrice": 629000,
+          "stock": 10
+        },
+        {
+          "sku": "KNT-003-RUS-M",
+          "color": "rust",
+          "size": "M",
+          "price": 549000,
+          "compareAtPrice": 629000,
+          "stock": 3
+        },
+        {
+          "sku": "KNT-003-RUS-L",
+          "color": "rust",
+          "size": "L",
+          "price": 549000,
+          "compareAtPrice": 629000,
+          "stock": 8
+        },
+        {
+          "sku": "KNT-003-RUS-XL",
+          "color": "rust",
+          "size": "XL",
+          "price": 549000,
+          "compareAtPrice": 629000,
+          "stock": 13
+        }
+      ]
+    },
+    {
+      "slug": "wide-cargo-pants",
+      "name": "Wide Cargo Pants",
+      "subtitle": "Wide-leg cargo",
+      "description": "Wide, straight-leg cargo pants. Big flap pockets above the knee, with an elastic waist plus belt for a double adjustment.",
+      "details": [
+        "100% cotton ripstop",
+        "Elastic waist + belt",
+        "6 pockets",
+        "Wide straight leg"
+      ],
+      "categorySlug": "pants",
+      "price": 279000,
+      "compareAtPrice": 0,
+      "isFeatured": true,
+      "images": [
+        "https://images.unsplash.com/photo-1551232864-3f0890e580d9?auto=format&fit=crop&w=1200&q=80",
+        "https://images.unsplash.com/photo-1574180045827-681f8a1a9622?auto=format&fit=crop&w=1200&q=80"
+      ],
+      "colors": [
+        {
+          "name": "Black",
+          "value": "black",
+          "hex": "#111111"
+        },
+        {
+          "name": "Olive",
+          "value": "olive",
+          "hex": "#5A5F3D"
+        },
+        {
+          "name": "Cream",
+          "value": "cream",
+          "hex": "#E3D9C6"
+        }
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "variants": [
+        {
+          "sku": "PNT-001-BLA-XS",
+          "color": "black",
+          "size": "XS",
+          "price": 279000,
+          "compareAtPrice": 0,
+          "stock": 3
+        },
+        {
+          "sku": "PNT-001-BLA-S",
+          "color": "black",
+          "size": "S",
+          "price": 279000,
+          "compareAtPrice": 0,
+          "stock": 8
+        },
+        {
+          "sku": "PNT-001-BLA-M",
+          "color": "black",
+          "size": "M",
+          "price": 279000,
+          "compareAtPrice": 0,
+          "stock": 13
+        },
+        {
+          "sku": "PNT-001-BLA-L",
+          "color": "black",
+          "size": "L",
+          "price": 279000,
+          "compareAtPrice": 0,
+          "stock": 6
+        },
+        {
+          "sku": "PNT-001-BLA-XL",
+          "color": "black",
+          "size": "XL",
+          "price": 279000,
+          "compareAtPrice": 0,
+          "stock": 11
+        },
+        {
+          "sku": "PNT-001-BLA-XXL",
+          "color": "black",
+          "size": "XXL",
+          "price": 279000,
+          "compareAtPrice": 0,
+          "stock": 4
+        },
+        {
+          "sku": "PNT-001-OLI-XS",
+          "color": "olive",
+          "size": "XS",
+          "price": 279000,
+          "compareAtPrice": 0,
+          "stock": 10
+        },
+        {
+          "sku": "PNT-001-OLI-S",
+          "color": "olive",
+          "size": "S",
+          "price": 279000,
+          "compareAtPrice": 0,
+          "stock": 3
+        },
+        {
+          "sku": "PNT-001-OLI-M",
+          "color": "olive",
+          "size": "M",
+          "price": 279000,
+          "compareAtPrice": 0,
+          "stock": 8
+        },
+        {
+          "sku": "PNT-001-OLI-L",
+          "color": "olive",
+          "size": "L",
+          "price": 279000,
+          "compareAtPrice": 0,
+          "stock": 13
+        },
+        {
+          "sku": "PNT-001-OLI-XL",
+          "color": "olive",
+          "size": "XL",
+          "price": 279000,
+          "compareAtPrice": 0,
+          "stock": 6
+        },
+        {
+          "sku": "PNT-001-OLI-XXL",
+          "color": "olive",
+          "size": "XXL",
+          "price": 279000,
+          "compareAtPrice": 0,
+          "stock": 0
+        },
+        {
+          "sku": "PNT-001-CRE-XS",
+          "color": "cream",
+          "size": "XS",
+          "price": 279000,
+          "compareAtPrice": 0,
+          "stock": 5
+        },
+        {
+          "sku": "PNT-001-CRE-S",
+          "color": "cream",
+          "size": "S",
+          "price": 279000,
+          "compareAtPrice": 0,
+          "stock": 10
+        },
+        {
+          "sku": "PNT-001-CRE-M",
+          "color": "cream",
+          "size": "M",
+          "price": 279000,
+          "compareAtPrice": 0,
+          "stock": 3
+        },
+        {
+          "sku": "PNT-001-CRE-L",
+          "color": "cream",
+          "size": "L",
+          "price": 279000,
+          "compareAtPrice": 0,
+          "stock": 8
+        },
+        {
+          "sku": "PNT-001-CRE-XL",
+          "color": "cream",
+          "size": "XL",
+          "price": 279000,
+          "compareAtPrice": 0,
+          "stock": 13
+        },
+        {
+          "sku": "PNT-001-CRE-XXL",
+          "color": "cream",
+          "size": "XXL",
+          "price": 279000,
+          "compareAtPrice": 0,
+          "stock": 6
+        }
+      ]
+    },
+    {
+      "slug": "relaxed-denim",
+      "name": "Relaxed Denim",
+      "subtitle": "14oz raw denim",
+      "description": "Relaxed-fit jeans cut from unwashed 14oz raw denim. The more you wear them, the more they fade and crease into your own pair.",
+      "details": [
+        "14oz raw denim",
+        "Unwashed",
+        "Relaxed straight cut",
+        "Copper rivets"
+      ],
+      "categorySlug": "pants",
+      "price": 329000,
+      "compareAtPrice": 0,
+      "isFeatured": false,
+      "images": [
+        "https://images.unsplash.com/photo-1489987707025-afc232f7ea0f?auto=format&fit=crop&w=1200&q=80",
+        "https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=1200&q=80"
+      ],
+      "colors": [
+        {
+          "name": "Navy",
+          "value": "navy",
+          "hex": "#1F2A44"
+        },
+        {
+          "name": "Black",
+          "value": "black",
+          "hex": "#111111"
+        }
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "variants": [
+        {
+          "sku": "PNT-002-NAV-XS",
+          "color": "navy",
+          "size": "XS",
+          "price": 329000,
+          "compareAtPrice": 0,
+          "stock": 3
+        },
+        {
+          "sku": "PNT-002-NAV-S",
+          "color": "navy",
+          "size": "S",
+          "price": 329000,
+          "compareAtPrice": 0,
+          "stock": 8
+        },
+        {
+          "sku": "PNT-002-NAV-M",
+          "color": "navy",
+          "size": "M",
+          "price": 329000,
+          "compareAtPrice": 0,
+          "stock": 13
+        },
+        {
+          "sku": "PNT-002-NAV-L",
+          "color": "navy",
+          "size": "L",
+          "price": 329000,
+          "compareAtPrice": 0,
+          "stock": 6
+        },
+        {
+          "sku": "PNT-002-NAV-XL",
+          "color": "navy",
+          "size": "XL",
+          "price": 329000,
+          "compareAtPrice": 0,
+          "stock": 11
+        },
+        {
+          "sku": "PNT-002-NAV-XXL",
+          "color": "navy",
+          "size": "XXL",
+          "price": 329000,
+          "compareAtPrice": 0,
+          "stock": 4
+        },
+        {
+          "sku": "PNT-002-BLA-XS",
+          "color": "black",
+          "size": "XS",
+          "price": 329000,
+          "compareAtPrice": 0,
+          "stock": 10
+        },
+        {
+          "sku": "PNT-002-BLA-S",
+          "color": "black",
+          "size": "S",
+          "price": 329000,
+          "compareAtPrice": 0,
+          "stock": 3
+        },
+        {
+          "sku": "PNT-002-BLA-M",
+          "color": "black",
+          "size": "M",
+          "price": 329000,
+          "compareAtPrice": 0,
+          "stock": 8
+        },
+        {
+          "sku": "PNT-002-BLA-L",
+          "color": "black",
+          "size": "L",
+          "price": 329000,
+          "compareAtPrice": 0,
+          "stock": 13
+        },
+        {
+          "sku": "PNT-002-BLA-XL",
+          "color": "black",
+          "size": "XL",
+          "price": 329000,
+          "compareAtPrice": 0,
+          "stock": 6
+        },
+        {
+          "sku": "PNT-002-BLA-XXL",
+          "color": "black",
+          "size": "XXL",
+          "price": 329000,
+          "compareAtPrice": 0,
+          "stock": 11
+        }
+      ]
+    },
+    {
+      "slug": "lounge-sweatpants",
+      "name": "Lounge Sweatpants",
+      "subtitle": "Pairs with the hoodie",
+      "description": "Sweatpants cut from the same fabric as the REDLINE Heavyweight Hoodie. Ribbed ankle cuffs and zippered side pockets.",
+      "details": [
+        "480 gsm cotton",
+        "Ribbed ankle cuffs",
+        "Zippered side pockets",
+        "Same fabric as the hoodie"
+      ],
+      "categorySlug": "pants",
+      "price": 229000,
+      "compareAtPrice": 0,
+      "isFeatured": false,
+      "images": [
+        "https://images.unsplash.com/photo-1552902865-b72c031ac5ea?auto=format&fit=crop&w=1200&q=80",
+        "https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=1200&q=80"
+      ],
+      "colors": [
+        {
+          "name": "Black",
+          "value": "black",
+          "hex": "#111111"
+        },
+        {
+          "name": "Grey",
+          "value": "grey",
+          "hex": "#8A8A8A"
+        },
+        {
+          "name": "Cream",
+          "value": "cream",
+          "hex": "#E3D9C6"
+        }
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "variants": [
+        {
+          "sku": "PNT-003-BLA-XS",
+          "color": "black",
+          "size": "XS",
+          "price": 229000,
+          "compareAtPrice": 0,
+          "stock": 3
+        },
+        {
+          "sku": "PNT-003-BLA-S",
+          "color": "black",
+          "size": "S",
+          "price": 229000,
+          "compareAtPrice": 0,
+          "stock": 8
+        },
+        {
+          "sku": "PNT-003-BLA-M",
+          "color": "black",
+          "size": "M",
+          "price": 229000,
+          "compareAtPrice": 0,
+          "stock": 13
+        },
+        {
+          "sku": "PNT-003-BLA-L",
+          "color": "black",
+          "size": "L",
+          "price": 229000,
+          "compareAtPrice": 0,
+          "stock": 6
+        },
+        {
+          "sku": "PNT-003-BLA-XL",
+          "color": "black",
+          "size": "XL",
+          "price": 229000,
+          "compareAtPrice": 0,
+          "stock": 11
+        },
+        {
+          "sku": "PNT-003-BLA-XXL",
+          "color": "black",
+          "size": "XXL",
+          "price": 229000,
+          "compareAtPrice": 0,
+          "stock": 4
+        },
+        {
+          "sku": "PNT-003-GRE-XS",
+          "color": "grey",
+          "size": "XS",
+          "price": 229000,
+          "compareAtPrice": 0,
+          "stock": 10
+        },
+        {
+          "sku": "PNT-003-GRE-S",
+          "color": "grey",
+          "size": "S",
+          "price": 229000,
+          "compareAtPrice": 0,
+          "stock": 3
+        },
+        {
+          "sku": "PNT-003-GRE-M",
+          "color": "grey",
+          "size": "M",
+          "price": 229000,
+          "compareAtPrice": 0,
+          "stock": 8
+        },
+        {
+          "sku": "PNT-003-GRE-L",
+          "color": "grey",
+          "size": "L",
+          "price": 229000,
+          "compareAtPrice": 0,
+          "stock": 13
+        },
+        {
+          "sku": "PNT-003-GRE-XL",
+          "color": "grey",
+          "size": "XL",
+          "price": 229000,
+          "compareAtPrice": 0,
+          "stock": 6
+        },
+        {
+          "sku": "PNT-003-GRE-XXL",
+          "color": "grey",
+          "size": "XXL",
+          "price": 229000,
+          "compareAtPrice": 0,
+          "stock": 11
+        },
+        {
+          "sku": "PNT-003-CRE-XS",
+          "color": "cream",
+          "size": "XS",
+          "price": 229000,
+          "compareAtPrice": 0,
+          "stock": 5
+        },
+        {
+          "sku": "PNT-003-CRE-S",
+          "color": "cream",
+          "size": "S",
+          "price": 229000,
+          "compareAtPrice": 0,
+          "stock": 10
+        },
+        {
+          "sku": "PNT-003-CRE-M",
+          "color": "cream",
+          "size": "M",
+          "price": 229000,
+          "compareAtPrice": 0,
+          "stock": 3
+        },
+        {
+          "sku": "PNT-003-CRE-L",
+          "color": "cream",
+          "size": "L",
+          "price": 229000,
+          "compareAtPrice": 0,
+          "stock": 8
+        },
+        {
+          "sku": "PNT-003-CRE-XL",
+          "color": "cream",
+          "size": "XL",
+          "price": 229000,
+          "compareAtPrice": 0,
+          "stock": 13
+        },
+        {
+          "sku": "PNT-003-CRE-XXL",
+          "color": "cream",
+          "size": "XXL",
+          "price": 229000,
+          "compareAtPrice": 0,
+          "stock": 6
+        }
+      ]
+    },
+    {
+      "slug": "redline-cap",
+      "name": "REDLINE 6-Panel Cap",
+      "subtitle": "Embroidered logo",
+      "description": "A classic six-panel baseball cap with a metal clasp adjuster at the back. Low-profile crown that suits any head shape.",
+      "details": [
+        "100% cotton twill",
+        "Embroidered logo",
+        "Metal adjuster",
+        "Low profile"
+      ],
+      "categorySlug": "accessories",
+      "price": 89000,
+      "compareAtPrice": 0,
+      "isFeatured": true,
+      "images": [
+        "https://images.unsplash.com/photo-1611312449408-fcece27cdbb7?auto=format&fit=crop&w=1200&q=80",
+        "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=1200&q=80"
+      ],
+      "colors": [
+        {
+          "name": "Black",
+          "value": "black",
+          "hex": "#111111"
+        },
+        {
+          "name": "Cream",
+          "value": "cream",
+          "hex": "#E3D9C6"
+        },
+        {
+          "name": "Olive",
+          "value": "olive",
+          "hex": "#5A5F3D"
+        }
+      ],
+      "sizes": [
+        "ONE"
+      ],
+      "variants": [
+        {
+          "sku": "ACC-001-BLA-ONE",
+          "color": "black",
+          "size": "ONE",
+          "price": 89000,
+          "compareAtPrice": 0,
+          "stock": 3
+        },
+        {
+          "sku": "ACC-001-CRE-ONE",
+          "color": "cream",
+          "size": "ONE",
+          "price": 89000,
+          "compareAtPrice": 0,
+          "stock": 10
+        },
+        {
+          "sku": "ACC-001-OLI-ONE",
+          "color": "olive",
+          "size": "ONE",
+          "price": 89000,
+          "compareAtPrice": 0,
+          "stock": 5
+        }
+      ]
+    },
+    {
+      "slug": "canvas-tote",
+      "name": "Heavy Canvas Tote",
+      "subtitle": "16oz canvas",
+      "description": "A heavy canvas tote built for daily carry. Zippered interior pocket and a double-reinforced base.",
+      "details": [
+        "16oz cotton canvas",
+        "Zippered interior pocket",
+        "Reinforced base",
+        "40 × 38 × 12 cm"
+      ],
+      "categorySlug": "accessories",
+      "price": 119000,
+      "compareAtPrice": 0,
+      "isFeatured": false,
+      "images": [
+        "https://images.unsplash.com/photo-1578587018452-892bacefd3f2?auto=format&fit=crop&w=1200&q=80",
+        "https://images.unsplash.com/photo-1564859228273-274232fdb516?auto=format&fit=crop&w=1200&q=80"
+      ],
+      "colors": [
+        {
+          "name": "Cream",
+          "value": "cream",
+          "hex": "#E3D9C6"
+        },
+        {
+          "name": "Black",
+          "value": "black",
+          "hex": "#111111"
+        }
+      ],
+      "sizes": [
+        "ONE"
+      ],
+      "variants": [
+        {
+          "sku": "ACC-002-CRE-ONE",
+          "color": "cream",
+          "size": "ONE",
+          "price": 119000,
+          "compareAtPrice": 0,
+          "stock": 3
+        },
+        {
+          "sku": "ACC-002-BLA-ONE",
+          "color": "black",
+          "size": "ONE",
+          "price": 119000,
+          "compareAtPrice": 0,
+          "stock": 10
+        }
+      ]
+    },
+    {
+      "slug": "wool-beanie",
+      "name": "Ribbed Wool Beanie",
+      "subtitle": "Fold-over cuff",
+      "description": "A ribbed merino wool beanie with a fold-over cuff. Never too tight — comfortable all day.",
+      "details": [
+        "100% merino wool",
+        "Fold-over cuff",
+        "Woven label"
+      ],
+      "categorySlug": "accessories",
+      "price": 69000,
+      "compareAtPrice": 89000,
+      "isFeatured": false,
+      "images": [
+        "https://images.unsplash.com/photo-1576871337622-98d48d1cf531?auto=format&fit=crop&w=1200&q=80",
+        "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=1200&q=80"
+      ],
+      "colors": [
+        {
+          "name": "Black",
+          "value": "black",
+          "hex": "#111111"
+        },
+        {
+          "name": "Cream",
+          "value": "cream",
+          "hex": "#E3D9C6"
+        },
+        {
+          "name": "Rust",
+          "value": "rust",
+          "hex": "#A8432B"
+        },
+        {
+          "name": "Navy",
+          "value": "navy",
+          "hex": "#1F2A44"
+        }
+      ],
+      "sizes": [
+        "ONE"
+      ],
+      "variants": [
+        {
+          "sku": "ACC-003-BLA-ONE",
+          "color": "black",
+          "size": "ONE",
+          "price": 69000,
+          "compareAtPrice": 89000,
+          "stock": 3
+        },
+        {
+          "sku": "ACC-003-CRE-ONE",
+          "color": "cream",
+          "size": "ONE",
+          "price": 69000,
+          "compareAtPrice": 89000,
+          "stock": 10
+        },
+        {
+          "sku": "ACC-003-RUS-ONE",
+          "color": "rust",
+          "size": "ONE",
+          "price": 69000,
+          "compareAtPrice": 89000,
+          "stock": 5
+        },
+        {
+          "sku": "ACC-003-NAV-ONE",
+          "color": "navy",
+          "size": "ONE",
+          "price": 69000,
+          "compareAtPrice": 89000,
+          "stock": 12
+        }
+      ]
+    },
+    {
+      "slug": "oversized-logo-hoodie",
+      "name": "Oversized Logo Hoodie",
+      "subtitle": "Big back print",
+      "description": "An oversized hoodie with a logo printed across the full width of the back. The print is dyed into the fabric, so it won't crack in the wash.",
+      "details": [
+        "420 gsm cotton",
+        "Full back print",
+        "Relaxed oversized fit"
+      ],
+      "categorySlug": "hoodies",
+      "price": 299000,
+      "compareAtPrice": 0,
+      "isFeatured": false,
+      "images": [
+        "https://images.unsplash.com/photo-1626497764746-6dc36546b388?auto=format&fit=crop&w=1200&q=80",
+        "https://images.unsplash.com/photo-1612336307429-8a898d10e223?auto=format&fit=crop&w=1200&q=80"
+      ],
+      "colors": [
+        {
+          "name": "Black",
+          "value": "black",
+          "hex": "#111111"
+        },
+        {
+          "name": "Grey",
+          "value": "grey",
+          "hex": "#8A8A8A"
+        }
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "variants": [
+        {
+          "sku": "HOD-004-BLA-XS",
+          "color": "black",
+          "size": "XS",
+          "price": 299000,
+          "compareAtPrice": 0,
+          "stock": 3
+        },
+        {
+          "sku": "HOD-004-BLA-S",
+          "color": "black",
+          "size": "S",
+          "price": 299000,
+          "compareAtPrice": 0,
+          "stock": 8
+        },
+        {
+          "sku": "HOD-004-BLA-M",
+          "color": "black",
+          "size": "M",
+          "price": 299000,
+          "compareAtPrice": 0,
+          "stock": 13
+        },
+        {
+          "sku": "HOD-004-BLA-L",
+          "color": "black",
+          "size": "L",
+          "price": 299000,
+          "compareAtPrice": 0,
+          "stock": 6
+        },
+        {
+          "sku": "HOD-004-BLA-XL",
+          "color": "black",
+          "size": "XL",
+          "price": 299000,
+          "compareAtPrice": 0,
+          "stock": 11
+        },
+        {
+          "sku": "HOD-004-BLA-XXL",
+          "color": "black",
+          "size": "XXL",
+          "price": 299000,
+          "compareAtPrice": 0,
+          "stock": 4
+        },
+        {
+          "sku": "HOD-004-GRE-XS",
+          "color": "grey",
+          "size": "XS",
+          "price": 299000,
+          "compareAtPrice": 0,
+          "stock": 10
+        },
+        {
+          "sku": "HOD-004-GRE-S",
+          "color": "grey",
+          "size": "S",
+          "price": 299000,
+          "compareAtPrice": 0,
+          "stock": 3
+        },
+        {
+          "sku": "HOD-004-GRE-M",
+          "color": "grey",
+          "size": "M",
+          "price": 299000,
+          "compareAtPrice": 0,
+          "stock": 8
+        },
+        {
+          "sku": "HOD-004-GRE-L",
+          "color": "grey",
+          "size": "L",
+          "price": 299000,
+          "compareAtPrice": 0,
+          "stock": 13
+        },
+        {
+          "sku": "HOD-004-GRE-XL",
+          "color": "grey",
+          "size": "XL",
+          "price": 299000,
+          "compareAtPrice": 0,
+          "stock": 6
+        },
+        {
+          "sku": "HOD-004-GRE-XXL",
+          "color": "grey",
+          "size": "XXL",
+          "price": 299000,
+          "compareAtPrice": 0,
+          "stock": 11
+        }
+      ]
+    },
+    {
+      "slug": "half-zip-sweatshirt",
+      "name": "Half-Zip Sweatshirt",
+      "subtitle": "High collar",
+      "description": "A half-zip sweatshirt with a high collar. Wear it solo on cool mornings or layered in winter.",
+      "details": [
+        "360 gsm terry",
+        "YKK zipper",
+        "High collar"
+      ],
+      "categorySlug": "hoodies",
+      "price": 269000,
+      "compareAtPrice": 319000,
+      "isFeatured": false,
+      "images": [
+        "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=1200&q=80",
+        "https://images.unsplash.com/photo-1593030761757-71fae45fa0e7?auto=format&fit=crop&w=1200&q=80"
+      ],
+      "colors": [
+        {
+          "name": "Navy",
+          "value": "navy",
+          "hex": "#1F2A44"
+        },
+        {
+          "name": "Cream",
+          "value": "cream",
+          "hex": "#E3D9C6"
+        },
+        {
+          "name": "Olive",
+          "value": "olive",
+          "hex": "#5A5F3D"
+        }
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "variants": [
+        {
+          "sku": "HOD-005-NAV-XS",
+          "color": "navy",
+          "size": "XS",
+          "price": 269000,
+          "compareAtPrice": 319000,
+          "stock": 3
+        },
+        {
+          "sku": "HOD-005-NAV-S",
+          "color": "navy",
+          "size": "S",
+          "price": 269000,
+          "compareAtPrice": 319000,
+          "stock": 8
+        },
+        {
+          "sku": "HOD-005-NAV-M",
+          "color": "navy",
+          "size": "M",
+          "price": 269000,
+          "compareAtPrice": 319000,
+          "stock": 13
+        },
+        {
+          "sku": "HOD-005-NAV-L",
+          "color": "navy",
+          "size": "L",
+          "price": 269000,
+          "compareAtPrice": 319000,
+          "stock": 6
+        },
+        {
+          "sku": "HOD-005-NAV-XL",
+          "color": "navy",
+          "size": "XL",
+          "price": 269000,
+          "compareAtPrice": 319000,
+          "stock": 11
+        },
+        {
+          "sku": "HOD-005-NAV-XXL",
+          "color": "navy",
+          "size": "XXL",
+          "price": 269000,
+          "compareAtPrice": 319000,
+          "stock": 4
+        },
+        {
+          "sku": "HOD-005-CRE-XS",
+          "color": "cream",
+          "size": "XS",
+          "price": 269000,
+          "compareAtPrice": 319000,
+          "stock": 10
+        },
+        {
+          "sku": "HOD-005-CRE-S",
+          "color": "cream",
+          "size": "S",
+          "price": 269000,
+          "compareAtPrice": 319000,
+          "stock": 3
+        },
+        {
+          "sku": "HOD-005-CRE-M",
+          "color": "cream",
+          "size": "M",
+          "price": 269000,
+          "compareAtPrice": 319000,
+          "stock": 8
+        },
+        {
+          "sku": "HOD-005-CRE-L",
+          "color": "cream",
+          "size": "L",
+          "price": 269000,
+          "compareAtPrice": 319000,
+          "stock": 13
+        },
+        {
+          "sku": "HOD-005-CRE-XL",
+          "color": "cream",
+          "size": "XL",
+          "price": 269000,
+          "compareAtPrice": 319000,
+          "stock": 6
+        },
+        {
+          "sku": "HOD-005-CRE-XXL",
+          "color": "cream",
+          "size": "XXL",
+          "price": 269000,
+          "compareAtPrice": 319000,
+          "stock": 11
+        },
+        {
+          "sku": "HOD-005-OLI-XS",
+          "color": "olive",
+          "size": "XS",
+          "price": 269000,
+          "compareAtPrice": 319000,
+          "stock": 5
+        },
+        {
+          "sku": "HOD-005-OLI-S",
+          "color": "olive",
+          "size": "S",
+          "price": 269000,
+          "compareAtPrice": 319000,
+          "stock": 10
+        },
+        {
+          "sku": "HOD-005-OLI-M",
+          "color": "olive",
+          "size": "M",
+          "price": 269000,
+          "compareAtPrice": 319000,
+          "stock": 3
+        },
+        {
+          "sku": "HOD-005-OLI-L",
+          "color": "olive",
+          "size": "L",
+          "price": 269000,
+          "compareAtPrice": 319000,
+          "stock": 8
+        },
+        {
+          "sku": "HOD-005-OLI-XL",
+          "color": "olive",
+          "size": "XL",
+          "price": 269000,
+          "compareAtPrice": 319000,
+          "stock": 13
+        },
+        {
+          "sku": "HOD-005-OLI-XXL",
+          "color": "olive",
+          "size": "XXL",
+          "price": 269000,
+          "compareAtPrice": 319000,
+          "stock": 6
+        }
+      ]
+    },
+    {
+      "slug": "boxy-crop-hoodie",
+      "name": "Boxy Crop Hoodie",
+      "subtitle": "Cropped cut",
+      "description": "A boxy hoodie with a shortened hem. Made to pair with high-waisted pants.",
+      "details": [
+        "400 gsm cotton",
+        "Cropped boxy cut",
+        "Ribbed hem"
+      ],
+      "categorySlug": "hoodies",
+      "price": 259000,
+      "compareAtPrice": 0,
+      "isFeatured": false,
+      "images": [
+        "https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=1200&q=80",
+        "https://images.unsplash.com/photo-1588117305388-c2631a279f82?auto=format&fit=crop&w=1200&q=80"
+      ],
+      "colors": [
+        {
+          "name": "Cream",
+          "value": "cream",
+          "hex": "#E3D9C6"
+        },
+        {
+          "name": "Black",
+          "value": "black",
+          "hex": "#111111"
+        },
+        {
+          "name": "Rust",
+          "value": "rust",
+          "hex": "#A8432B"
+        }
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "variants": [
+        {
+          "sku": "HOD-006-CRE-S",
+          "color": "cream",
+          "size": "S",
+          "price": 259000,
+          "compareAtPrice": 0,
+          "stock": 3
+        },
+        {
+          "sku": "HOD-006-CRE-M",
+          "color": "cream",
+          "size": "M",
+          "price": 259000,
+          "compareAtPrice": 0,
+          "stock": 8
+        },
+        {
+          "sku": "HOD-006-CRE-L",
+          "color": "cream",
+          "size": "L",
+          "price": 259000,
+          "compareAtPrice": 0,
+          "stock": 13
+        },
+        {
+          "sku": "HOD-006-CRE-XL",
+          "color": "cream",
+          "size": "XL",
+          "price": 259000,
+          "compareAtPrice": 0,
+          "stock": 6
+        },
+        {
+          "sku": "HOD-006-BLA-S",
+          "color": "black",
+          "size": "S",
+          "price": 259000,
+          "compareAtPrice": 0,
+          "stock": 10
+        },
+        {
+          "sku": "HOD-006-BLA-M",
+          "color": "black",
+          "size": "M",
+          "price": 259000,
+          "compareAtPrice": 0,
+          "stock": 3
+        },
+        {
+          "sku": "HOD-006-BLA-L",
+          "color": "black",
+          "size": "L",
+          "price": 259000,
+          "compareAtPrice": 0,
+          "stock": 8
+        },
+        {
+          "sku": "HOD-006-BLA-XL",
+          "color": "black",
+          "size": "XL",
+          "price": 259000,
+          "compareAtPrice": 0,
+          "stock": 13
+        },
+        {
+          "sku": "HOD-006-RUS-S",
+          "color": "rust",
+          "size": "S",
+          "price": 259000,
+          "compareAtPrice": 0,
+          "stock": 5
+        },
+        {
+          "sku": "HOD-006-RUS-M",
+          "color": "rust",
+          "size": "M",
+          "price": 259000,
+          "compareAtPrice": 0,
+          "stock": 10
+        },
+        {
+          "sku": "HOD-006-RUS-L",
+          "color": "rust",
+          "size": "L",
+          "price": 259000,
+          "compareAtPrice": 0,
+          "stock": 3
+        },
+        {
+          "sku": "HOD-006-RUS-XL",
+          "color": "rust",
+          "size": "XL",
+          "price": 259000,
+          "compareAtPrice": 0,
+          "stock": 8
+        }
+      ]
+    },
+    {
+      "slug": "fleece-pullover",
+      "name": "Sherpa Fleece Pullover",
+      "subtitle": "Thick sherpa",
+      "description": "A pullover in thick sherpa fleece that feels like sheep's wool. One chest pocket and a half zip at the neck.",
+      "details": [
+        "Sherpa fleece",
+        "Chest pocket",
+        "Half zip"
+      ],
+      "categorySlug": "hoodies",
+      "price": 339000,
+      "compareAtPrice": 0,
+      "isFeatured": true,
+      "images": [
+        "https://images.unsplash.com/photo-1529720317453-c8da503f2051?auto=format&fit=crop&w=1200&q=80",
+        "https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?auto=format&fit=crop&w=1200&q=80"
+      ],
+      "colors": [
+        {
+          "name": "Cream",
+          "value": "cream",
+          "hex": "#E3D9C6"
+        },
+        {
+          "name": "Brown",
+          "value": "brown",
+          "hex": "#6B4A33"
+        }
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "variants": [
+        {
+          "sku": "HOD-007-CRE-XS",
+          "color": "cream",
+          "size": "XS",
+          "price": 339000,
+          "compareAtPrice": 0,
+          "stock": 3
+        },
+        {
+          "sku": "HOD-007-CRE-S",
+          "color": "cream",
+          "size": "S",
+          "price": 339000,
+          "compareAtPrice": 0,
+          "stock": 8
+        },
+        {
+          "sku": "HOD-007-CRE-M",
+          "color": "cream",
+          "size": "M",
+          "price": 339000,
+          "compareAtPrice": 0,
+          "stock": 13
+        },
+        {
+          "sku": "HOD-007-CRE-L",
+          "color": "cream",
+          "size": "L",
+          "price": 339000,
+          "compareAtPrice": 0,
+          "stock": 6
+        },
+        {
+          "sku": "HOD-007-CRE-XL",
+          "color": "cream",
+          "size": "XL",
+          "price": 339000,
+          "compareAtPrice": 0,
+          "stock": 11
+        },
+        {
+          "sku": "HOD-007-CRE-XXL",
+          "color": "cream",
+          "size": "XXL",
+          "price": 339000,
+          "compareAtPrice": 0,
+          "stock": 4
+        },
+        {
+          "sku": "HOD-007-BRO-XS",
+          "color": "brown",
+          "size": "XS",
+          "price": 339000,
+          "compareAtPrice": 0,
+          "stock": 0
+        },
+        {
+          "sku": "HOD-007-BRO-S",
+          "color": "brown",
+          "size": "S",
+          "price": 339000,
+          "compareAtPrice": 0,
+          "stock": 3
+        },
+        {
+          "sku": "HOD-007-BRO-M",
+          "color": "brown",
+          "size": "M",
+          "price": 339000,
+          "compareAtPrice": 0,
+          "stock": 8
+        },
+        {
+          "sku": "HOD-007-BRO-L",
+          "color": "brown",
+          "size": "L",
+          "price": 339000,
+          "compareAtPrice": 0,
+          "stock": 13
+        },
+        {
+          "sku": "HOD-007-BRO-XL",
+          "color": "brown",
+          "size": "XL",
+          "price": 339000,
+          "compareAtPrice": 0,
+          "stock": 6
+        },
+        {
+          "sku": "HOD-007-BRO-XXL",
+          "color": "brown",
+          "size": "XXL",
+          "price": 339000,
+          "compareAtPrice": 0,
+          "stock": 11
+        }
+      ]
+    },
+    {
+      "slug": "pocket-tee",
+      "name": "Pocket Tee",
+      "subtitle": "Chest pocket",
+      "description": "A simple tee with a single chest pocket. The most reliable pick in your daily rotation.",
+      "details": [
+        "100% cotton, 220 gsm",
+        "Chest pocket",
+        "Regular cut"
+      ],
+      "categorySlug": "t-shirts",
+      "price": 119000,
+      "compareAtPrice": 0,
+      "isFeatured": false,
+      "images": [
+        "https://images.unsplash.com/photo-1618354691373-d851c5c3a990?auto=format&fit=crop&w=1200&q=80",
+        "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=1200&q=80"
+      ],
+      "colors": [
+        {
+          "name": "White",
+          "value": "white",
+          "hex": "#F4F2ED"
+        },
+        {
+          "name": "Grey",
+          "value": "grey",
+          "hex": "#8A8A8A"
+        },
+        {
+          "name": "Olive",
+          "value": "olive",
+          "hex": "#5A5F3D"
+        }
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "variants": [
+        {
+          "sku": "TEE-004-WHI-XS",
+          "color": "white",
+          "size": "XS",
+          "price": 119000,
+          "compareAtPrice": 0,
+          "stock": 3
+        },
+        {
+          "sku": "TEE-004-WHI-S",
+          "color": "white",
+          "size": "S",
+          "price": 119000,
+          "compareAtPrice": 0,
+          "stock": 8
+        },
+        {
+          "sku": "TEE-004-WHI-M",
+          "color": "white",
+          "size": "M",
+          "price": 119000,
+          "compareAtPrice": 0,
+          "stock": 13
+        },
+        {
+          "sku": "TEE-004-WHI-L",
+          "color": "white",
+          "size": "L",
+          "price": 119000,
+          "compareAtPrice": 0,
+          "stock": 6
+        },
+        {
+          "sku": "TEE-004-WHI-XL",
+          "color": "white",
+          "size": "XL",
+          "price": 119000,
+          "compareAtPrice": 0,
+          "stock": 11
+        },
+        {
+          "sku": "TEE-004-WHI-XXL",
+          "color": "white",
+          "size": "XXL",
+          "price": 119000,
+          "compareAtPrice": 0,
+          "stock": 4
+        },
+        {
+          "sku": "TEE-004-GRE-XS",
+          "color": "grey",
+          "size": "XS",
+          "price": 119000,
+          "compareAtPrice": 0,
+          "stock": 10
+        },
+        {
+          "sku": "TEE-004-GRE-S",
+          "color": "grey",
+          "size": "S",
+          "price": 119000,
+          "compareAtPrice": 0,
+          "stock": 3
+        },
+        {
+          "sku": "TEE-004-GRE-M",
+          "color": "grey",
+          "size": "M",
+          "price": 119000,
+          "compareAtPrice": 0,
+          "stock": 8
+        },
+        {
+          "sku": "TEE-004-GRE-L",
+          "color": "grey",
+          "size": "L",
+          "price": 119000,
+          "compareAtPrice": 0,
+          "stock": 13
+        },
+        {
+          "sku": "TEE-004-GRE-XL",
+          "color": "grey",
+          "size": "XL",
+          "price": 119000,
+          "compareAtPrice": 0,
+          "stock": 6
+        },
+        {
+          "sku": "TEE-004-GRE-XXL",
+          "color": "grey",
+          "size": "XXL",
+          "price": 119000,
+          "compareAtPrice": 0,
+          "stock": 11
+        },
+        {
+          "sku": "TEE-004-OLI-XS",
+          "color": "olive",
+          "size": "XS",
+          "price": 119000,
+          "compareAtPrice": 0,
+          "stock": 5
+        },
+        {
+          "sku": "TEE-004-OLI-S",
+          "color": "olive",
+          "size": "S",
+          "price": 119000,
+          "compareAtPrice": 0,
+          "stock": 10
+        },
+        {
+          "sku": "TEE-004-OLI-M",
+          "color": "olive",
+          "size": "M",
+          "price": 119000,
+          "compareAtPrice": 0,
+          "stock": 3
+        },
+        {
+          "sku": "TEE-004-OLI-L",
+          "color": "olive",
+          "size": "L",
+          "price": 119000,
+          "compareAtPrice": 0,
+          "stock": 8
+        },
+        {
+          "sku": "TEE-004-OLI-XL",
+          "color": "olive",
+          "size": "XL",
+          "price": 119000,
+          "compareAtPrice": 0,
+          "stock": 13
+        },
+        {
+          "sku": "TEE-004-OLI-XXL",
+          "color": "olive",
+          "size": "XXL",
+          "price": 119000,
+          "compareAtPrice": 0,
+          "stock": 6
+        }
+      ]
+    },
+    {
+      "slug": "striped-tee",
+      "name": "Striped Tee",
+      "subtitle": "Horizontal stripes",
+      "description": "A tee with woven-in horizontal stripes. The stripes are knit, not printed — they'll never fade.",
+      "details": [
+        "100% cotton",
+        "Woven stripes",
+        "Regular cut"
+      ],
+      "categorySlug": "t-shirts",
+      "price": 139000,
+      "compareAtPrice": 0,
+      "isFeatured": false,
+      "images": [
+        "https://images.unsplash.com/photo-1554568218-0f1715e72254?auto=format&fit=crop&w=1200&q=80",
+        "https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?auto=format&fit=crop&w=1200&q=80"
+      ],
+      "colors": [
+        {
+          "name": "Cream",
+          "value": "cream",
+          "hex": "#E3D9C6"
+        },
+        {
+          "name": "Navy",
+          "value": "navy",
+          "hex": "#1F2A44"
+        }
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "variants": [
+        {
+          "sku": "TEE-005-CRE-S",
+          "color": "cream",
+          "size": "S",
+          "price": 139000,
+          "compareAtPrice": 0,
+          "stock": 3
+        },
+        {
+          "sku": "TEE-005-CRE-M",
+          "color": "cream",
+          "size": "M",
+          "price": 139000,
+          "compareAtPrice": 0,
+          "stock": 8
+        },
+        {
+          "sku": "TEE-005-CRE-L",
+          "color": "cream",
+          "size": "L",
+          "price": 139000,
+          "compareAtPrice": 0,
+          "stock": 13
+        },
+        {
+          "sku": "TEE-005-CRE-XL",
+          "color": "cream",
+          "size": "XL",
+          "price": 139000,
+          "compareAtPrice": 0,
+          "stock": 6
+        },
+        {
+          "sku": "TEE-005-NAV-S",
+          "color": "navy",
+          "size": "S",
+          "price": 139000,
+          "compareAtPrice": 0,
+          "stock": 10
+        },
+        {
+          "sku": "TEE-005-NAV-M",
+          "color": "navy",
+          "size": "M",
+          "price": 139000,
+          "compareAtPrice": 0,
+          "stock": 3
+        },
+        {
+          "sku": "TEE-005-NAV-L",
+          "color": "navy",
+          "size": "L",
+          "price": 139000,
+          "compareAtPrice": 0,
+          "stock": 8
+        },
+        {
+          "sku": "TEE-005-NAV-XL",
+          "color": "navy",
+          "size": "XL",
+          "price": 139000,
+          "compareAtPrice": 0,
+          "stock": 13
+        }
+      ]
+    },
+    {
+      "slug": "heavy-boxy-tee",
+      "name": "Heavy Boxy Tee",
+      "subtitle": "280 gsm",
+      "description": "A boxy tee in heavyweight fabric. Holds its shape, so it looks sharp worn on its own.",
+      "details": [
+        "100% cotton, 280 gsm",
+        "Boxy cut",
+        "Double-layered collar"
+      ],
+      "categorySlug": "t-shirts",
+      "price": 159000,
+      "compareAtPrice": 0,
+      "isFeatured": true,
+      "images": [
+        "https://images.unsplash.com/photo-1517445312882-bc9910d016b7?auto=format&fit=crop&w=1200&q=80",
+        "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=1200&q=80"
+      ],
+      "colors": [
+        {
+          "name": "Black",
+          "value": "black",
+          "hex": "#111111"
+        },
+        {
+          "name": "White",
+          "value": "white",
+          "hex": "#F4F2ED"
+        },
+        {
+          "name": "Cream",
+          "value": "cream",
+          "hex": "#E3D9C6"
+        }
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "variants": [
+        {
+          "sku": "TEE-006-BLA-XS",
+          "color": "black",
+          "size": "XS",
+          "price": 159000,
+          "compareAtPrice": 0,
+          "stock": 3
+        },
+        {
+          "sku": "TEE-006-BLA-S",
+          "color": "black",
+          "size": "S",
+          "price": 159000,
+          "compareAtPrice": 0,
+          "stock": 8
+        },
+        {
+          "sku": "TEE-006-BLA-M",
+          "color": "black",
+          "size": "M",
+          "price": 159000,
+          "compareAtPrice": 0,
+          "stock": 13
+        },
+        {
+          "sku": "TEE-006-BLA-L",
+          "color": "black",
+          "size": "L",
+          "price": 159000,
+          "compareAtPrice": 0,
+          "stock": 6
+        },
+        {
+          "sku": "TEE-006-BLA-XL",
+          "color": "black",
+          "size": "XL",
+          "price": 159000,
+          "compareAtPrice": 0,
+          "stock": 11
+        },
+        {
+          "sku": "TEE-006-BLA-XXL",
+          "color": "black",
+          "size": "XXL",
+          "price": 159000,
+          "compareAtPrice": 0,
+          "stock": 4
+        },
+        {
+          "sku": "TEE-006-WHI-XS",
+          "color": "white",
+          "size": "XS",
+          "price": 159000,
+          "compareAtPrice": 0,
+          "stock": 10
+        },
+        {
+          "sku": "TEE-006-WHI-S",
+          "color": "white",
+          "size": "S",
+          "price": 159000,
+          "compareAtPrice": 0,
+          "stock": 3
+        },
+        {
+          "sku": "TEE-006-WHI-M",
+          "color": "white",
+          "size": "M",
+          "price": 159000,
+          "compareAtPrice": 0,
+          "stock": 8
+        },
+        {
+          "sku": "TEE-006-WHI-L",
+          "color": "white",
+          "size": "L",
+          "price": 159000,
+          "compareAtPrice": 0,
+          "stock": 13
+        },
+        {
+          "sku": "TEE-006-WHI-XL",
+          "color": "white",
+          "size": "XL",
+          "price": 159000,
+          "compareAtPrice": 0,
+          "stock": 6
+        },
+        {
+          "sku": "TEE-006-WHI-XXL",
+          "color": "white",
+          "size": "XXL",
+          "price": 159000,
+          "compareAtPrice": 0,
+          "stock": 11
+        },
+        {
+          "sku": "TEE-006-CRE-XS",
+          "color": "cream",
+          "size": "XS",
+          "price": 159000,
+          "compareAtPrice": 0,
+          "stock": 5
+        },
+        {
+          "sku": "TEE-006-CRE-S",
+          "color": "cream",
+          "size": "S",
+          "price": 159000,
+          "compareAtPrice": 0,
+          "stock": 10
+        },
+        {
+          "sku": "TEE-006-CRE-M",
+          "color": "cream",
+          "size": "M",
+          "price": 159000,
+          "compareAtPrice": 0,
+          "stock": 3
+        },
+        {
+          "sku": "TEE-006-CRE-L",
+          "color": "cream",
+          "size": "L",
+          "price": 159000,
+          "compareAtPrice": 0,
+          "stock": 8
+        },
+        {
+          "sku": "TEE-006-CRE-XL",
+          "color": "cream",
+          "size": "XL",
+          "price": 159000,
+          "compareAtPrice": 0,
+          "stock": 13
+        },
+        {
+          "sku": "TEE-006-CRE-XXL",
+          "color": "cream",
+          "size": "XXL",
+          "price": 159000,
+          "compareAtPrice": 0,
+          "stock": 6
+        }
+      ]
+    },
+    {
+      "slug": "mock-neck-tee",
+      "name": "Mock Neck Tee",
+      "subtitle": "Mock neck",
+      "description": "A long-sleeve tee with a slightly raised neckline. A comfortable base layer for the cold season.",
+      "details": [
+        "95% cotton, 5% elastane",
+        "Mock neck collar",
+        "Slim cut"
+      ],
+      "categorySlug": "t-shirts",
+      "price": 169000,
+      "compareAtPrice": 199000,
+      "isFeatured": false,
+      "images": [
+        "https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=1200&q=80",
+        "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=1200&q=80"
+      ],
+      "colors": [
+        {
+          "name": "Black",
+          "value": "black",
+          "hex": "#111111"
+        },
+        {
+          "name": "Grey",
+          "value": "grey",
+          "hex": "#8A8A8A"
+        }
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "variants": [
+        {
+          "sku": "TEE-007-BLA-S",
+          "color": "black",
+          "size": "S",
+          "price": 169000,
+          "compareAtPrice": 199000,
+          "stock": 3
+        },
+        {
+          "sku": "TEE-007-BLA-M",
+          "color": "black",
+          "size": "M",
+          "price": 169000,
+          "compareAtPrice": 199000,
+          "stock": 8
+        },
+        {
+          "sku": "TEE-007-BLA-L",
+          "color": "black",
+          "size": "L",
+          "price": 169000,
+          "compareAtPrice": 199000,
+          "stock": 13
+        },
+        {
+          "sku": "TEE-007-BLA-XL",
+          "color": "black",
+          "size": "XL",
+          "price": 169000,
+          "compareAtPrice": 199000,
+          "stock": 6
+        },
+        {
+          "sku": "TEE-007-GRE-S",
+          "color": "grey",
+          "size": "S",
+          "price": 169000,
+          "compareAtPrice": 199000,
+          "stock": 10
+        },
+        {
+          "sku": "TEE-007-GRE-M",
+          "color": "grey",
+          "size": "M",
+          "price": 169000,
+          "compareAtPrice": 199000,
+          "stock": 3
+        },
+        {
+          "sku": "TEE-007-GRE-L",
+          "color": "grey",
+          "size": "L",
+          "price": 169000,
+          "compareAtPrice": 199000,
+          "stock": 8
+        },
+        {
+          "sku": "TEE-007-GRE-XL",
+          "color": "grey",
+          "size": "XL",
+          "price": 169000,
+          "compareAtPrice": 199000,
+          "stock": 13
+        }
+      ]
+    },
+    {
+      "slug": "wool-overcoat",
+      "name": "Wool Overcoat",
+      "subtitle": "Wool coat",
+      "description": "A wool overcoat that falls just above the knee. Double-breasted, with wide lapels. Built for winter in the city.",
+      "details": [
+        "80% wool, 20% polyamide",
+        "Double-breasted",
+        "Silk lining"
+      ],
+      "categorySlug": "outerwear",
+      "price": 899000,
+      "compareAtPrice": 0,
+      "isFeatured": true,
+      "images": [
+        "https://images.unsplash.com/photo-1603252109303-2751441dd157?auto=format&fit=crop&w=1200&q=80",
+        "https://images.unsplash.com/photo-1536766820879-059fec98ec0a?auto=format&fit=crop&w=1200&q=80"
+      ],
+      "colors": [
+        {
+          "name": "Black",
+          "value": "black",
+          "hex": "#111111"
+        },
+        {
+          "name": "Brown",
+          "value": "brown",
+          "hex": "#6B4A33"
+        },
+        {
+          "name": "Navy",
+          "value": "navy",
+          "hex": "#1F2A44"
+        }
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "variants": [
+        {
+          "sku": "OUT-004-BLA-XS",
+          "color": "black",
+          "size": "XS",
+          "price": 899000,
+          "compareAtPrice": 0,
+          "stock": 3
+        },
+        {
+          "sku": "OUT-004-BLA-S",
+          "color": "black",
+          "size": "S",
+          "price": 899000,
+          "compareAtPrice": 0,
+          "stock": 8
+        },
+        {
+          "sku": "OUT-004-BLA-M",
+          "color": "black",
+          "size": "M",
+          "price": 899000,
+          "compareAtPrice": 0,
+          "stock": 13
+        },
+        {
+          "sku": "OUT-004-BLA-L",
+          "color": "black",
+          "size": "L",
+          "price": 899000,
+          "compareAtPrice": 0,
+          "stock": 6
+        },
+        {
+          "sku": "OUT-004-BLA-XL",
+          "color": "black",
+          "size": "XL",
+          "price": 899000,
+          "compareAtPrice": 0,
+          "stock": 11
+        },
+        {
+          "sku": "OUT-004-BLA-XXL",
+          "color": "black",
+          "size": "XXL",
+          "price": 899000,
+          "compareAtPrice": 0,
+          "stock": 4
+        },
+        {
+          "sku": "OUT-004-BRO-XS",
+          "color": "brown",
+          "size": "XS",
+          "price": 899000,
+          "compareAtPrice": 0,
+          "stock": 10
+        },
+        {
+          "sku": "OUT-004-BRO-S",
+          "color": "brown",
+          "size": "S",
+          "price": 899000,
+          "compareAtPrice": 0,
+          "stock": 3
+        },
+        {
+          "sku": "OUT-004-BRO-M",
+          "color": "brown",
+          "size": "M",
+          "price": 899000,
+          "compareAtPrice": 0,
+          "stock": 8
+        },
+        {
+          "sku": "OUT-004-BRO-L",
+          "color": "brown",
+          "size": "L",
+          "price": 899000,
+          "compareAtPrice": 0,
+          "stock": 13
+        },
+        {
+          "sku": "OUT-004-BRO-XL",
+          "color": "brown",
+          "size": "XL",
+          "price": 899000,
+          "compareAtPrice": 0,
+          "stock": 6
+        },
+        {
+          "sku": "OUT-004-BRO-XXL",
+          "color": "brown",
+          "size": "XXL",
+          "price": 899000,
+          "compareAtPrice": 0,
+          "stock": 11
+        },
+        {
+          "sku": "OUT-004-NAV-XS",
+          "color": "navy",
+          "size": "XS",
+          "price": 899000,
+          "compareAtPrice": 0,
+          "stock": 0
+        },
+        {
+          "sku": "OUT-004-NAV-S",
+          "color": "navy",
+          "size": "S",
+          "price": 899000,
+          "compareAtPrice": 0,
+          "stock": 0
+        },
+        {
+          "sku": "OUT-004-NAV-M",
+          "color": "navy",
+          "size": "M",
+          "price": 899000,
+          "compareAtPrice": 0,
+          "stock": 3
+        },
+        {
+          "sku": "OUT-004-NAV-L",
+          "color": "navy",
+          "size": "L",
+          "price": 899000,
+          "compareAtPrice": 0,
+          "stock": 8
+        },
+        {
+          "sku": "OUT-004-NAV-XL",
+          "color": "navy",
+          "size": "XL",
+          "price": 899000,
+          "compareAtPrice": 0,
+          "stock": 13
+        },
+        {
+          "sku": "OUT-004-NAV-XXL",
+          "color": "navy",
+          "size": "XXL",
+          "price": 899000,
+          "compareAtPrice": 0,
+          "stock": 6
+        }
+      ]
+    },
+    {
+      "slug": "denim-trucker-jacket",
+      "name": "Denim Trucker Jacket",
+      "subtitle": "13oz denim",
+      "description": "A classic trucker-style denim jacket. Unwashed denim that develops its own character over time.",
+      "details": [
+        "13oz raw denim",
+        "Copper buttons",
+        "Two chest pockets"
+      ],
+      "categorySlug": "outerwear",
+      "price": 419000,
+      "compareAtPrice": 0,
+      "isFeatured": false,
+      "images": [
+        "https://images.unsplash.com/photo-1527719327859-c6ce80353573?auto=format&fit=crop&w=1200&q=80",
+        "https://images.unsplash.com/photo-1489987707025-afc232f7ea0f?auto=format&fit=crop&w=1200&q=80"
+      ],
+      "colors": [
+        {
+          "name": "Navy",
+          "value": "navy",
+          "hex": "#1F2A44"
+        },
+        {
+          "name": "Black",
+          "value": "black",
+          "hex": "#111111"
+        }
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "variants": [
+        {
+          "sku": "OUT-005-NAV-XS",
+          "color": "navy",
+          "size": "XS",
+          "price": 419000,
+          "compareAtPrice": 0,
+          "stock": 3
+        },
+        {
+          "sku": "OUT-005-NAV-S",
+          "color": "navy",
+          "size": "S",
+          "price": 419000,
+          "compareAtPrice": 0,
+          "stock": 8
+        },
+        {
+          "sku": "OUT-005-NAV-M",
+          "color": "navy",
+          "size": "M",
+          "price": 419000,
+          "compareAtPrice": 0,
+          "stock": 13
+        },
+        {
+          "sku": "OUT-005-NAV-L",
+          "color": "navy",
+          "size": "L",
+          "price": 419000,
+          "compareAtPrice": 0,
+          "stock": 6
+        },
+        {
+          "sku": "OUT-005-NAV-XL",
+          "color": "navy",
+          "size": "XL",
+          "price": 419000,
+          "compareAtPrice": 0,
+          "stock": 11
+        },
+        {
+          "sku": "OUT-005-NAV-XXL",
+          "color": "navy",
+          "size": "XXL",
+          "price": 419000,
+          "compareAtPrice": 0,
+          "stock": 4
+        },
+        {
+          "sku": "OUT-005-BLA-XS",
+          "color": "black",
+          "size": "XS",
+          "price": 419000,
+          "compareAtPrice": 0,
+          "stock": 10
+        },
+        {
+          "sku": "OUT-005-BLA-S",
+          "color": "black",
+          "size": "S",
+          "price": 419000,
+          "compareAtPrice": 0,
+          "stock": 3
+        },
+        {
+          "sku": "OUT-005-BLA-M",
+          "color": "black",
+          "size": "M",
+          "price": 419000,
+          "compareAtPrice": 0,
+          "stock": 8
+        },
+        {
+          "sku": "OUT-005-BLA-L",
+          "color": "black",
+          "size": "L",
+          "price": 419000,
+          "compareAtPrice": 0,
+          "stock": 13
+        },
+        {
+          "sku": "OUT-005-BLA-XL",
+          "color": "black",
+          "size": "XL",
+          "price": 419000,
+          "compareAtPrice": 0,
+          "stock": 6
+        },
+        {
+          "sku": "OUT-005-BLA-XXL",
+          "color": "black",
+          "size": "XXL",
+          "price": 419000,
+          "compareAtPrice": 0,
+          "stock": 11
+        }
+      ]
+    },
+    {
+      "slug": "quilted-liner-jacket",
+      "name": "Quilted Liner Jacket",
+      "subtitle": "Lightly quilted",
+      "description": "A thin quilted jacket. On its own in autumn, under a coat in winter.",
+      "details": [
+        "Nylon shell",
+        "Quilted fill",
+        "Lightweight, 420 g"
+      ],
+      "categorySlug": "outerwear",
+      "price": 389000,
+      "compareAtPrice": 459000,
+      "isFeatured": false,
+      "images": [
+        "https://images.unsplash.com/photo-1581655353564-df123a1eb820?auto=format&fit=crop&w=1200&q=80",
+        "https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=1200&q=80"
+      ],
+      "colors": [
+        {
+          "name": "Olive",
+          "value": "olive",
+          "hex": "#5A5F3D"
+        },
+        {
+          "name": "Black",
+          "value": "black",
+          "hex": "#111111"
+        },
+        {
+          "name": "Cream",
+          "value": "cream",
+          "hex": "#E3D9C6"
+        }
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "variants": [
+        {
+          "sku": "OUT-006-OLI-XS",
+          "color": "olive",
+          "size": "XS",
+          "price": 389000,
+          "compareAtPrice": 459000,
+          "stock": 3
+        },
+        {
+          "sku": "OUT-006-OLI-S",
+          "color": "olive",
+          "size": "S",
+          "price": 389000,
+          "compareAtPrice": 459000,
+          "stock": 8
+        },
+        {
+          "sku": "OUT-006-OLI-M",
+          "color": "olive",
+          "size": "M",
+          "price": 389000,
+          "compareAtPrice": 459000,
+          "stock": 13
+        },
+        {
+          "sku": "OUT-006-OLI-L",
+          "color": "olive",
+          "size": "L",
+          "price": 389000,
+          "compareAtPrice": 459000,
+          "stock": 6
+        },
+        {
+          "sku": "OUT-006-OLI-XL",
+          "color": "olive",
+          "size": "XL",
+          "price": 389000,
+          "compareAtPrice": 459000,
+          "stock": 11
+        },
+        {
+          "sku": "OUT-006-OLI-XXL",
+          "color": "olive",
+          "size": "XXL",
+          "price": 389000,
+          "compareAtPrice": 459000,
+          "stock": 4
+        },
+        {
+          "sku": "OUT-006-BLA-XS",
+          "color": "black",
+          "size": "XS",
+          "price": 389000,
+          "compareAtPrice": 459000,
+          "stock": 10
+        },
+        {
+          "sku": "OUT-006-BLA-S",
+          "color": "black",
+          "size": "S",
+          "price": 389000,
+          "compareAtPrice": 459000,
+          "stock": 3
+        },
+        {
+          "sku": "OUT-006-BLA-M",
+          "color": "black",
+          "size": "M",
+          "price": 389000,
+          "compareAtPrice": 459000,
+          "stock": 8
+        },
+        {
+          "sku": "OUT-006-BLA-L",
+          "color": "black",
+          "size": "L",
+          "price": 389000,
+          "compareAtPrice": 459000,
+          "stock": 13
+        },
+        {
+          "sku": "OUT-006-BLA-XL",
+          "color": "black",
+          "size": "XL",
+          "price": 389000,
+          "compareAtPrice": 459000,
+          "stock": 6
+        },
+        {
+          "sku": "OUT-006-BLA-XXL",
+          "color": "black",
+          "size": "XXL",
+          "price": 389000,
+          "compareAtPrice": 459000,
+          "stock": 11
+        },
+        {
+          "sku": "OUT-006-CRE-XS",
+          "color": "cream",
+          "size": "XS",
+          "price": 389000,
+          "compareAtPrice": 459000,
+          "stock": 5
+        },
+        {
+          "sku": "OUT-006-CRE-S",
+          "color": "cream",
+          "size": "S",
+          "price": 389000,
+          "compareAtPrice": 459000,
+          "stock": 10
+        },
+        {
+          "sku": "OUT-006-CRE-M",
+          "color": "cream",
+          "size": "M",
+          "price": 389000,
+          "compareAtPrice": 459000,
+          "stock": 3
+        },
+        {
+          "sku": "OUT-006-CRE-L",
+          "color": "cream",
+          "size": "L",
+          "price": 389000,
+          "compareAtPrice": 459000,
+          "stock": 8
+        },
+        {
+          "sku": "OUT-006-CRE-XL",
+          "color": "cream",
+          "size": "XL",
+          "price": 389000,
+          "compareAtPrice": 459000,
+          "stock": 13
+        },
+        {
+          "sku": "OUT-006-CRE-XXL",
+          "color": "cream",
+          "size": "XXL",
+          "price": 389000,
+          "compareAtPrice": 459000,
+          "stock": 6
+        }
+      ]
+    },
+    {
+      "slug": "down-parka",
+      "name": "Expedition Down Parka",
+      "subtitle": "Rated to -35°C",
+      "description": "A long parka for the coldest days. 800 fill power duck down and a fur-trimmed hood.",
+      "details": [
+        "800 fill power duck down",
+        "Water-repellent shell",
+        "-35°C",
+        "Detachable fur trim"
+      ],
+      "categorySlug": "outerwear",
+      "price": 1290000,
+      "compareAtPrice": 0,
+      "isFeatured": true,
+      "images": [
+        "https://images.unsplash.com/photo-1551488831-00ddcb6c6bd3?auto=format&fit=crop&w=1200&q=80",
+        "https://images.unsplash.com/photo-1603252109303-2751441dd157?auto=format&fit=crop&w=1200&q=80"
+      ],
+      "colors": [
+        {
+          "name": "Black",
+          "value": "black",
+          "hex": "#111111"
+        },
+        {
+          "name": "Olive",
+          "value": "olive",
+          "hex": "#5A5F3D"
+        }
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "variants": [
+        {
+          "sku": "OUT-007-BLA-XS",
+          "color": "black",
+          "size": "XS",
+          "price": 1290000,
+          "compareAtPrice": 0,
+          "stock": 3
+        },
+        {
+          "sku": "OUT-007-BLA-S",
+          "color": "black",
+          "size": "S",
+          "price": 1290000,
+          "compareAtPrice": 0,
+          "stock": 8
+        },
+        {
+          "sku": "OUT-007-BLA-M",
+          "color": "black",
+          "size": "M",
+          "price": 1290000,
+          "compareAtPrice": 0,
+          "stock": 13
+        },
+        {
+          "sku": "OUT-007-BLA-L",
+          "color": "black",
+          "size": "L",
+          "price": 1290000,
+          "compareAtPrice": 0,
+          "stock": 6
+        },
+        {
+          "sku": "OUT-007-BLA-XL",
+          "color": "black",
+          "size": "XL",
+          "price": 1290000,
+          "compareAtPrice": 0,
+          "stock": 11
+        },
+        {
+          "sku": "OUT-007-BLA-XXL",
+          "color": "black",
+          "size": "XXL",
+          "price": 1290000,
+          "compareAtPrice": 0,
+          "stock": 4
+        },
+        {
+          "sku": "OUT-007-OLI-XS",
+          "color": "olive",
+          "size": "XS",
+          "price": 1290000,
+          "compareAtPrice": 0,
+          "stock": 10
+        },
+        {
+          "sku": "OUT-007-OLI-S",
+          "color": "olive",
+          "size": "S",
+          "price": 1290000,
+          "compareAtPrice": 0,
+          "stock": 3
+        },
+        {
+          "sku": "OUT-007-OLI-M",
+          "color": "olive",
+          "size": "M",
+          "price": 1290000,
+          "compareAtPrice": 0,
+          "stock": 8
+        },
+        {
+          "sku": "OUT-007-OLI-L",
+          "color": "olive",
+          "size": "L",
+          "price": 1290000,
+          "compareAtPrice": 0,
+          "stock": 13
+        },
+        {
+          "sku": "OUT-007-OLI-XL",
+          "color": "olive",
+          "size": "XL",
+          "price": 1290000,
+          "compareAtPrice": 0,
+          "stock": 6
+        },
+        {
+          "sku": "OUT-007-OLI-XXL",
+          "color": "olive",
+          "size": "XXL",
+          "price": 1290000,
+          "compareAtPrice": 0,
+          "stock": 11
+        }
+      ]
+    },
+    {
+      "slug": "cashmere-turtleneck",
+      "name": "Cashmere Turtleneck",
+      "subtitle": "Turtleneck",
+      "description": "A pure cashmere turtleneck. Thin yet warm, and soft against the skin.",
+      "details": [
+        "100% Mongolian cashmere",
+        "Turtleneck collar",
+        "Hand wash"
+      ],
+      "categorySlug": "knitwear",
+      "price": 729000,
+      "compareAtPrice": 0,
+      "isFeatured": true,
+      "images": [
+        "https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?auto=format&fit=crop&w=1200&q=80",
+        "https://images.unsplash.com/photo-1503341504253-dff4815485f1?auto=format&fit=crop&w=1200&q=80"
+      ],
+      "colors": [
+        {
+          "name": "Black",
+          "value": "black",
+          "hex": "#111111"
+        },
+        {
+          "name": "Cream",
+          "value": "cream",
+          "hex": "#E3D9C6"
+        },
+        {
+          "name": "Grey",
+          "value": "grey",
+          "hex": "#8A8A8A"
+        }
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "variants": [
+        {
+          "sku": "KNT-004-BLA-S",
+          "color": "black",
+          "size": "S",
+          "price": 729000,
+          "compareAtPrice": 0,
+          "stock": 3
+        },
+        {
+          "sku": "KNT-004-BLA-M",
+          "color": "black",
+          "size": "M",
+          "price": 729000,
+          "compareAtPrice": 0,
+          "stock": 8
+        },
+        {
+          "sku": "KNT-004-BLA-L",
+          "color": "black",
+          "size": "L",
+          "price": 729000,
+          "compareAtPrice": 0,
+          "stock": 13
+        },
+        {
+          "sku": "KNT-004-BLA-XL",
+          "color": "black",
+          "size": "XL",
+          "price": 729000,
+          "compareAtPrice": 0,
+          "stock": 6
+        },
+        {
+          "sku": "KNT-004-CRE-S",
+          "color": "cream",
+          "size": "S",
+          "price": 729000,
+          "compareAtPrice": 0,
+          "stock": 10
+        },
+        {
+          "sku": "KNT-004-CRE-M",
+          "color": "cream",
+          "size": "M",
+          "price": 729000,
+          "compareAtPrice": 0,
+          "stock": 3
+        },
+        {
+          "sku": "KNT-004-CRE-L",
+          "color": "cream",
+          "size": "L",
+          "price": 729000,
+          "compareAtPrice": 0,
+          "stock": 8
+        },
+        {
+          "sku": "KNT-004-CRE-XL",
+          "color": "cream",
+          "size": "XL",
+          "price": 729000,
+          "compareAtPrice": 0,
+          "stock": 13
+        },
+        {
+          "sku": "KNT-004-GRE-S",
+          "color": "grey",
+          "size": "S",
+          "price": 729000,
+          "compareAtPrice": 0,
+          "stock": 5
+        },
+        {
+          "sku": "KNT-004-GRE-M",
+          "color": "grey",
+          "size": "M",
+          "price": 729000,
+          "compareAtPrice": 0,
+          "stock": 10
+        },
+        {
+          "sku": "KNT-004-GRE-L",
+          "color": "grey",
+          "size": "L",
+          "price": 729000,
+          "compareAtPrice": 0,
+          "stock": 3
+        },
+        {
+          "sku": "KNT-004-GRE-XL",
+          "color": "grey",
+          "size": "XL",
+          "price": 729000,
+          "compareAtPrice": 0,
+          "stock": 8
+        }
+      ]
+    },
+    {
+      "slug": "wool-cardigan",
+      "name": "Wool Cardigan",
+      "subtitle": "Button-up",
+      "description": "A button-up wool cardigan. Two pockets, relaxed cut. Made to wear over a tee or shirt.",
+      "details": [
+        "100% merino wool",
+        "Horn buttons",
+        "Two pockets"
+      ],
+      "categorySlug": "knitwear",
+      "price": 489000,
+      "compareAtPrice": 0,
+      "isFeatured": false,
+      "images": [
+        "https://images.unsplash.com/photo-1529720317453-c8da503f2051?auto=format&fit=crop&w=1200&q=80",
+        "https://images.unsplash.com/photo-1434389677669-e08b4cac3105?auto=format&fit=crop&w=1200&q=80"
+      ],
+      "colors": [
+        {
+          "name": "Grey",
+          "value": "grey",
+          "hex": "#8A8A8A"
+        },
+        {
+          "name": "Brown",
+          "value": "brown",
+          "hex": "#6B4A33"
+        },
+        {
+          "name": "Navy",
+          "value": "navy",
+          "hex": "#1F2A44"
+        }
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "variants": [
+        {
+          "sku": "KNT-005-GRE-S",
+          "color": "grey",
+          "size": "S",
+          "price": 489000,
+          "compareAtPrice": 0,
+          "stock": 3
+        },
+        {
+          "sku": "KNT-005-GRE-M",
+          "color": "grey",
+          "size": "M",
+          "price": 489000,
+          "compareAtPrice": 0,
+          "stock": 8
+        },
+        {
+          "sku": "KNT-005-GRE-L",
+          "color": "grey",
+          "size": "L",
+          "price": 489000,
+          "compareAtPrice": 0,
+          "stock": 13
+        },
+        {
+          "sku": "KNT-005-GRE-XL",
+          "color": "grey",
+          "size": "XL",
+          "price": 489000,
+          "compareAtPrice": 0,
+          "stock": 6
+        },
+        {
+          "sku": "KNT-005-BRO-S",
+          "color": "brown",
+          "size": "S",
+          "price": 489000,
+          "compareAtPrice": 0,
+          "stock": 10
+        },
+        {
+          "sku": "KNT-005-BRO-M",
+          "color": "brown",
+          "size": "M",
+          "price": 489000,
+          "compareAtPrice": 0,
+          "stock": 3
+        },
+        {
+          "sku": "KNT-005-BRO-L",
+          "color": "brown",
+          "size": "L",
+          "price": 489000,
+          "compareAtPrice": 0,
+          "stock": 8
+        },
+        {
+          "sku": "KNT-005-BRO-XL",
+          "color": "brown",
+          "size": "XL",
+          "price": 489000,
+          "compareAtPrice": 0,
+          "stock": 13
+        },
+        {
+          "sku": "KNT-005-NAV-S",
+          "color": "navy",
+          "size": "S",
+          "price": 489000,
+          "compareAtPrice": 0,
+          "stock": 5
+        },
+        {
+          "sku": "KNT-005-NAV-M",
+          "color": "navy",
+          "size": "M",
+          "price": 489000,
+          "compareAtPrice": 0,
+          "stock": 10
+        },
+        {
+          "sku": "KNT-005-NAV-L",
+          "color": "navy",
+          "size": "L",
+          "price": 489000,
+          "compareAtPrice": 0,
+          "stock": 3
+        },
+        {
+          "sku": "KNT-005-NAV-XL",
+          "color": "navy",
+          "size": "XL",
+          "price": 489000,
+          "compareAtPrice": 0,
+          "stock": 8
+        }
+      ]
+    },
+    {
+      "slug": "knit-polo",
+      "name": "Knit Polo",
+      "subtitle": "Knitted polo",
+      "description": "A short-sleeve knitted polo. A lightweight knit for summer evenings and spring days.",
+      "details": [
+        "70% cotton, 30% linen",
+        "Three buttons",
+        "Lightweight knit"
+      ],
+      "categorySlug": "knitwear",
+      "price": 289000,
+      "compareAtPrice": 339000,
+      "isFeatured": false,
+      "images": [
+        "https://images.unsplash.com/photo-1467043237213-65f2da53396f?auto=format&fit=crop&w=1200&q=80",
+        "https://images.unsplash.com/photo-1554568218-0f1715e72254?auto=format&fit=crop&w=1200&q=80"
+      ],
+      "colors": [
+        {
+          "name": "Cream",
+          "value": "cream",
+          "hex": "#E3D9C6"
+        },
+        {
+          "name": "Olive",
+          "value": "olive",
+          "hex": "#5A5F3D"
+        },
+        {
+          "name": "Rust",
+          "value": "rust",
+          "hex": "#A8432B"
+        }
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "variants": [
+        {
+          "sku": "KNT-006-CRE-S",
+          "color": "cream",
+          "size": "S",
+          "price": 289000,
+          "compareAtPrice": 339000,
+          "stock": 3
+        },
+        {
+          "sku": "KNT-006-CRE-M",
+          "color": "cream",
+          "size": "M",
+          "price": 289000,
+          "compareAtPrice": 339000,
+          "stock": 8
+        },
+        {
+          "sku": "KNT-006-CRE-L",
+          "color": "cream",
+          "size": "L",
+          "price": 289000,
+          "compareAtPrice": 339000,
+          "stock": 13
+        },
+        {
+          "sku": "KNT-006-CRE-XL",
+          "color": "cream",
+          "size": "XL",
+          "price": 289000,
+          "compareAtPrice": 339000,
+          "stock": 6
+        },
+        {
+          "sku": "KNT-006-OLI-S",
+          "color": "olive",
+          "size": "S",
+          "price": 289000,
+          "compareAtPrice": 339000,
+          "stock": 10
+        },
+        {
+          "sku": "KNT-006-OLI-M",
+          "color": "olive",
+          "size": "M",
+          "price": 289000,
+          "compareAtPrice": 339000,
+          "stock": 3
+        },
+        {
+          "sku": "KNT-006-OLI-L",
+          "color": "olive",
+          "size": "L",
+          "price": 289000,
+          "compareAtPrice": 339000,
+          "stock": 8
+        },
+        {
+          "sku": "KNT-006-OLI-XL",
+          "color": "olive",
+          "size": "XL",
+          "price": 289000,
+          "compareAtPrice": 339000,
+          "stock": 13
+        },
+        {
+          "sku": "KNT-006-RUS-S",
+          "color": "rust",
+          "size": "S",
+          "price": 289000,
+          "compareAtPrice": 339000,
+          "stock": 5
+        },
+        {
+          "sku": "KNT-006-RUS-M",
+          "color": "rust",
+          "size": "M",
+          "price": 289000,
+          "compareAtPrice": 339000,
+          "stock": 10
+        },
+        {
+          "sku": "KNT-006-RUS-L",
+          "color": "rust",
+          "size": "L",
+          "price": 289000,
+          "compareAtPrice": 339000,
+          "stock": 3
+        },
+        {
+          "sku": "KNT-006-RUS-XL",
+          "color": "rust",
+          "size": "XL",
+          "price": 289000,
+          "compareAtPrice": 339000,
+          "stock": 8
+        }
+      ]
+    },
+    {
+      "slug": "cashmere-vest",
+      "name": "Cashmere Vest",
+      "subtitle": "Sleeveless",
+      "description": "A sleeveless cashmere vest. The lightest way to add a layer over a shirt.",
+      "details": [
+        "100% Mongolian cashmere",
+        "V-neck",
+        "Fine ribbed trim"
+      ],
+      "categorySlug": "knitwear",
+      "price": 429000,
+      "compareAtPrice": 0,
+      "isFeatured": false,
+      "images": [
+        "https://images.unsplash.com/photo-1503341504253-dff4815485f1?auto=format&fit=crop&w=1200&q=80",
+        "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=1200&q=80"
+      ],
+      "colors": [
+        {
+          "name": "Cream",
+          "value": "cream",
+          "hex": "#E3D9C6"
+        },
+        {
+          "name": "Black",
+          "value": "black",
+          "hex": "#111111"
+        },
+        {
+          "name": "Olive",
+          "value": "olive",
+          "hex": "#5A5F3D"
+        }
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "variants": [
+        {
+          "sku": "KNT-007-CRE-S",
+          "color": "cream",
+          "size": "S",
+          "price": 429000,
+          "compareAtPrice": 0,
+          "stock": 3
+        },
+        {
+          "sku": "KNT-007-CRE-M",
+          "color": "cream",
+          "size": "M",
+          "price": 429000,
+          "compareAtPrice": 0,
+          "stock": 8
+        },
+        {
+          "sku": "KNT-007-CRE-L",
+          "color": "cream",
+          "size": "L",
+          "price": 429000,
+          "compareAtPrice": 0,
+          "stock": 13
+        },
+        {
+          "sku": "KNT-007-CRE-XL",
+          "color": "cream",
+          "size": "XL",
+          "price": 429000,
+          "compareAtPrice": 0,
+          "stock": 6
+        },
+        {
+          "sku": "KNT-007-BLA-S",
+          "color": "black",
+          "size": "S",
+          "price": 429000,
+          "compareAtPrice": 0,
+          "stock": 10
+        },
+        {
+          "sku": "KNT-007-BLA-M",
+          "color": "black",
+          "size": "M",
+          "price": 429000,
+          "compareAtPrice": 0,
+          "stock": 3
+        },
+        {
+          "sku": "KNT-007-BLA-L",
+          "color": "black",
+          "size": "L",
+          "price": 429000,
+          "compareAtPrice": 0,
+          "stock": 8
+        },
+        {
+          "sku": "KNT-007-BLA-XL",
+          "color": "black",
+          "size": "XL",
+          "price": 429000,
+          "compareAtPrice": 0,
+          "stock": 13
+        },
+        {
+          "sku": "KNT-007-OLI-S",
+          "color": "olive",
+          "size": "S",
+          "price": 429000,
+          "compareAtPrice": 0,
+          "stock": 5
+        },
+        {
+          "sku": "KNT-007-OLI-M",
+          "color": "olive",
+          "size": "M",
+          "price": 429000,
+          "compareAtPrice": 0,
+          "stock": 10
+        },
+        {
+          "sku": "KNT-007-OLI-L",
+          "color": "olive",
+          "size": "L",
+          "price": 429000,
+          "compareAtPrice": 0,
+          "stock": 3
+        },
+        {
+          "sku": "KNT-007-OLI-XL",
+          "color": "olive",
+          "size": "XL",
+          "price": 429000,
+          "compareAtPrice": 0,
+          "stock": 8
+        }
+      ]
+    },
+    {
+      "slug": "pleated-trousers",
+      "name": "Pleated Trousers",
+      "subtitle": "Pleated front",
+      "description": "Wide trousers with front pleats. High-waisted, with a straight drape.",
+      "details": [
+        "Wool-blend fabric",
+        "Front pleats",
+        "High waist"
+      ],
+      "categorySlug": "pants",
+      "price": 319000,
+      "compareAtPrice": 0,
+      "isFeatured": true,
+      "images": [
+        "https://images.unsplash.com/photo-1574180045827-681f8a1a9622?auto=format&fit=crop&w=1200&q=80",
+        "https://images.unsplash.com/photo-1551232864-3f0890e580d9?auto=format&fit=crop&w=1200&q=80"
+      ],
+      "colors": [
+        {
+          "name": "Black",
+          "value": "black",
+          "hex": "#111111"
+        },
+        {
+          "name": "Grey",
+          "value": "grey",
+          "hex": "#8A8A8A"
+        },
+        {
+          "name": "Brown",
+          "value": "brown",
+          "hex": "#6B4A33"
+        }
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "variants": [
+        {
+          "sku": "PNT-004-BLA-XS",
+          "color": "black",
+          "size": "XS",
+          "price": 319000,
+          "compareAtPrice": 0,
+          "stock": 3
+        },
+        {
+          "sku": "PNT-004-BLA-S",
+          "color": "black",
+          "size": "S",
+          "price": 319000,
+          "compareAtPrice": 0,
+          "stock": 8
+        },
+        {
+          "sku": "PNT-004-BLA-M",
+          "color": "black",
+          "size": "M",
+          "price": 319000,
+          "compareAtPrice": 0,
+          "stock": 13
+        },
+        {
+          "sku": "PNT-004-BLA-L",
+          "color": "black",
+          "size": "L",
+          "price": 319000,
+          "compareAtPrice": 0,
+          "stock": 6
+        },
+        {
+          "sku": "PNT-004-BLA-XL",
+          "color": "black",
+          "size": "XL",
+          "price": 319000,
+          "compareAtPrice": 0,
+          "stock": 11
+        },
+        {
+          "sku": "PNT-004-BLA-XXL",
+          "color": "black",
+          "size": "XXL",
+          "price": 319000,
+          "compareAtPrice": 0,
+          "stock": 4
+        },
+        {
+          "sku": "PNT-004-GRE-XS",
+          "color": "grey",
+          "size": "XS",
+          "price": 319000,
+          "compareAtPrice": 0,
+          "stock": 10
+        },
+        {
+          "sku": "PNT-004-GRE-S",
+          "color": "grey",
+          "size": "S",
+          "price": 319000,
+          "compareAtPrice": 0,
+          "stock": 3
+        },
+        {
+          "sku": "PNT-004-GRE-M",
+          "color": "grey",
+          "size": "M",
+          "price": 319000,
+          "compareAtPrice": 0,
+          "stock": 8
+        },
+        {
+          "sku": "PNT-004-GRE-L",
+          "color": "grey",
+          "size": "L",
+          "price": 319000,
+          "compareAtPrice": 0,
+          "stock": 13
+        },
+        {
+          "sku": "PNT-004-GRE-XL",
+          "color": "grey",
+          "size": "XL",
+          "price": 319000,
+          "compareAtPrice": 0,
+          "stock": 6
+        },
+        {
+          "sku": "PNT-004-GRE-XXL",
+          "color": "grey",
+          "size": "XXL",
+          "price": 319000,
+          "compareAtPrice": 0,
+          "stock": 11
+        },
+        {
+          "sku": "PNT-004-BRO-XS",
+          "color": "brown",
+          "size": "XS",
+          "price": 319000,
+          "compareAtPrice": 0,
+          "stock": 5
+        },
+        {
+          "sku": "PNT-004-BRO-S",
+          "color": "brown",
+          "size": "S",
+          "price": 319000,
+          "compareAtPrice": 0,
+          "stock": 10
+        },
+        {
+          "sku": "PNT-004-BRO-M",
+          "color": "brown",
+          "size": "M",
+          "price": 319000,
+          "compareAtPrice": 0,
+          "stock": 3
+        },
+        {
+          "sku": "PNT-004-BRO-L",
+          "color": "brown",
+          "size": "L",
+          "price": 319000,
+          "compareAtPrice": 0,
+          "stock": 8
+        },
+        {
+          "sku": "PNT-004-BRO-XL",
+          "color": "brown",
+          "size": "XL",
+          "price": 319000,
+          "compareAtPrice": 0,
+          "stock": 13
+        },
+        {
+          "sku": "PNT-004-BRO-XXL",
+          "color": "brown",
+          "size": "XXL",
+          "price": 319000,
+          "compareAtPrice": 0,
+          "stock": 6
+        }
+      ]
+    },
+    {
+      "slug": "straight-leg-jeans",
+      "name": "Straight Leg Jeans",
+      "subtitle": "Straight fit",
+      "description": "Classic straight-leg jeans. Not too slim, not too wide — the everyday pick.",
+      "details": [
+        "12oz denim",
+        "Straight leg",
+        "Five pockets"
+      ],
+      "categorySlug": "pants",
+      "price": 289000,
+      "compareAtPrice": 0,
+      "isFeatured": false,
+      "images": [
+        "https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=1200&q=80",
+        "https://images.unsplash.com/photo-1489987707025-afc232f7ea0f?auto=format&fit=crop&w=1200&q=80"
+      ],
+      "colors": [
+        {
+          "name": "Navy",
+          "value": "navy",
+          "hex": "#1F2A44"
+        },
+        {
+          "name": "Black",
+          "value": "black",
+          "hex": "#111111"
+        },
+        {
+          "name": "Grey",
+          "value": "grey",
+          "hex": "#8A8A8A"
+        }
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "variants": [
+        {
+          "sku": "PNT-005-NAV-XS",
+          "color": "navy",
+          "size": "XS",
+          "price": 289000,
+          "compareAtPrice": 0,
+          "stock": 3
+        },
+        {
+          "sku": "PNT-005-NAV-S",
+          "color": "navy",
+          "size": "S",
+          "price": 289000,
+          "compareAtPrice": 0,
+          "stock": 8
+        },
+        {
+          "sku": "PNT-005-NAV-M",
+          "color": "navy",
+          "size": "M",
+          "price": 289000,
+          "compareAtPrice": 0,
+          "stock": 13
+        },
+        {
+          "sku": "PNT-005-NAV-L",
+          "color": "navy",
+          "size": "L",
+          "price": 289000,
+          "compareAtPrice": 0,
+          "stock": 6
+        },
+        {
+          "sku": "PNT-005-NAV-XL",
+          "color": "navy",
+          "size": "XL",
+          "price": 289000,
+          "compareAtPrice": 0,
+          "stock": 11
+        },
+        {
+          "sku": "PNT-005-NAV-XXL",
+          "color": "navy",
+          "size": "XXL",
+          "price": 289000,
+          "compareAtPrice": 0,
+          "stock": 4
+        },
+        {
+          "sku": "PNT-005-BLA-XS",
+          "color": "black",
+          "size": "XS",
+          "price": 289000,
+          "compareAtPrice": 0,
+          "stock": 10
+        },
+        {
+          "sku": "PNT-005-BLA-S",
+          "color": "black",
+          "size": "S",
+          "price": 289000,
+          "compareAtPrice": 0,
+          "stock": 3
+        },
+        {
+          "sku": "PNT-005-BLA-M",
+          "color": "black",
+          "size": "M",
+          "price": 289000,
+          "compareAtPrice": 0,
+          "stock": 8
+        },
+        {
+          "sku": "PNT-005-BLA-L",
+          "color": "black",
+          "size": "L",
+          "price": 289000,
+          "compareAtPrice": 0,
+          "stock": 13
+        },
+        {
+          "sku": "PNT-005-BLA-XL",
+          "color": "black",
+          "size": "XL",
+          "price": 289000,
+          "compareAtPrice": 0,
+          "stock": 6
+        },
+        {
+          "sku": "PNT-005-BLA-XXL",
+          "color": "black",
+          "size": "XXL",
+          "price": 289000,
+          "compareAtPrice": 0,
+          "stock": 11
+        },
+        {
+          "sku": "PNT-005-GRE-XS",
+          "color": "grey",
+          "size": "XS",
+          "price": 289000,
+          "compareAtPrice": 0,
+          "stock": 5
+        },
+        {
+          "sku": "PNT-005-GRE-S",
+          "color": "grey",
+          "size": "S",
+          "price": 289000,
+          "compareAtPrice": 0,
+          "stock": 10
+        },
+        {
+          "sku": "PNT-005-GRE-M",
+          "color": "grey",
+          "size": "M",
+          "price": 289000,
+          "compareAtPrice": 0,
+          "stock": 3
+        },
+        {
+          "sku": "PNT-005-GRE-L",
+          "color": "grey",
+          "size": "L",
+          "price": 289000,
+          "compareAtPrice": 0,
+          "stock": 8
+        },
+        {
+          "sku": "PNT-005-GRE-XL",
+          "color": "grey",
+          "size": "XL",
+          "price": 289000,
+          "compareAtPrice": 0,
+          "stock": 13
+        },
+        {
+          "sku": "PNT-005-GRE-XXL",
+          "color": "grey",
+          "size": "XXL",
+          "price": 289000,
+          "compareAtPrice": 0,
+          "stock": 6
+        }
+      ]
+    },
+    {
+      "slug": "nylon-track-pants",
+      "name": "Nylon Track Pants",
+      "subtitle": "Side stripe",
+      "description": "Lightweight nylon track pants. Stripe down the side, zippers at the ankle.",
+      "details": [
+        "100% nylon",
+        "Side stripe",
+        "Ankle zippers"
+      ],
+      "categorySlug": "pants",
+      "price": 249000,
+      "compareAtPrice": 289000,
+      "isFeatured": false,
+      "images": [
+        "https://images.unsplash.com/photo-1552902865-b72c031ac5ea?auto=format&fit=crop&w=1200&q=80",
+        "https://images.unsplash.com/photo-1574180045827-681f8a1a9622?auto=format&fit=crop&w=1200&q=80"
+      ],
+      "colors": [
+        {
+          "name": "Black",
+          "value": "black",
+          "hex": "#111111"
+        },
+        {
+          "name": "Navy",
+          "value": "navy",
+          "hex": "#1F2A44"
+        }
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "variants": [
+        {
+          "sku": "PNT-006-BLA-XS",
+          "color": "black",
+          "size": "XS",
+          "price": 249000,
+          "compareAtPrice": 289000,
+          "stock": 3
+        },
+        {
+          "sku": "PNT-006-BLA-S",
+          "color": "black",
+          "size": "S",
+          "price": 249000,
+          "compareAtPrice": 289000,
+          "stock": 8
+        },
+        {
+          "sku": "PNT-006-BLA-M",
+          "color": "black",
+          "size": "M",
+          "price": 249000,
+          "compareAtPrice": 289000,
+          "stock": 13
+        },
+        {
+          "sku": "PNT-006-BLA-L",
+          "color": "black",
+          "size": "L",
+          "price": 249000,
+          "compareAtPrice": 289000,
+          "stock": 6
+        },
+        {
+          "sku": "PNT-006-BLA-XL",
+          "color": "black",
+          "size": "XL",
+          "price": 249000,
+          "compareAtPrice": 289000,
+          "stock": 11
+        },
+        {
+          "sku": "PNT-006-BLA-XXL",
+          "color": "black",
+          "size": "XXL",
+          "price": 249000,
+          "compareAtPrice": 289000,
+          "stock": 4
+        },
+        {
+          "sku": "PNT-006-NAV-XS",
+          "color": "navy",
+          "size": "XS",
+          "price": 249000,
+          "compareAtPrice": 289000,
+          "stock": 10
+        },
+        {
+          "sku": "PNT-006-NAV-S",
+          "color": "navy",
+          "size": "S",
+          "price": 249000,
+          "compareAtPrice": 289000,
+          "stock": 3
+        },
+        {
+          "sku": "PNT-006-NAV-M",
+          "color": "navy",
+          "size": "M",
+          "price": 249000,
+          "compareAtPrice": 289000,
+          "stock": 8
+        },
+        {
+          "sku": "PNT-006-NAV-L",
+          "color": "navy",
+          "size": "L",
+          "price": 249000,
+          "compareAtPrice": 289000,
+          "stock": 13
+        },
+        {
+          "sku": "PNT-006-NAV-XL",
+          "color": "navy",
+          "size": "XL",
+          "price": 249000,
+          "compareAtPrice": 289000,
+          "stock": 6
+        },
+        {
+          "sku": "PNT-006-NAV-XXL",
+          "color": "navy",
+          "size": "XXL",
+          "price": 249000,
+          "compareAtPrice": 289000,
+          "stock": 11
+        }
+      ]
+    },
+    {
+      "slug": "corduroy-pants",
+      "name": "Corduroy Pants",
+      "subtitle": "Wide-wale corduroy",
+      "description": "Wide-wale corduroy pants. Warm for autumn and winter, with texture all their own.",
+      "details": [
+        "100% cotton corduroy",
+        "8-wale cord",
+        "Relaxed cut"
+      ],
+      "categorySlug": "pants",
+      "price": 299000,
+      "compareAtPrice": 0,
+      "isFeatured": false,
+      "images": [
+        "https://images.unsplash.com/photo-1551232864-3f0890e580d9?auto=format&fit=crop&w=1200&q=80",
+        "https://images.unsplash.com/photo-1552902865-b72c031ac5ea?auto=format&fit=crop&w=1200&q=80"
+      ],
+      "colors": [
+        {
+          "name": "Brown",
+          "value": "brown",
+          "hex": "#6B4A33"
+        },
+        {
+          "name": "Olive",
+          "value": "olive",
+          "hex": "#5A5F3D"
+        },
+        {
+          "name": "Cream",
+          "value": "cream",
+          "hex": "#E3D9C6"
+        }
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "variants": [
+        {
+          "sku": "PNT-007-BRO-XS",
+          "color": "brown",
+          "size": "XS",
+          "price": 299000,
+          "compareAtPrice": 0,
+          "stock": 3
+        },
+        {
+          "sku": "PNT-007-BRO-S",
+          "color": "brown",
+          "size": "S",
+          "price": 299000,
+          "compareAtPrice": 0,
+          "stock": 8
+        },
+        {
+          "sku": "PNT-007-BRO-M",
+          "color": "brown",
+          "size": "M",
+          "price": 299000,
+          "compareAtPrice": 0,
+          "stock": 13
+        },
+        {
+          "sku": "PNT-007-BRO-L",
+          "color": "brown",
+          "size": "L",
+          "price": 299000,
+          "compareAtPrice": 0,
+          "stock": 6
+        },
+        {
+          "sku": "PNT-007-BRO-XL",
+          "color": "brown",
+          "size": "XL",
+          "price": 299000,
+          "compareAtPrice": 0,
+          "stock": 11
+        },
+        {
+          "sku": "PNT-007-BRO-XXL",
+          "color": "brown",
+          "size": "XXL",
+          "price": 299000,
+          "compareAtPrice": 0,
+          "stock": 4
+        },
+        {
+          "sku": "PNT-007-OLI-XS",
+          "color": "olive",
+          "size": "XS",
+          "price": 299000,
+          "compareAtPrice": 0,
+          "stock": 10
+        },
+        {
+          "sku": "PNT-007-OLI-S",
+          "color": "olive",
+          "size": "S",
+          "price": 299000,
+          "compareAtPrice": 0,
+          "stock": 3
+        },
+        {
+          "sku": "PNT-007-OLI-M",
+          "color": "olive",
+          "size": "M",
+          "price": 299000,
+          "compareAtPrice": 0,
+          "stock": 8
+        },
+        {
+          "sku": "PNT-007-OLI-L",
+          "color": "olive",
+          "size": "L",
+          "price": 299000,
+          "compareAtPrice": 0,
+          "stock": 13
+        },
+        {
+          "sku": "PNT-007-OLI-XL",
+          "color": "olive",
+          "size": "XL",
+          "price": 299000,
+          "compareAtPrice": 0,
+          "stock": 6
+        },
+        {
+          "sku": "PNT-007-OLI-XXL",
+          "color": "olive",
+          "size": "XXL",
+          "price": 299000,
+          "compareAtPrice": 0,
+          "stock": 11
+        },
+        {
+          "sku": "PNT-007-CRE-XS",
+          "color": "cream",
+          "size": "XS",
+          "price": 299000,
+          "compareAtPrice": 0,
+          "stock": 5
+        },
+        {
+          "sku": "PNT-007-CRE-S",
+          "color": "cream",
+          "size": "S",
+          "price": 299000,
+          "compareAtPrice": 0,
+          "stock": 10
+        },
+        {
+          "sku": "PNT-007-CRE-M",
+          "color": "cream",
+          "size": "M",
+          "price": 299000,
+          "compareAtPrice": 0,
+          "stock": 3
+        },
+        {
+          "sku": "PNT-007-CRE-L",
+          "color": "cream",
+          "size": "L",
+          "price": 299000,
+          "compareAtPrice": 0,
+          "stock": 8
+        },
+        {
+          "sku": "PNT-007-CRE-XL",
+          "color": "cream",
+          "size": "XL",
+          "price": 299000,
+          "compareAtPrice": 0,
+          "stock": 13
+        },
+        {
+          "sku": "PNT-007-CRE-XXL",
+          "color": "cream",
+          "size": "XXL",
+          "price": 299000,
+          "compareAtPrice": 0,
+          "stock": 0
+        }
+      ]
+    },
+    {
+      "slug": "leather-belt",
+      "name": "Leather Belt",
+      "subtitle": "Full-grain leather",
+      "description": "A simple belt in Mongolian leather. Softens and deepens in color the more you wear it.",
+      "details": [
+        "100% full-grain cowhide",
+        "Brass buckle",
+        "3.5 cm wide"
+      ],
+      "categorySlug": "accessories",
+      "price": 139000,
+      "compareAtPrice": 0,
+      "isFeatured": false,
+      "images": [
+        "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=1200&q=80",
+        "https://images.unsplash.com/photo-1564859228273-274232fdb516?auto=format&fit=crop&w=1200&q=80"
+      ],
+      "colors": [
+        {
+          "name": "Brown",
+          "value": "brown",
+          "hex": "#6B4A33"
+        },
+        {
+          "name": "Black",
+          "value": "black",
+          "hex": "#111111"
+        }
+      ],
+      "sizes": [
+        "ONE"
+      ],
+      "variants": [
+        {
+          "sku": "ACC-004-BRO-ONE",
+          "color": "brown",
+          "size": "ONE",
+          "price": 139000,
+          "compareAtPrice": 0,
+          "stock": 3
+        },
+        {
+          "sku": "ACC-004-BLA-ONE",
+          "color": "black",
+          "size": "ONE",
+          "price": 139000,
+          "compareAtPrice": 0,
+          "stock": 10
+        }
+      ]
+    },
+    {
+      "slug": "wool-socks-3pack",
+      "name": "Wool Socks (3-Pack)",
+      "subtitle": "Three pairs",
+      "description": "Merino wool socks, three pairs to a pack. Wicks sweat and stays odor-free.",
+      "details": [
+        "70% merino wool",
+        "Reinforced heel",
+        "Three pairs"
+      ],
+      "categorySlug": "accessories",
+      "price": 79000,
+      "compareAtPrice": 0,
+      "isFeatured": false,
+      "images": [
+        "https://images.unsplash.com/photo-1576871337622-98d48d1cf531?auto=format&fit=crop&w=1200&q=80",
+        "https://images.unsplash.com/photo-1611312449408-fcece27cdbb7?auto=format&fit=crop&w=1200&q=80"
+      ],
+      "colors": [
+        {
+          "name": "Black",
+          "value": "black",
+          "hex": "#111111"
+        },
+        {
+          "name": "Grey",
+          "value": "grey",
+          "hex": "#8A8A8A"
+        },
+        {
+          "name": "Cream",
+          "value": "cream",
+          "hex": "#E3D9C6"
+        }
+      ],
+      "sizes": [
+        "ONE"
+      ],
+      "variants": [
+        {
+          "sku": "ACC-005-BLA-ONE",
+          "color": "black",
+          "size": "ONE",
+          "price": 79000,
+          "compareAtPrice": 0,
+          "stock": 3
+        },
+        {
+          "sku": "ACC-005-GRE-ONE",
+          "color": "grey",
+          "size": "ONE",
+          "price": 79000,
+          "compareAtPrice": 0,
+          "stock": 10
+        },
+        {
+          "sku": "ACC-005-CRE-ONE",
+          "color": "cream",
+          "size": "ONE",
+          "price": 79000,
+          "compareAtPrice": 0,
+          "stock": 5
+        }
+      ]
+    },
+    {
+      "slug": "crossbody-bag",
+      "name": "Crossbody Bag",
+      "subtitle": "Crossbody strap",
+      "description": "A water-repellent nylon crossbody bag. Sized for phone, wallet and keys.",
+      "details": [
+        "Water-repellent nylon",
+        "Adjustable strap",
+        "22 × 15 × 6 cm"
+      ],
+      "categorySlug": "accessories",
+      "price": 169000,
+      "compareAtPrice": 0,
+      "isFeatured": true,
+      "images": [
+        "https://images.unsplash.com/photo-1564859228273-274232fdb516?auto=format&fit=crop&w=1200&q=80",
+        "https://images.unsplash.com/photo-1578587018452-892bacefd3f2?auto=format&fit=crop&w=1200&q=80"
+      ],
+      "colors": [
+        {
+          "name": "Black",
+          "value": "black",
+          "hex": "#111111"
+        },
+        {
+          "name": "Olive",
+          "value": "olive",
+          "hex": "#5A5F3D"
+        }
+      ],
+      "sizes": [
+        "ONE"
+      ],
+      "variants": [
+        {
+          "sku": "ACC-006-BLA-ONE",
+          "color": "black",
+          "size": "ONE",
+          "price": 169000,
+          "compareAtPrice": 0,
+          "stock": 3
+        },
+        {
+          "sku": "ACC-006-OLI-ONE",
+          "color": "olive",
+          "size": "ONE",
+          "price": 169000,
+          "compareAtPrice": 0,
+          "stock": 10
+        }
+      ]
+    },
+    {
+      "slug": "knit-scarf",
+      "name": "Cashmere Scarf",
+      "subtitle": "Cashmere scarf",
+      "description": "A long cashmere scarf. Wraps neck and shoulders completely — priceless in the winter cold.",
+      "details": [
+        "100% Mongolian cashmere",
+        "180 × 30 cm",
+        "Hand wash"
+      ],
+      "categorySlug": "accessories",
+      "price": 229000,
+      "compareAtPrice": 279000,
+      "isFeatured": true,
+      "images": [
+        "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=1200&q=80",
+        "https://images.unsplash.com/photo-1576871337622-98d48d1cf531?auto=format&fit=crop&w=1200&q=80"
+      ],
+      "colors": [
+        {
+          "name": "Cream",
+          "value": "cream",
+          "hex": "#E3D9C6"
+        },
+        {
+          "name": "Grey",
+          "value": "grey",
+          "hex": "#8A8A8A"
+        },
+        {
+          "name": "Rust",
+          "value": "rust",
+          "hex": "#A8432B"
+        },
+        {
+          "name": "Black",
+          "value": "black",
+          "hex": "#111111"
+        }
+      ],
+      "sizes": [
+        "ONE"
+      ],
+      "variants": [
+        {
+          "sku": "ACC-007-CRE-ONE",
+          "color": "cream",
+          "size": "ONE",
+          "price": 229000,
+          "compareAtPrice": 279000,
+          "stock": 3
+        },
+        {
+          "sku": "ACC-007-GRE-ONE",
+          "color": "grey",
+          "size": "ONE",
+          "price": 229000,
+          "compareAtPrice": 279000,
+          "stock": 10
+        },
+        {
+          "sku": "ACC-007-RUS-ONE",
+          "color": "rust",
+          "size": "ONE",
+          "price": 229000,
+          "compareAtPrice": 279000,
+          "stock": 5
+        },
+        {
+          "sku": "ACC-007-BLA-ONE",
+          "color": "black",
+          "size": "ONE",
+          "price": 229000,
+          "compareAtPrice": 279000,
+          "stock": 12
+        }
+      ]
+    }
+  ]
+}
