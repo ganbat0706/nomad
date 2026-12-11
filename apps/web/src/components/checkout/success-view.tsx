@@ -24,7 +24,7 @@ export function OrderNumber() {
   }
 
   return (
-    <div className="inline-flex items-stretch border border-line bg-paper">
+    <div className="inline-flex items-stretch border border-line bg-ivory">
       <div className="px-5 py-3 text-left">
         <p className="eyebrow text-muted">Order number</p>
         <p className="mt-1 font-mono text-lg tracking-wider">{order}</p>
@@ -33,7 +33,7 @@ export function OrderNumber() {
         type="button"
         onClick={copy}
         aria-label={copied ? "Copied" : "Copy order number"}
-        className="flex w-14 items-center justify-center border-l border-line text-ink transition-colors hover:bg-bone"
+        className="flex w-14 items-center justify-center border-l border-line text-ink transition-colors hover:bg-ivory"
       >
         {copied ? (
           <Check className="size-4 text-success" aria-hidden />
@@ -50,6 +50,6 @@ export function OrderNumber() {
 
 export function OrderNumberSkeleton() {
   return (
-    <div className="inline-flex h-[4.25rem] w-64 animate-pulse border border-line bg-paper" aria-hidden />
+    <div className="inline-flex h-[4.25rem] w-64 animate-pulse border border-line bg-ivory" aria-hidden />
   );
 }

@@ -98,7 +98,7 @@ export function AddToCart({ product, color, size, variant }: AddToCartProps) {
         <div
           role="group"
           aria-label="Quantity"
-          className="flex h-14 shrink-0 items-center border border-line-strong bg-paper"
+          className="flex h-14 shrink-0 items-center border border-line-strong bg-ivory"
         >
           <button
             type="button"
@@ -140,7 +140,7 @@ export function AddToCart({ product, color, size, variant }: AddToCartProps) {
         aria-hidden={!stickyVisible}
         inert={!stickyVisible}
         className={cn(
-          "fixed inset-x-0 bottom-0 z-30 border-t border-line bg-paper/95 backdrop-blur-md transition-transform duration-500 ease-[var(--ease-out-soft)] lg:hidden",
+          "fixed inset-x-0 bottom-0 z-30 border-t border-line bg-ivory/95 backdrop-blur-md transition-transform duration-500 ease-[var(--ease-out-soft)] lg:hidden",
           stickyVisible ? "translate-y-0" : "translate-y-full",
         )}
       >

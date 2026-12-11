@@ -56,9 +56,9 @@ export function Eyebrow({
 }: {
   children: React.ReactNode;
   className?: string;
-  tone?: "muted" | "bone" | "accent";
+  tone?: "muted" | "ivory" | "red";
 }) {
-  const tones = { muted: "text-muted", bone: "text-bone/70", accent: "text-accent" };
+  const tones = { muted: "text-muted", ivory: "text-ivory/70", red: "text-red" };
   return (
     <p className={cn("eyebrow flex items-center gap-3", tones[tone], className)}>
       <span className="h-px w-6 bg-current" aria-hidden />
@@ -77,13 +77,13 @@ export function InlineLink({
 }: {
   href: string;
   children: React.ReactNode;
-  tone?: "ink" | "bone";
+  tone?: "ink" | "ivory";
   external?: boolean;
   className?: string;
 }) {
   const classes = cn(
     "group inline-flex min-h-11 w-fit shrink-0 items-center gap-1.5 self-start border-b pb-0.5 text-xs uppercase tracking-[0.1em] transition-colors duration-300",
-    tone === "ink" ? "border-ink hover:border-muted hover:text-muted" : "border-bone/60 text-bone hover:border-bone",
+    tone === "ink" ? "border-ink hover:border-muted hover:text-muted" : "border-ivory/60 text-ivory hover:border-ivory",
     className,
   );
   const inner = (

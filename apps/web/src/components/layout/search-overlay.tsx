@@ -67,7 +67,7 @@ export function SearchOverlay({ open, onClose }: SearchOverlayProps) {
 
           <motion.div
             ref={panelRef}
-            className="absolute inset-x-0 top-0 max-h-[90dvh] overflow-y-auto overscroll-contain border-b border-line bg-paper will-change-transform"
+            className="absolute inset-x-0 top-0 max-h-[90dvh] overflow-y-auto overscroll-contain border-b border-line bg-ivory will-change-transform"
             initial={{ y: "-100%" }}
             animate={{ y: 0 }}
             exit={{ y: "-100%", transition: { duration: 0.4, ease: [0.4, 0, 1, 1] } }}

@@ -33,7 +33,7 @@ export function CartButton({ className }: CartButtonProps) {
           initial={{ scale: 0.5, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
           transition={{ duration: 0.35, ease: EASE_OUT_SOFT }}
-          className="absolute right-1 top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-ink px-1 text-[10px] font-medium leading-none text-bone tabular-nums md:right-0.5 md:top-0.5"
+          className="absolute right-1 top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-ink px-1 text-[10px] font-medium leading-none text-ivory tabular-nums md:right-0.5 md:top-0.5"
         >
           {itemCount}
         </motion.span>

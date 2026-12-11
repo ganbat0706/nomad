@@ -62,7 +62,7 @@ export function Accordion({ items, className }: AccordionProps) {
                 aria-controls={panelId}
                 onClick={() => setOpenIndex(isOpen ? null : index)}
                 onKeyDown={(e) => onKeyDown(e, index)}
-                className="flex w-full items-start justify-between gap-6 py-5 text-left transition-colors duration-300 hover:text-ink-soft"
+                className="flex w-full items-start justify-between gap-6 py-5 text-left transition-colors duration-300 hover:text-charcoal"
               >
                 <span className="text-base font-medium leading-snug md:text-lg">
                   {item.question}

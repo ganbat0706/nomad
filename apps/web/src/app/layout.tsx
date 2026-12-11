@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, Unbounded } from "next/font/google";
+import { Inter, Montserrat } from "next/font/google";
 import "./globals.css";
 import { site } from "@/lib/site";
 import { CartProvider } from "@/components/cart/cart-provider";
@@ -13,10 +13,11 @@ const inter = Inter({
   display: "swap",
 });
 
-const unbounded = Unbounded({
-  variable: "--font-unbounded",
+// Pliant ирэх хүртэлх орлуулагч — brandbook: гарчиг ExtraBold 800
+const montserrat = Montserrat({
+  variable: "--font-montserrat",
   subsets: ["latin", "cyrillic"],
-  weight: ["400", "500", "700", "900"],
+  weight: ["700", "800"],
   display: "swap",
 });
 
@@ -41,7 +42,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       data-scroll-behavior="smooth"
-      className={`${inter.variable} ${unbounded.variable} h-full`}
+      className={`${inter.variable} ${montserrat.variable} h-full`}
     >
       <body className="flex min-h-full flex-col">
         <CartProvider>

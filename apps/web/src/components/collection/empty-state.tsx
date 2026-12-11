@@ -15,7 +15,7 @@ export function EmptyState({
 }) {
   return (
     <div className="flex flex-col items-center border border-dashed border-line-strong px-6 py-20 text-center md:py-28">
-      <span aria-hidden className="flex size-12 items-center justify-center rounded-full bg-paper text-muted">
+      <span aria-hidden className="flex size-12 items-center justify-center rounded-full bg-ivory text-muted">
         <SearchX className="size-5" strokeWidth={1.5} />
       </span>
       <p className="mt-6 font-display text-xl font-medium tracking-tight text-balance md:text-2xl">{title}</p>

@@ -87,7 +87,7 @@ export function SizeGuide() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: 24 }}
               transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-              className="relative max-h-[90dvh] w-full max-w-lg overflow-y-auto bg-paper p-6 sm:p-8"
+              className="relative max-h-[90dvh] w-full max-w-lg overflow-y-auto bg-ivory p-6 sm:p-8"
             >
               <div className="flex items-start justify-between gap-4">
                 <div>

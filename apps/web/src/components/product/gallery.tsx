@@ -58,7 +58,7 @@ export function Gallery({ images, name }: { images: string[]; name: string }) {
                 {/* Desktop: hover дээр томруулах тэмдэг — зураг дарагдана гэдгийг ойлгуулна */}
                 <span
                   aria-hidden
-                  className="absolute bottom-4 right-4 hidden size-10 items-center justify-center bg-bone/90 text-ink opacity-0 backdrop-blur-sm transition-opacity duration-500 ease-[var(--ease-out-soft)] group-hover:opacity-100 group-focus-visible:opacity-100 lg:flex"
+                  className="absolute bottom-4 right-4 hidden size-10 items-center justify-center bg-ivory/90 text-ink opacity-0 backdrop-blur-sm transition-opacity duration-500 ease-[var(--ease-out-soft)] group-hover:opacity-100 group-focus-visible:opacity-100 lg:flex"
                 >
                   <Maximize2 className="size-4" />
                 </span>
@@ -72,7 +72,7 @@ export function Gallery({ images, name }: { images: string[]; name: string }) {
             {/* Утсан дээрх тоолуур — зургийн буланд, гүйлгэхэд шинэчлэгдэнэ */}
             <p
               aria-live="polite"
-              className="eyebrow pointer-events-none absolute right-5 top-4 bg-bone/90 px-2 py-1 tabular-nums backdrop-blur-sm md:right-8 lg:hidden"
+              className="eyebrow pointer-events-none absolute right-5 top-4 bg-ivory/90 px-2 py-1 tabular-nums backdrop-blur-sm md:right-8 lg:hidden"
             >
               {selected + 1} / {count}
             </p>

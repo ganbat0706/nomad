@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { ComponentProps, ReactNode } from "react";
 import { cn } from "@/lib/cn";
 
-type Variant = "primary" | "secondary" | "ghost" | "accent";
+type Variant = "primary" | "secondary" | "ghost" | "red";
 type Size = "sm" | "md" | "lg";
 
 const base =
@@ -10,10 +10,10 @@ const base =
   "transition-all duration-300 ease-[var(--ease-out-soft)] disabled:pointer-events-none disabled:opacity-40";
 
 const variants: Record<Variant, string> = {
-  primary: "bg-ink text-bone hover:bg-ink-soft",
-  secondary: "border border-ink text-ink hover:bg-ink hover:text-bone",
+  primary: "bg-ink text-ivory hover:bg-charcoal",
+  secondary: "border border-ink text-ink hover:bg-ink hover:text-ivory",
   ghost: "text-ink hover:text-muted",
-  accent: "bg-accent text-white hover:brightness-110",
+  red: "bg-red text-white hover:brightness-110",
 };
 
 const sizes: Record<Size, string> = {

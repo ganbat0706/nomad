@@ -49,7 +49,7 @@ export function AnnouncementBar() {
 
   return (
     <div
-      className="relative z-30 flex h-9 items-center justify-center overflow-hidden bg-ink px-4 text-bone"
+      className="relative z-30 flex h-9 items-center justify-center overflow-hidden bg-ink px-4 text-ivory"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >

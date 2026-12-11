@@ -14,7 +14,7 @@ export function TrustBar() {
       {items.map(({ Icon, title, body }, index) => (
         <li
           key={title}
-          className="flex min-h-48 flex-col justify-between bg-bone px-5 py-7 md:px-8 md:py-9 xl:px-12"
+          className="flex min-h-48 flex-col justify-between bg-ivory px-5 py-7 md:px-8 md:py-9 xl:px-12"
         >
           <div className="flex items-center justify-between text-muted">
             <span className="eyebrow">{String(index + 1).padStart(2, "0")}</span>

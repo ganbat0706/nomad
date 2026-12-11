@@ -99,7 +99,7 @@ export default function AboutPage() {
       />
 
       {/* Үнэт зүйлс */}
-      <section className="border-y border-line bg-paper">
+      <section className="border-y border-line bg-ivory">
         <div className="container-page py-20 md:py-28">
           <p className="eyebrow text-muted">Values</p>
           <h2 className="mt-4 max-w-2xl font-display text-2xl font-bold leading-tight tracking-tight md:text-4xl">

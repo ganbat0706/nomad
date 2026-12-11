@@ -80,7 +80,7 @@ export function CartDrawer() {
             animate={{ x: 0 }}
             exit={{ x: "100%" }}
             transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-            className="absolute inset-y-0 right-0 flex w-full max-w-md flex-col bg-paper shadow-none"
+            className="absolute inset-y-0 right-0 flex w-full max-w-md flex-col bg-ivory shadow-none"
           >
             <header className="flex items-center justify-between border-b border-line px-5 py-4">
               <h2 id="cart-drawer-title" className="font-display text-base tracking-tight">
@@ -124,7 +124,7 @@ export function CartDrawer() {
                   )}
                 </div>
 
-                <footer className="border-t border-line bg-paper px-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-4">
+                <footer className="border-t border-line bg-ivory px-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-4">
                   <CartTotals subtotal={subtotal} shipping={shipping} total={total} />
                   <div className="mt-4 flex flex-col gap-2">
                     <ButtonLink href="/checkout" size="lg" onClick={closeCart} className="w-full">

@@ -51,7 +51,7 @@ export function NewsletterForm() {
             <button
               type="submit"
               aria-label="Subscribe"
-              className="inline-flex h-11 w-11 shrink-0 items-center justify-center bg-ink text-bone transition-colors duration-300 hover:bg-ink-soft md:h-12 md:w-12"
+              className="inline-flex h-11 w-11 shrink-0 items-center justify-center bg-ink text-ivory transition-colors duration-300 hover:bg-charcoal md:h-12 md:w-12"
             >
               <ArrowRight className="h-5 w-5" strokeWidth={1.5} aria-hidden="true" />
             </button>

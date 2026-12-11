@@ -73,7 +73,7 @@ export default function HomePage() {
       </section>
 
       {onSale.length > 0 && (
-        <section className="bg-ink py-20 text-bone md:py-28">
+        <section className="bg-ink py-20 text-ivory md:py-28">
           <Reveal>
             <SaleSpotlight products={onSale} />
           </Reveal>

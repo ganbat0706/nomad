@@ -55,7 +55,7 @@ export function ProductCard({
           />
         )}
         {/* Дууссан бараа — зургийг бүдгэрүүлж жагсаалтад ялгаатай харуулна */}
-        {soldOut && <div aria-hidden className="absolute inset-0 bg-bone/45" />}
+        {soldOut && <div aria-hidden className="absolute inset-0 bg-ivory/45" />}
 
         <div className="absolute left-3 top-3 flex flex-col items-start gap-1.5">
           {soldOut ? (
@@ -63,7 +63,7 @@ export function ProductCard({
           ) : (
             <>
               {product.isNew && <Badge>New</Badge>}
-              {discount !== null && <Badge tone="accent">-{discount}%</Badge>}
+              {discount !== null && <Badge tone="red">-{discount}%</Badge>}
             </>
           )}
         </div>
@@ -72,7 +72,7 @@ export function ProductCard({
         {showSizes && (
           <div
             aria-hidden
-            className="pointer-events-none absolute inset-x-0 bottom-0 hidden translate-y-full items-center justify-center gap-3 bg-bone/90 px-3 py-3 backdrop-blur-sm transition-transform duration-500 ease-[var(--ease-out-soft)] group-hover:translate-y-0 group-focus-visible:translate-y-0 lg:flex"
+            className="pointer-events-none absolute inset-x-0 bottom-0 hidden translate-y-full items-center justify-center gap-3 bg-ivory/90 px-3 py-3 backdrop-blur-sm transition-transform duration-500 ease-[var(--ease-out-soft)] group-hover:translate-y-0 group-focus-visible:translate-y-0 lg:flex"
           >
             {product.sizes.map((s) => {
               const available = product.variants.some((v) => v.size === s && v.stock > 0);
@@ -90,14 +90,14 @@ export function ProductCard({
       </div>
 
       <div className="mt-3 flex flex-col gap-1">
-        <h3 className="line-clamp-2 text-sm font-medium leading-snug transition-colors duration-300 group-hover:text-ink-soft">
+        <h3 className="line-clamp-2 text-sm font-medium leading-snug transition-colors duration-300 group-hover:text-charcoal">
           {product.name}
         </h3>
         <p className="truncate text-xs text-muted">{product.subtitle}</p>
 
         <div className="mt-0.5 flex items-center justify-between gap-3">
           <p className="text-sm tabular-nums">
-            <span className={cn(discount !== null && "font-medium text-accent")}>
+            <span className={cn(discount !== null && "font-medium text-red")}>
               {formatPrice(product.price)}
             </span>
             {discount !== null && product.compareAtPrice && (

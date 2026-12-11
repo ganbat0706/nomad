@@ -109,8 +109,8 @@ export function VariantSelector({
                 className={cn(
                   "h-12 border px-2 text-sm font-medium tabular-nums transition-colors duration-300 ease-[var(--ease-out-soft)]",
                   active
-                    ? "border-ink bg-ink text-bone"
-                    : "border-line-strong bg-paper text-ink hover:border-ink",
+                    ? "border-ink bg-ink text-ivory"
+                    : "border-line-strong bg-ivory text-ink hover:border-ink",
                   disabled && cn("cursor-not-allowed border-line bg-transparent text-muted hover:border-line", SOLD_OUT_STRIKE),
                 )}
               >

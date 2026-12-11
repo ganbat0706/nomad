@@ -18,7 +18,7 @@ interface LightboxProps {
 const SWIPE_THRESHOLD = 60;
 
 const iconButton =
-  "flex size-12 items-center justify-center text-bone/70 transition-colors duration-300 hover:text-bone";
+  "flex size-12 items-center justify-center text-ivory/70 transition-colors duration-300 hover:text-ivory";
 
 /** Зургийг бүтэн дэлгэцээр харах. Esc / сум товч / шудрах хөдөлгөөнөөр удирдана. */
 export function Lightbox({ images, name, index, onIndexChange, onClose }: LightboxProps) {
@@ -70,7 +70,7 @@ export function Lightbox({ images, name, index, onIndexChange, onClose }: Lightb
       />
 
       <div className="relative z-10 flex h-16 shrink-0 items-center justify-between px-2 md:px-4">
-        <p className="eyebrow pl-2 text-bone/70 tabular-nums">
+        <p className="eyebrow pl-2 text-ivory/70 tabular-nums">
           {index + 1} / {count}
         </p>
         <button ref={closeRef} type="button" aria-label="Close" onClick={onClose} className={iconButton}>
@@ -141,7 +141,7 @@ export function Lightbox({ images, name, index, onIndexChange, onClose }: Lightb
               <span
                 className={cn(
                   "block h-0.5 transition-[width,background-color] duration-500 ease-[var(--ease-out-soft)]",
-                  i === index ? "w-6 bg-bone" : "w-3 bg-bone/30",
+                  i === index ? "w-6 bg-ivory" : "w-3 bg-ivory/30",
                 )}
               />
             </button>

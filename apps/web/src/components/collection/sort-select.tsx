@@ -22,7 +22,7 @@ export function SortSelect({ filters }: { filters: Filters }) {
           id={id}
           value={filters.sort}
           onChange={(e) => navigate(setSort(filters, e.target.value as SortKey))}
-          className="h-11 cursor-pointer appearance-none border border-line-strong bg-paper pl-4 pr-9 text-xs font-medium transition-colors duration-300 hover:border-ink lg:h-10"
+          className="h-11 cursor-pointer appearance-none border border-line-strong bg-ivory pl-4 pr-9 text-xs font-medium transition-colors duration-300 hover:border-ink lg:h-10"
         >
           {SORT_OPTIONS.map((o) => (
             <option key={o.value} value={o.value}>

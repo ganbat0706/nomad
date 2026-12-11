@@ -18,7 +18,7 @@ import { useMegaMenu } from "./use-mega-menu";
 
 const NAV_LINKS = [
   { href: "/collections/new-arrivals", label: "New" },
-  { href: "/collections/sale", label: "Sale", accent: true },
+  { href: "/collections/sale", label: "Sale", red: true },
   { href: "/about", label: "About" },
 ];
 
@@ -32,7 +32,7 @@ const iconButton =
  */
 const navItem =
   "group/nav relative inline-flex h-10 items-center gap-1 text-[11px] font-medium uppercase tracking-[0.16em] text-ink " +
-  "transition-colors duration-300 hover:text-ink-soft " +
+  "transition-colors duration-300 hover:text-charcoal " +
   "after:absolute after:inset-x-0 after:bottom-1.5 after:h-px after:origin-right after:scale-x-0 after:bg-ink " +
   "after:transition-transform after:duration-500 after:ease-[var(--ease-out-soft)] " +
   "hover:after:origin-left hover:after:scale-x-100 " +
@@ -91,7 +91,7 @@ export function SiteHeader() {
           ref={headerBarRef}
           className={cn(
             "relative border-b transition-[background-color,border-color,box-shadow] duration-500 ease-[var(--ease-out-soft)]",
-            elevated ? "border-line bg-paper/90 backdrop-blur-md" : "border-transparent bg-bone",
+            elevated ? "border-line bg-ivory/90 backdrop-blur-md" : "border-transparent bg-ivory",
           )}
           onMouseEnter={cancelMegaClose}
           onMouseLeave={scheduleMegaClose}
@@ -149,9 +149,9 @@ export function SiteHeader() {
                     className={navItem}
                   >
                     {link.label}
-                    {link.accent && (
+                    {link.red && (
                       <span
-                        className="mb-2 ml-0.5 h-1 w-1 rounded-full bg-accent"
+                        className="mb-2 ml-0.5 h-1 w-1 rounded-full bg-red"
                         aria-hidden="true"
                       />
                     )}

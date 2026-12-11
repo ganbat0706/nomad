@@ -27,7 +27,7 @@ export function StoreCard({ store }: { store: Store }) {
   const panelId = useId();
 
   return (
-    <article className="flex flex-col border border-line bg-paper">
+    <article className="flex flex-col border border-line bg-ivory">
       <div className="relative aspect-[4/5] w-full sm:aspect-[4/3]">
         <Image
           src={store.image}

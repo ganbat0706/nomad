@@ -48,7 +48,7 @@ export function SearchSuggestions({ query, products, total, onNavigate }: Search
               <Link
                 href={`/products/${product.slug}`}
                 onClick={onNavigate}
-                className="group -mx-2 flex items-center gap-4 px-2 py-3 transition-colors duration-300 hover:bg-bone"
+                className="group -mx-2 flex items-center gap-4 px-2 py-3 transition-colors duration-300 hover:bg-ivory"
               >
                 <span className="relative h-20 w-[3.75rem] shrink-0 overflow-hidden bg-line">
                   <Image
@@ -63,13 +63,13 @@ export function SearchSuggestions({ query, products, total, onNavigate }: Search
                   <span className="block truncate text-sm font-medium text-ink">{product.name}</span>
                   <span className="mt-0.5 block truncate text-xs text-muted">{product.subtitle}</span>
                   {product.isNew && (
-                    <span className="eyebrow mt-1.5 inline-block bg-ink px-1.5 py-0.5 text-[9px] leading-none text-bone">
+                    <span className="eyebrow mt-1.5 inline-block bg-ink px-1.5 py-0.5 text-[9px] leading-none text-ivory">
                       New
                     </span>
                   )}
                 </span>
                 <span className="shrink-0 text-right text-sm tabular-nums">
-                  <span className={cn("block", onSale && "text-accent")}>{formatPrice(product.price)}</span>
+                  <span className={cn("block", onSale && "text-red")}>{formatPrice(product.price)}</span>
                   {onSale && product.compareAtPrice !== null && (
                     <span className="mt-0.5 block text-xs text-muted">
                       <span className="line-through">{formatPrice(product.compareAtPrice)}</span>

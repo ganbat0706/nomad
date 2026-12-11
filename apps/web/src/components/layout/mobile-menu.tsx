@@ -70,7 +70,7 @@ export function MobileMenu({ id, open, categories, onClose }: MobileMenuProps) {
 
           <motion.div
             ref={panelRef}
-            className="absolute inset-y-0 left-0 flex w-full flex-col bg-bone will-change-transform"
+            className="absolute inset-y-0 left-0 flex w-full flex-col bg-ivory will-change-transform"
             initial={{ x: "-100%" }}
             animate={{ x: 0 }}
             exit={{ x: "-100%", transition: { duration: 0.4, ease: [0.4, 0, 1, 1] } }}
@@ -118,7 +118,7 @@ export function MobileMenu({ id, open, categories, onClose }: MobileMenuProps) {
                         <span
                           className={cn(
                             "font-display min-w-0 flex-1 text-[clamp(1.5rem,6.4vw,2.125rem)] font-bold leading-[1.1] tracking-tight",
-                            isSale && "text-accent",
+                            isSale && "text-red",
                           )}
                         >
                           {category.name}

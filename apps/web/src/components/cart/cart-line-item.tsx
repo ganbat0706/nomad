@@ -103,7 +103,7 @@ function QuantityStepper({
   onChange: (next: number) => void;
 }) {
   const btn =
-    "flex size-9 items-center justify-center text-ink transition-colors hover:bg-bone disabled:opacity-30 disabled:hover:bg-transparent";
+    "flex size-9 items-center justify-center text-ink transition-colors hover:bg-ivory disabled:opacity-30 disabled:hover:bg-transparent";
 
   return (
     <div

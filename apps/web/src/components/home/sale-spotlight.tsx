@@ -14,14 +14,14 @@ export function SaleSpotlight({ products }: { products: Product[] }) {
   return (
     <div className="container-page grid gap-12 lg:grid-cols-12 lg:gap-8">
       <div className="lg:sticky lg:top-32 lg:col-span-4 lg:self-start">
-        <Eyebrow tone="accent">Limited</Eyebrow>
+        <Eyebrow tone="red">Limited</Eyebrow>
         <h2 className="mt-4 font-display text-[2rem] leading-[0.92] tracking-[-0.03em] sm:text-5xl lg:text-6xl">
           On sale
         </h2>
-        <p className="mt-6 max-w-xs text-sm leading-relaxed text-bone/60">
+        <p className="mt-6 max-w-xs text-sm leading-relaxed text-ivory/60">
           Last sizes of the season. Once they’re gone, we don’t make them again.
         </p>
-        <ButtonLink href="/collections/sale" size="lg" className="mt-8 bg-bone text-ink hover:bg-paper">
+        <ButtonLink href="/collections/sale" size="lg" className="mt-8 bg-ivory text-ink hover:bg-ivory">
           All sale ({products.length})
         </ButtonLink>
       </div>

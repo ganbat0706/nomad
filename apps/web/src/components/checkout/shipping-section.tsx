@@ -66,7 +66,7 @@ export function OptionRow({
   children?: React.ReactNode;
 }) {
   return (
-    <div className={cn("transition-colors", checked && "bg-bone")}>
+    <div className={cn("transition-colors", checked && "bg-ivory")}>
       <label
         htmlFor={id}
         className={cn(
@@ -82,7 +82,7 @@ export function OptionRow({
           checked={checked}
           disabled={disabled}
           onChange={onSelect}
-          className="mt-0.5 size-4 shrink-0 accent-ink"
+          className="mt-0.5 size-4 shrink-0 red-red"
         />
         <span className="flex min-w-0 flex-1 flex-col gap-0.5">
           <span className="text-sm font-medium">{title}</span>

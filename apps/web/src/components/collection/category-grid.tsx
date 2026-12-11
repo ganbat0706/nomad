@@ -45,7 +45,7 @@ export function CategoryGrid({ items }: { items: CategoryWithCount[] }) {
                 />
                 <span
                   aria-hidden
-                  className="absolute right-4 top-4 flex size-10 items-center justify-center bg-bone text-ink opacity-0 transition-all duration-500 ease-[var(--ease-out-soft)] group-hover:opacity-100 md:translate-y-2 md:group-hover:translate-y-0"
+                  className="absolute right-4 top-4 flex size-10 items-center justify-center bg-ivory text-ink opacity-0 transition-all duration-500 ease-[var(--ease-out-soft)] group-hover:opacity-100 md:translate-y-2 md:group-hover:translate-y-0"
                 >
                   <ArrowUpRight className="size-4" />
                 </span>
@@ -55,7 +55,7 @@ export function CategoryGrid({ items }: { items: CategoryWithCount[] }) {
                 <div className="min-w-0">
                   <h2
                     className={cn(
-                      "font-display font-medium tracking-tight transition-colors duration-300 group-hover:text-ink-soft",
+                      "font-display font-medium tracking-tight transition-colors duration-300 group-hover:text-charcoal",
                       wide ? "text-2xl md:text-3xl" : "text-xl md:text-2xl",
                     )}
                   >

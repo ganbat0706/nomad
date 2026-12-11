@@ -39,14 +39,14 @@ export function CouponField() {
           aria-invalid={error ? true : undefined}
           aria-describedby={error ? `${id}-error` : undefined}
           placeholder="NOMAD10"
-          className="h-11 min-w-0 flex-1 border border-line-strong bg-paper px-3 text-sm uppercase tracking-wider placeholder:normal-case placeholder:tracking-normal placeholder:text-muted/60 focus:border-ink focus:outline-none"
+          className="h-11 min-w-0 flex-1 border border-line-strong bg-ivory px-3 text-sm uppercase tracking-wider placeholder:normal-case placeholder:tracking-normal placeholder:text-muted/60 focus:border-ink focus:outline-none"
         />
         <Button type="submit" variant="secondary" size="md" className="h-11 shrink-0 border-l-0 px-4">
           Apply
         </Button>
       </div>
       {error && (
-        <p id={`${id}-error`} role="alert" className="mt-2 text-xs text-accent">
+        <p id={`${id}-error`} role="alert" className="mt-2 text-xs text-red">
           {error}
         </p>
       )}

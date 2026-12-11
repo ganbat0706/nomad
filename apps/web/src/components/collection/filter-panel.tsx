@@ -59,7 +59,7 @@ function CheckRow({
           active ? "border-ink bg-ink" : "border-line-strong group-hover:border-ink",
         )}
       >
-        {active && <Check className="size-3 text-bone" strokeWidth={3} />}
+        {active && <Check className="size-3 text-ivory" strokeWidth={3} />}
       </span>
       {leading}
       <span className="flex-1">{children}</span>
@@ -123,8 +123,8 @@ export function FilterPanel({
                     "h-11 min-w-11 border px-3 text-xs font-medium tabular-nums",
                     "transition-colors duration-300 ease-[var(--ease-out-soft)]",
                     active
-                      ? "border-ink bg-ink text-bone"
-                      : "border-line-strong bg-paper text-ink hover:border-ink",
+                      ? "border-ink bg-ink text-ivory"
+                      : "border-line-strong bg-ivory text-ink hover:border-ink",
                   )}
                 >
                   {sizeLabel(size)}

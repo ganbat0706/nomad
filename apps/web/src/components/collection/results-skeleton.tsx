@@ -1,6 +1,6 @@
 import { cn } from "@/lib/cn";
 
-function Bone({ className }: { className?: string }) {
+function Shimmer({ className }: { className?: string }) {
   return <div aria-hidden className={cn("animate-pulse bg-line/60", className)} />;
 }
 
@@ -14,16 +14,16 @@ const GRID_GAP = "gap-x-3 gap-y-8 md:gap-x-6 md:gap-y-12";
 export function ProductCardSkeleton() {
   return (
     <div>
-      <Bone className="aspect-[3/4] w-full" />
+      <Shimmer className="aspect-[3/4] w-full" />
       <div className="mt-3 flex flex-col gap-1">
-        <Bone className="my-0.5 h-4 w-3/4" />
-        <Bone className="my-0.5 h-3 w-1/2" />
+        <Shimmer className="my-0.5 h-4 w-3/4" />
+        <Shimmer className="my-0.5 h-3 w-1/2" />
         <div className="mt-0.5 flex items-center justify-between">
-          <Bone className="my-0.5 h-4 w-20" />
+          <Shimmer className="my-0.5 h-4 w-20" />
           <div className="flex gap-1">
-            <Bone className="size-2.5 rounded-full" />
-            <Bone className="size-2.5 rounded-full" />
-            <Bone className="size-2.5 rounded-full" />
+            <Shimmer className="size-2.5 rounded-full" />
+            <Shimmer className="size-2.5 rounded-full" />
+            <Shimmer className="size-2.5 rounded-full" />
           </div>
         </div>
       </div>
@@ -49,12 +49,12 @@ export function ProductGridSkeleton({ count = 8 }: { count?: number }) {
 function RowBones({ count, label }: { count: number; label: string }) {
   return (
     <div className="border-t border-line py-6 first:border-t-0 first:pt-0">
-      <Bone className={cn("mb-4 h-3", label)} />
+      <Shimmer className={cn("mb-4 h-3", label)} />
       <div className="flex flex-col">
         {Array.from({ length: count }, (_, i) => (
           <div key={i} className="flex min-h-11 items-center gap-3">
-            <Bone className="size-4" />
-            <Bone className="h-3.5 w-24" />
+            <Shimmer className="size-4" />
+            <Shimmer className="h-3.5 w-24" />
           </div>
         ))}
       </div>
@@ -69,10 +69,10 @@ export function CollectionResultsSkeleton() {
       <aside className="hidden lg:block" aria-hidden>
         <RowBones count={6} label="w-10" />
         <div className="border-t border-line py-6">
-          <Bone className="mb-4 h-3 w-14" />
+          <Shimmer className="mb-4 h-3 w-14" />
           <div className="flex flex-wrap gap-2">
             {Array.from({ length: 6 }, (_, i) => (
-              <Bone key={i} className="size-11" />
+              <Shimmer key={i} className="size-11" />
             ))}
           </div>
         </div>
@@ -82,10 +82,10 @@ export function CollectionResultsSkeleton() {
       <div>
         <div className="flex min-h-11 items-center justify-between border-b border-line pb-4">
           <div className="flex items-center gap-4">
-            <Bone className="h-11 w-28 lg:hidden" />
-            <Bone className="h-4 w-16" />
+            <Shimmer className="h-11 w-28 lg:hidden" />
+            <Shimmer className="h-4 w-16" />
           </div>
-          <Bone className="h-11 w-32 lg:h-10" />
+          <Shimmer className="h-11 w-32 lg:h-10" />
         </div>
         <div className="mt-8">
           <ProductGridSkeleton />

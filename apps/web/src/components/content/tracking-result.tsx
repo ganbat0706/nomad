@@ -16,7 +16,7 @@ export interface TrackingOrder {
 
 export function TrackingResult({ order }: { order: TrackingOrder }) {
   return (
-    <section aria-labelledby="tracking-result-title" className="border border-line bg-paper">
+    <section aria-labelledby="tracking-result-title" className="border border-line bg-ivory">
       <div className="flex flex-col gap-4 border-b border-line p-6 sm:flex-row sm:items-end sm:justify-between md:p-8">
         <div>
           <p className="eyebrow text-muted">Order</p>
@@ -45,8 +45,8 @@ export function TrackingResult({ order }: { order: TrackingOrder }) {
                 <span
                   className={cn(
                     "flex size-6 shrink-0 items-center justify-center border text-[10px] font-semibold",
-                    done && "border-ink bg-ink text-bone",
-                    current && "border-ink bg-paper text-ink ring-2 ring-ink ring-offset-2 ring-offset-paper",
+                    done && "border-ink bg-ink text-ivory",
+                    current && "border-ink bg-ivory text-ink ring-2 ring-ink ring-offset-2 ring-offset-ivory",
                     !done && !current && "border-line-strong text-muted",
                   )}
                 >

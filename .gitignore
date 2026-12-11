@@ -35,3 +35,11 @@ Thumbs.db
 .idea/
 .vscode/*
 !.vscode/extensions.json
+
+# Backend
+backend/*.key
+backend/.env
+
+# Агентын түр ажлын сан
+.superpowers/
+.claude/worktrees/

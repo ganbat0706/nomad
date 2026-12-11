@@ -43,7 +43,7 @@ export function AddressSection({ form, errors, onChange }: SectionProps) {
         />
 
         {isPickup ? (
-          <p className="flex items-start gap-3 border border-line bg-bone p-4 text-sm sm:col-span-2">
+          <p className="flex items-start gap-3 border border-line bg-ivory p-4 text-sm sm:col-span-2">
             <MapPin className="mt-0.5 size-4 shrink-0 text-muted" aria-hidden />
             <span>
               Pick up your order at the <span className="font-medium">{site.name}</span> store:

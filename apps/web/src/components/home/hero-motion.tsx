@@ -64,15 +64,15 @@ export function ScrollCue({ label }: { label: string }) {
   const reduced = useReducedMotion();
   return (
     <span className="inline-flex items-center gap-3">
-      <span className="relative block h-10 w-px overflow-hidden bg-bone/25" aria-hidden>
+      <span className="relative block h-10 w-px overflow-hidden bg-ivory/25" aria-hidden>
         <motion.span
-          className="absolute inset-x-0 top-0 h-4 bg-bone"
+          className="absolute inset-x-0 top-0 h-4 bg-ivory"
           initial={{ y: "-100%" }}
           animate={reduced ? { y: 0 } : { y: ["-100%", "250%"] }}
           transition={reduced ? undefined : { duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
         />
       </span>
-      <span className="eyebrow text-bone/60">{label}</span>
+      <span className="eyebrow text-ivory/60">{label}</span>
     </span>
   );
 }

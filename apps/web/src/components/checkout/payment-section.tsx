@@ -52,7 +52,7 @@ function QpayPreview({ total }: { total: number }) {
         height={132}
         role="img"
         aria-label="QPay QR code (sample)"
-        className="shrink-0 border border-line bg-paper p-2"
+        className="shrink-0 border border-line bg-ivory p-2"
         shapeRendering="crispEdges"
       >
         {cells.map((on, i) =>

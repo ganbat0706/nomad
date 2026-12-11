@@ -126,7 +126,7 @@ function RailButton({
       aria-label={label}
       disabled={disabled}
       onClick={onClick}
-      className="flex size-11 items-center justify-center bg-bone text-ink transition-colors duration-300 hover:bg-ink hover:text-bone disabled:cursor-default disabled:text-muted/60 disabled:hover:bg-bone disabled:hover:text-muted/60"
+      className="flex size-11 items-center justify-center bg-ivory text-ink transition-colors duration-300 hover:bg-ink hover:text-ivory disabled:cursor-default disabled:text-muted/60 disabled:hover:bg-ivory disabled:hover:text-muted/60"
     >
       {children}
     </button>

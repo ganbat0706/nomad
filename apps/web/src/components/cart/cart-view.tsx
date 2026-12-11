@@ -62,7 +62,7 @@ export function CartView({ suggestions }: { suggestions: ReactNode }) {
         </ButtonLink>
       </section>
 
-      <aside className="border border-line bg-paper p-6 lg:sticky lg:top-24" aria-label="Order summary">
+      <aside className="border border-line bg-ivory p-6 lg:sticky lg:top-24" aria-label="Order summary">
         <h2 className="font-display text-base tracking-tight">
           Summary <span className="ml-1 text-sm font-normal text-muted">({itemCount} {itemCount === 1 ? "item" : "items"})</span>
         </h2>

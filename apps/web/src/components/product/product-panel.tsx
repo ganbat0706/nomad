@@ -64,13 +64,13 @@ export function ProductPanel({
 
       <div className="mt-6 flex flex-col gap-2.5">
         <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-          <span className={cn("text-2xl font-medium tabular-nums", discount !== null && "text-accent")}>
+          <span className={cn("text-2xl font-medium tabular-nums", discount !== null && "text-red")}>
             {formatPrice(price)}
           </span>
           {compareAt !== null && discount !== null && (
             <>
               <s className="text-base tabular-nums text-muted">{formatPrice(compareAt)}</s>
-              <Badge tone="accent">-{discount}%</Badge>
+              <Badge tone="red">-{discount}%</Badge>
             </>
           )}
         </div>
@@ -121,14 +121,14 @@ function StockStatus({ variant }: { variant: Variant | undefined }) {
       role="status"
       className={cn(
         "flex items-center gap-2 text-sm",
-        out ? "text-muted" : low ? "font-medium text-accent" : "text-success",
+        out ? "text-muted" : low ? "font-medium text-red" : "text-success",
       )}
     >
       <span
         aria-hidden
         className={cn(
           "size-1.5 rounded-full",
-          out ? "bg-line-strong" : low ? "bg-accent" : "bg-success",
+          out ? "bg-line-strong" : low ? "bg-red" : "bg-success",
         )}
       />
       {text}

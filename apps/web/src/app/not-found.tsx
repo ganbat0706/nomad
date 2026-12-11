@@ -37,7 +37,7 @@ export default function NotFound() {
             <li key={category.id}>
               <Link
                 href={`/collections/${category.slug}`}
-                className="group flex items-center justify-between gap-4 border-b border-line py-4 transition-colors hover:text-ink-soft"
+                className="group flex items-center justify-between gap-4 border-b border-line py-4 transition-colors hover:text-charcoal"
               >
                 <span className="font-medium">{category.name}</span>
                 <ArrowUpRight

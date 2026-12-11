@@ -74,12 +74,12 @@ export function MobileFilterSheet({
         onClick={() => setOpen(true)}
         aria-haspopup="dialog"
         aria-expanded={open}
-        className="inline-flex h-11 items-center gap-2 border border-line-strong bg-paper px-4 text-xs font-medium transition-colors duration-300 hover:border-ink lg:hidden"
+        className="inline-flex h-11 items-center gap-2 border border-line-strong bg-ivory px-4 text-xs font-medium transition-colors duration-300 hover:border-ink lg:hidden"
       >
         <SlidersHorizontal className="size-4" aria-hidden />
         Filters
         {activeCount > 0 && (
-          <span className="flex size-4 items-center justify-center bg-ink text-[10px] tabular-nums text-bone">
+          <span className="flex size-4 items-center justify-center bg-ink text-[10px] tabular-nums text-ivory">
             {activeCount}
           </span>
         )}
@@ -107,7 +107,7 @@ export function MobileFilterSheet({
               animate={{ y: 0 }}
               exit={{ y: "100%" }}
               transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-              className="absolute inset-x-0 bottom-0 flex max-h-[88dvh] flex-col bg-paper"
+              className="absolute inset-x-0 bottom-0 flex max-h-[88dvh] flex-col bg-ivory"
             >
               <div className="flex items-center justify-between border-b border-line px-5 py-3">
                 <h2 className="font-display text-base font-medium tracking-tight">

@@ -7,13 +7,13 @@ export function Badge({
   className,
 }: {
   children: React.ReactNode;
-  tone?: "ink" | "accent" | "muted";
+  tone?: "ink" | "red" | "muted";
   className?: string;
 }) {
   const tones = {
-    ink: "bg-ink text-bone",
-    accent: "bg-accent text-white",
-    muted: "bg-bone/90 text-ink backdrop-blur-sm",
+    ink: "bg-ink text-ivory",
+    red: "bg-red text-white",
+    muted: "bg-ivory/90 text-ink backdrop-blur-sm",
   };
   return (
     <span

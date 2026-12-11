@@ -3,9 +3,9 @@ import { cn } from "@/lib/cn";
 
 /** Бүх статик хуудасны формд ижил харагдах input/select/textarea стиль */
 export const fieldClass =
-  "w-full border border-line-strong bg-paper px-4 py-3 text-base text-ink placeholder:text-muted/70 " +
+  "w-full border border-line-strong bg-ivory px-4 py-3 text-base text-ink placeholder:text-muted/70 " +
   "transition-colors duration-300 focus:border-ink focus:outline-none " +
-  "aria-[invalid=true]:border-accent";
+  "aria-[invalid=true]:border-red";
 
 interface FieldProps {
   id: string;
@@ -22,14 +22,14 @@ export function Field({ id, label, error, required, children }: FieldProps) {
       <label htmlFor={id} className="eyebrow block text-ink">
         {label}
         {required ? (
-          <span aria-hidden className="ml-1 text-accent">
+          <span aria-hidden className="ml-1 text-red">
             *
           </span>
         ) : null}
       </label>
       <div className="mt-2">{children}</div>
       {error ? (
-        <p id={`${id}-error`} role="alert" className="mt-2 text-xs text-accent">
+        <p id={`${id}-error`} role="alert" className="mt-2 text-xs text-red">
           {error}
         </p>
       ) : null}

@@ -49,7 +49,7 @@ export function ContactForm() {
 
   if (sent) {
     return (
-      <div role="status" className="border border-line bg-paper p-8 md:p-10">
+      <div role="status" className="border border-line bg-ivory p-8 md:p-10">
         <CheckCircle2 aria-hidden className="size-8 text-success" />
         <h2 className="mt-4 font-display text-xl font-bold tracking-tight">Message received</h2>
         <p className="mt-3 text-sm leading-relaxed text-muted md:text-base">

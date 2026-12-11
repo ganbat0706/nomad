@@ -67,7 +67,7 @@ export function SiteFooter() {
   shopLinks.push({ href: "/collections", label: "All products" });
 
   return (
-    <footer className="border-t border-line bg-bone">
+    <footer className="border-t border-line bg-ivory">
       <section
         aria-labelledby="newsletter-heading"
         className="container-page grid gap-10 py-20 md:grid-cols-12 md:items-end md:gap-12 md:py-28"

@@ -28,7 +28,7 @@ export function OrderSummary({
   const [open, setOpen] = useState(false);
 
   return (
-    <aside className="border border-line bg-paper lg:sticky lg:top-24" aria-label="Order summary">
+    <aside className="border border-line bg-ivory lg:sticky lg:top-24" aria-label="Order summary">
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
@@ -57,7 +57,7 @@ export function OrderSummary({
             <li key={line.key} className="flex items-center gap-3 py-3">
               <div className="relative aspect-[3/4] w-12 shrink-0 overflow-hidden bg-line/40">
                 <Image src={line.image} alt={line.name} fill sizes="48px" className="object-cover" />
-                <span className="absolute -right-0 -top-0 flex min-w-5 items-center justify-center bg-ink px-1 text-[10px] leading-5 text-bone">
+                <span className="absolute -right-0 -top-0 flex min-w-5 items-center justify-center bg-ink px-1 text-[10px] leading-5 text-ivory">
                   {line.quantity}
                 </span>
               </div>

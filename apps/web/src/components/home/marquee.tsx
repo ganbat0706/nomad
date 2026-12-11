@@ -13,7 +13,7 @@ export function Marquee({ items }: { items: string[] }) {
 
   return (
     <div
-      className="overflow-hidden border-y border-bone/10 bg-ink py-3.5 text-bone"
+      className="overflow-hidden border-y border-ivory/10 bg-ink py-3.5 text-ivory"
       role="marquee"
       aria-label={items.join(", ")}
     >
@@ -25,8 +25,8 @@ export function Marquee({ items }: { items: string[] }) {
       >
         {track.map((item, i) => (
           <span key={i} className="flex items-center">
-            <span className="eyebrow whitespace-nowrap px-6 text-bone/85 md:px-10">{item}</span>
-            <span className="size-1 rounded-full bg-accent" />
+            <span className="eyebrow whitespace-nowrap px-6 text-ivory/85 md:px-10">{item}</span>
+            <span className="size-1 rounded-full bg-red" />
           </span>
         ))}
       </motion.div>

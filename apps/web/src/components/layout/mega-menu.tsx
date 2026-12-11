@@ -20,7 +20,7 @@ interface MegaMenuProps {
 interface MenuLink {
   href: string;
   label: string;
-  accent?: boolean;
+  red?: boolean;
 }
 
 const HELP_LINKS: MenuLink[] = [
@@ -34,13 +34,13 @@ interface Highlight {
   category: Category;
   /** Зураг дээрх жижиг шошго */
   tag: string;
-  accent?: boolean;
+  red?: boolean;
 }
 
 /** Зураг гаргах ангилалууд болон тэдний шошго. Олдохгүй бол эхний хоёр */
 const HIGHLIGHT_SLUGS: (Omit<Highlight, "category"> & { slug: string })[] = [
   { slug: "new-arrivals", tag: "New" },
-  { slug: "sale", tag: "Sale", accent: true },
+  { slug: "sale", tag: "Sale", red: true },
 ];
 
 /** Багана, зургууд ээлжлэн гарч ирнэ — нэг дор биш */
@@ -74,7 +74,7 @@ function MenuColumn({
               onClick={onNavigate}
               className={cn(
                 "group/link inline-flex items-center gap-2 py-1 text-[15px] leading-snug transition-colors duration-300",
-                link.accent ? "text-accent" : "text-ink hover:text-muted",
+                link.red ? "text-red" : "text-ink hover:text-muted",
               )}
             >
               <span
@@ -97,7 +97,7 @@ function MenuColumn({
 function HighlightCard({
   category,
   tag,
-  accent,
+  red,
   onNavigate,
 }: Highlight & { onNavigate: () => void }) {
   const count = getProducts({ category: category.slug }).length;
@@ -119,7 +119,7 @@ function HighlightCard({
           <span
             className={cn(
               "eyebrow absolute left-3 top-3 px-2 py-1 leading-none",
-              accent ? "bg-accent text-white" : "bg-bone text-ink",
+              red ? "bg-red text-white" : "bg-ivory text-ink",
             )}
           >
             {tag}
@@ -152,12 +152,12 @@ export function MegaMenu({ id, open, categories, onNavigate }: MegaMenuProps) {
 
   const collectionLinks: MenuLink[] = categories
     .filter((c) => c.group === "collection")
-    .map((c) => ({ href: `/collections/${c.slug}`, label: c.name, accent: c.slug === "sale" }));
+    .map((c) => ({ href: `/collections/${c.slug}`, label: c.name, red: c.slug === "sale" }));
 
   const highlights: Highlight[] = [];
-  for (const { slug, tag, accent } of HIGHLIGHT_SLUGS) {
+  for (const { slug, tag, red } of HIGHLIGHT_SLUGS) {
     const category = categories.find((c) => c.slug === slug);
-    if (category) highlights.push({ category, tag, accent });
+    if (category) highlights.push({ category, tag, red });
   }
   const featured: Highlight[] =
     highlights.length === HIGHLIGHT_SLUGS.length
@@ -171,7 +171,7 @@ export function MegaMenu({ id, open, categories, onNavigate }: MegaMenuProps) {
           id={id}
           key="mega-menu"
           aria-label="Shop menu"
-          className="absolute inset-x-0 top-full hidden border-b border-line bg-paper md:block"
+          className="absolute inset-x-0 top-full hidden border-b border-line bg-ivory md:block"
           initial={{ opacity: 0, y: -6 }}
           animate={{ opacity: 1, y: 0, transition: { duration: 0.45, ease: EASE_OUT_SOFT } }}
           exit={{ opacity: 0, y: -4, transition: { duration: 0.25, ease: "easeOut" } }}

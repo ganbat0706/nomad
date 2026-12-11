@@ -7,9 +7,9 @@ import { cn } from "@/lib/cn";
  */
 
 const inputClass =
-  "h-12 w-full border bg-paper px-3 text-base text-ink placeholder:text-muted/60 " +
+  "h-12 w-full border bg-ivory px-3 text-base text-ink placeholder:text-muted/60 " +
   "transition-colors focus:border-ink focus:outline-none md:text-sm " +
-  "aria-[invalid=true]:border-accent";
+  "aria-[invalid=true]:border-red";
 
 interface FieldShellProps {
   id: string;
@@ -40,7 +40,7 @@ function FieldShell({ id, label, error, hint, optional, className, children }: F
         </p>
       )}
       {error && (
-        <p id={`${id}-error`} className="mt-1.5 text-xs text-accent">
+        <p id={`${id}-error`} className="mt-1.5 text-xs text-red">
           {error}
         </p>
       )}
@@ -61,7 +61,7 @@ export function TextField({
 }: Omit<FieldShellProps, "children"> & InputExtras) {
   return (
     <FieldShell id={id} label={label} error={error} hint={hint} optional={optional} className={className}>
-      {(a11y) => <input {...a11y} {...input} className={cn(inputClass, error && "border-accent")} />}
+      {(a11y) => <input {...a11y} {...input} className={cn(inputClass, error && "border-red")} />}
     </FieldShell>
   );
 }
@@ -86,7 +86,7 @@ export function SelectField({
         <select
           {...a11y}
           {...select}
-          className={cn(inputClass, "appearance-none bg-no-repeat pr-10", error && "border-accent")}
+          className={cn(inputClass, "appearance-none bg-no-repeat pr-10", error && "border-red")}
           style={{
             backgroundImage:
               "url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'><path d='M1 1l5 5 5-5' fill='none' stroke='%230d0d0d' stroke-width='1.5'/></svg>\")",
@@ -123,7 +123,7 @@ export function TextareaField({
           {...a11y}
           {...textarea}
           rows={3}
-          className={cn(inputClass, "h-auto resize-none py-3", error && "border-accent")}
+          className={cn(inputClass, "h-auto resize-none py-3", error && "border-red")}
         />
       )}
     </FieldShell>
