@@ -56,7 +56,7 @@ export function DashboardShell({
         <Topbar user={user} onOpenSidebar={() => setMobileOpen(true)} />
         {/* Багана + min-h-0: доторх жагсаалт үлдсэн өндрийг яг дүүргэнэ,
             илүү өндөр агуулга (форм) энэ л хэсэгт гүйлгэгдэнэ. */}
-        <main className="mx-auto flex w-full min-h-0 max-w-[90rem] flex-1 flex-col overflow-y-auto px-4 pb-6 pt-5 sm:px-6 sm:pt-6">
+        <main className="flex min-h-0 w-full flex-1 flex-col overflow-y-auto px-4 pb-4 pt-5 sm:px-6 sm:pt-6">
           {children}
         </main>
       </div>

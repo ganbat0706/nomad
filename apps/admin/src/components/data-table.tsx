@@ -189,7 +189,7 @@ export function DataTable<TData extends RowData>({
                     onClick={onRowClick ? () => onRowClick(row.original) : undefined}
                     className={cn(
                       "border-b border-line-soft transition-colors duration-[120ms] last:border-0",
-                      onRowClick ? "cursor-pointer hover:bg-canvas/60" : "hover:bg-canvas/35",
+                      onRowClick ? "cursor-pointer hover:bg-canvas" : "hover:bg-canvas/60",
                     )}
                   >
                     {row.getAllCells().map((cell) => (
@@ -213,7 +213,7 @@ export function DataTable<TData extends RowData>({
         </div>
       )}
 
-      {/* Хуудаслалт мөн дэвсгэр дээр — цагаан зурвасын гадна */}
+      {/* Хуудаслалт цагаан зурвасын гадна, доод ирмэгт наалдана */}
       <DataTablePagination
         pageNo={pageNo}
         pageSize={pageSize}
