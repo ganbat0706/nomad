@@ -45,8 +45,10 @@
   --color-info-soft: #e7eff5;
 
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  /* Зөвхөн хуудасны гарчиг, тоон үзүүлэлтэд — хүснэгт/форм Inter хэвээр */
-  --font-display: Pliant, var(--font-montserrat), ui-sans-serif, sans-serif;
+  /* 2026-12-11-ний mockup: брэнд тусдаа display фонт хэрэглэхээ больсон —
+     гарчиг ч Inter, зөвхөн жин ба tracking-аараа ялгарна. Дэлгүүр ба
+     админ хоёр нэг типографитай байхын тулд энд ч адил. */
+  --font-display: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 
   --ease-out-soft: cubic-bezier(0.16, 1, 0.3, 1);

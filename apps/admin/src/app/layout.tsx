@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, Montserrat } from "next/font/google";
+import { Inter } from "next/font/google";
 import { Toaster } from "sonner";
 
 import "./globals.css";
@@ -9,13 +9,6 @@ const inter = Inter({
   subsets: ["latin", "cyrillic"],
 });
 
-// Pliant ирэх хүртэлх орлуулагч — зөвхөн гарчиг, тоон үзүүлэлтэд
-const montserrat = Montserrat({
-  variable: "--font-montserrat",
-  subsets: ["latin", "cyrillic"],
-  weight: ["700", "800"],
-  display: "swap",
-});
 
 export const metadata: Metadata = {
   title: "REDLINE Admin",
@@ -24,7 +17,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${inter.variable} ${montserrat.variable} h-full antialiased`}>
+    <html lang="en" className={`${inter.variable} h-full antialiased`}>
       <body className="min-h-full">
         {children}
         {/* Доод баруун буланд — наалдмал topbar болон үйлдлийн товчийг далдлахгүй */}

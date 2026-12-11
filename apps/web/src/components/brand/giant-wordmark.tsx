@@ -1,19 +1,18 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { RedlineWordmark } from "./redline-wordmark";
 import { cn } from "@/lib/cn";
+import { WORDMARK_LETTERS, WORDMARK_VIEWBOX_TALL } from "./redline-shapes";
 
 /**
- * Хөлийн дэлгэцийн өргөнтэй REDLINE.
+ * Хөлийн дэлгэцийн өргөнтэй REDLINE (mockup §giant).
  *
- * Mockup: хуудасны төгсгөлд харагдмагц үгийн тэмдэг зүүнээс баруун тийш
- * илчлэгдэж, доогуур нь улаан шугам зурагдана. Эх mockup үсэг тус бүрийг
- * тусад нь хөдөлгөдөг; бидний wordmark нэг л `path` тул бүхлээр нь
- * `clip-path`-аар илчилнэ — ижил санаа, нэг элементээр.
+ * Хуудасны төгсгөлд харагдмагц үсэг бүр доороос гарч, зүүнээс баруун тийш
+ * илчлэгдэнэ — `--i` индекс бүрт 0.16 секундын хоцролт. Харагдахаа болиход
+ * дахин нуугдаж, буцаж ирэхэд дахин тоглоно (mockup-тай адил).
  */
 export function GiantWordmark({ label }: { label: string }) {
-  const hostRef = useRef<HTMLDivElement>(null);
+  const hostRef = useRef<SVGSVGElement>(null);
   const [shown, setShown] = useState(false);
 
   useEffect(() => {
@@ -37,25 +36,24 @@ export function GiantWordmark({ label }: { label: string }) {
   }, []);
 
   return (
-    <div ref={hostRef} data-flow-end className="mb-3 mt-8">
-      <RedlineWordmark
-        className={cn(
-          "block w-full text-red transition-[clip-path,transform,opacity] duration-[450ms] ease-[cubic-bezier(.65,0,.25,1)]",
-          shown
-            ? "translate-y-0 opacity-100 [clip-path:inset(0_0_0_0)]"
-            : "translate-y-6 opacity-0 [clip-path:inset(0_100%_0_0)]",
-        )}
-        label={label}
-        preserveAspectRatio="xMidYMid meet"
-      />
-      {/* Үгийн тэмдгийн доогуур зурагдах улаан шугам */}
-      <span
-        aria-hidden
-        className={cn(
-          "mt-1 block h-[3px] origin-left rounded-full bg-red transition-transform duration-[1250ms] ease-[cubic-bezier(.45,0,.25,1)]",
-          shown ? "scale-x-100" : "scale-x-0",
-        )}
-      />
-    </div>
+    <svg
+      ref={hostRef}
+      viewBox={WORDMARK_VIEWBOX_TALL}
+      role="img"
+      aria-label={label}
+      className={cn("rl-giant mb-3 mt-8 block w-full overflow-visible text-red", shown && "go")}
+    >
+      <g fill="currentColor">
+        {WORDMARK_LETTERS.map((d, index) => (
+          <path
+            key={d.slice(0, 24)}
+            className="rl-lt"
+            style={{ "--i": index } as React.CSSProperties}
+            fillRule="evenodd"
+            d={d}
+          />
+        ))}
+      </g>
+    </svg>
   );
 }

@@ -248,6 +248,41 @@ body {
   stroke-width: 2.4;
 }
 
+/* ------------------------------------------------------------------
+   Хөлийн том REDLINE — үсэг бүр доороос гарч зүүнээс баруун илчлэгдэнэ.
+   `--i` нь үсгийн дугаар; хоцролт нь долоон үсгийг дараалуулна.
+   ------------------------------------------------------------------ */
+.rl-giant {
+  aspect-ratio: 2006 / 270;
+}
+
+.rl-lt {
+  clip-path: inset(0 100% 0 0);
+  transform: translateY(24px);
+  opacity: 0;
+  transform-box: fill-box;
+  transition:
+    clip-path 0.45s cubic-bezier(0.65, 0, 0.25, 1),
+    transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1),
+    opacity 0.2s;
+  transition-delay: calc(var(--i) * 0.16s);
+}
+
+.rl-giant.go .rl-lt {
+  clip-path: inset(0 0 0 0);
+  transform: none;
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rl-lt {
+    clip-path: none;
+    transform: none;
+    opacity: 1;
+    transition: none;
+  }
+}
+
 /* Шугамын үзүүрт гүйх од */
 .rl-rider path {
   fill: #fff3ec;

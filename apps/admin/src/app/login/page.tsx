@@ -25,7 +25,7 @@ export default async function LoginPage({ searchParams }: PageProps<"/login">) {
           className="relative h-5 w-[150px] text-rail-text"
           label="REDLINE"
         />
-        <p className="relative font-display text-xs font-extrabold uppercase tracking-[0.3em]">
+        <p className="relative font-display text-xs font-semibold uppercase tracking-[0.3em]">
           Cross the line.
         </p>
       </div>
@@ -39,7 +39,7 @@ export default async function LoginPage({ searchParams }: PageProps<"/login">) {
           />
 
           <div className="panel p-6">
-            <h1 className="font-display text-2xl font-extrabold uppercase tracking-tight text-ink">
+            <h1 className="font-display text-2xl font-semibold tracking-[-0.015em] text-ink">
               Sign in
             </h1>
             <p className="mt-1 text-muted">
