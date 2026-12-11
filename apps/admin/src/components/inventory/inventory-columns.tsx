@@ -128,8 +128,10 @@ export function inventoryColumns({
     columns.push({
       id: "actions",
       header: "Actions",
+      // Нягт хүснэгтэд үйлдэл зөвхөн тухайн мөр дээр очиход гарна
       cell: ({ row }) => (
         <Button
+          className="row-actions"
           variant="secondary"
           size="sm"
           type="button"

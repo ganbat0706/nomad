@@ -50,19 +50,20 @@ export function SidebarNav({
                     aria-current={active ? "page" : undefined}
                     title={collapsed ? item.label : undefined}
                     className={cn(
-                      "group relative flex items-center rounded-[var(--radius-control)] text-sm",
+                      "group relative flex items-center rounded-[var(--radius-control)] text-[13px]",
                       "transition-colors duration-150 ease-[var(--ease-out-soft)]",
                       collapsed ? "h-9 justify-center" : "h-9 gap-2.5 px-2",
                       active
-                        ? "bg-rail-hover font-medium text-rail-text"
-                        : "text-rail-text-muted hover:bg-rail-hover hover:text-rail-text",
+                        ? "bg-rail-hover font-medium text-rail-text shadow-[inset_0_0_0_1px_var(--color-rail-line)]"
+                        : "text-rail-text-muted hover:bg-rail-hover/70 hover:text-rail-text",
                     )}
                   >
                     {/* Active зүйлийн зүүн ирмэгийн тэмдэг */}
                     <span
                       aria-hidden
                       className={cn(
-                        "absolute left-0 top-1/2 h-4 w-[3px] -translate-y-1/2 rounded-full bg-accent transition-opacity",
+                        // Идэвхтэй мөрийн зүүн ирмэгийн брэндийн тэмдэглэгээ
+                        "absolute left-0 top-1/2 h-3.5 w-[3px] -translate-y-1/2 rounded-r-full bg-accent transition-opacity",
                         active ? "opacity-100" : "opacity-0",
                         collapsed && "-left-1",
                       )}

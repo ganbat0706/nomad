@@ -225,3 +225,20 @@
     transform: none;
   }
 }
+
+@layer components {
+  /* Мөрийн үйлдлийн товчнууд: хулганатай өргөн дэлгэцэнд зөвхөн тухайн
+     мөр дээр очиход гарна — 20 мөрийн хажууд 40 товч зэрэг харагдахгүй.
+     Touch төхөөрөмж дээр hover байхгүй тул үргэлж харагдана. */
+  @media (hover: hover) and (min-width: 1024px) {
+    .row-actions {
+      opacity: 0;
+      transition: opacity 140ms var(--ease-out-soft);
+    }
+    tr:hover .row-actions,
+    tr:focus-within .row-actions,
+    .row-actions:focus-within {
+      opacity: 1;
+    }
+  }
+}

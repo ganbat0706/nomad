@@ -135,7 +135,7 @@ export function RoleTable({ permissions }: { permissions: string[] }) {
         id: "actions",
         header: "",
         cell: ({ row }) => (
-          <div className="flex justify-end gap-1">
+          <div className="row-actions flex justify-end gap-1">
             {canUpdate ? (
               <Button
                 variant="ghost"

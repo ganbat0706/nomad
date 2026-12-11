@@ -43,9 +43,13 @@ export function statusTone(status: string): BadgeTone {
 
 export function StatusBadge({ status }: { status: string | boolean | null | undefined }) {
   if (status === null || status === undefined || status === "") {
-    return <Badge tone="neutral">—</Badge>;
+    return <Badge tone="neutral" dot>—</Badge>;
   }
   const key = typeof status === "boolean" ? (status ? "active" : "inactive") : status;
   const meta = STATUS_MAP[key];
-  return <Badge tone={meta?.tone ?? "neutral"}>{meta?.label ?? key}</Badge>;
+  return (
+    <Badge tone={meta?.tone ?? "neutral"} dot>
+      {meta?.label ?? key}
+    </Badge>
+  );
 }

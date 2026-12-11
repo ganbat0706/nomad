@@ -73,7 +73,7 @@ export function categoryColumns({
       id: "actions",
       header: "Actions",
       cell: ({ row }) => (
-        <div className="flex items-center justify-end gap-1">
+        <div className="row-actions flex items-center justify-end gap-1">
           {canUpdate ? (
             <Button
               variant="ghost"

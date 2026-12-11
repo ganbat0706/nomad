@@ -128,7 +128,7 @@ export function WarehouseView({
         id: "actions",
         header: "Actions",
         cell: ({ row }) => (
-          <div className="flex items-center gap-1.5">
+          <div className="row-actions flex items-center justify-end gap-1.5">
             {canUpdate ? (
               <Button
                 variant="secondary"

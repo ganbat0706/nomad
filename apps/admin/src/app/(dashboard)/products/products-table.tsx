@@ -140,7 +140,7 @@ export function ProductsTable({
         header: "Actions",
         cell: ({ row }) => (
           <div
-            className="flex items-center justify-end gap-1"
+            className="row-actions flex items-center justify-end gap-1"
             onClick={(event) => event.stopPropagation()}
           >
             {canUpdate ? (
