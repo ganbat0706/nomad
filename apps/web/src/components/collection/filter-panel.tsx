@@ -120,7 +120,7 @@ export function FilterPanel({
                   aria-pressed={active}
                   onClick={() => apply(toggleSize(filters, size))}
                   className={cn(
-                    "h-11 min-w-11 border px-3 text-xs font-medium tabular-nums",
+                    "h-11 min-w-11 rounded-full border px-3 text-xs font-medium tabular-nums",
                     "transition-colors duration-300 ease-[var(--ease-out-soft)]",
                     active
                       ? "border-ink bg-ink text-ivory"

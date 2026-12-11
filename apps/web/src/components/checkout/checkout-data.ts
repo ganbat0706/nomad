@@ -72,7 +72,7 @@ export const PAYMENT_METHODS: { id: PaymentMethodId; name: string; description: 
 export const BANK_DETAILS = {
   bank: "Khan Bank",
   account: "5000 123 456",
-  holder: "Nomad Project LLC",
+  holder: "REDLINE LLC",
 };
 
 /**
@@ -96,5 +96,5 @@ export function generateOrderNumber(): string {
   const alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
   let suffix = "";
   for (let i = 0; i < 6; i++) suffix += alphabet[Math.floor(Math.random() * alphabet.length)];
-  return `NOMAD-${suffix}`;
+  return `REDLINE-${suffix}`;
 }

@@ -7,7 +7,7 @@ import { ContactForm } from "@/components/content/contact-form";
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Get in touch with NOMAD PROJECT: email, phone, address and opening hours. Orders, returns and sizing advice answered within 24 hours.",
+    "Get in touch with REDLINE: email, phone, address and opening hours. Orders, returns and sizing advice answered within 24 hours.",
 };
 
 const hours = [

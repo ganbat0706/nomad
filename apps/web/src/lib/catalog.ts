@@ -167,9 +167,9 @@ function build(seed: Seed): Product {
 const seeds: Seed[] = [
   {
     id: "p01",
-    slug: "nomad-heavyweight-hoodie",
+    slug: "redline-heavyweight-hoodie",
     skuBase: "HOD-001",
-    name: "Nomad Heavyweight Hoodie",
+    name: "REDLINE Heavyweight Hoodie",
     subtitle: "480 gsm cotton",
     description:
       "An oversized hoodie cut from heavyweight 480 gsm cotton. Drop-shoulder seams, a double-layered hood, and a clean build with no metal hardware. Pre-washed so it keeps its shape after the first wash.",
@@ -494,7 +494,7 @@ const seeds: Seed[] = [
     name: "Lounge Sweatpants",
     subtitle: "Pairs with the hoodie",
     description:
-      "Sweatpants cut from the same fabric as the Nomad Heavyweight Hoodie. Ribbed ankle cuffs and zippered side pockets.",
+      "Sweatpants cut from the same fabric as the REDLINE Heavyweight Hoodie. Ribbed ankle cuffs and zippered side pockets.",
     details: ["480 gsm cotton", "Ribbed ankle cuffs", "Zippered side pockets", "Same fabric as the hoodie"],
     categorySlug: "pants",
     price: 229_000,
@@ -510,9 +510,9 @@ const seeds: Seed[] = [
   },
   {
     id: "p16",
-    slug: "nomad-cap",
+    slug: "redline-cap",
     skuBase: "ACC-001",
-    name: "Nomad 6-Panel Cap",
+    name: "REDLINE 6-Panel Cap",
     subtitle: "Embroidered logo",
     description:
       "A classic six-panel baseball cap with a metal clasp adjuster at the back. Low-profile crown that suits any head shape.",

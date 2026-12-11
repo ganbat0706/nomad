@@ -14,10 +14,10 @@ function sampleOrder(number: string): TrackingOrder {
     number,
     placedAt: "2026-12-06",
     step: 2,
-    carrier: "NOMAD courier (Ulaanbaatar)",
+    carrier: "REDLINE courier (Ulaanbaatar)",
     estimate: "2026-12-09, 14:00 – 18:00",
     items: [
-      { name: "Nomad Heavyweight Hoodie", variant: "Black · L", qty: 1, price: 289_000 },
+      { name: "REDLINE Heavyweight Hoodie", variant: "Black · L", qty: 1, price: 289_000 },
       { name: "Essential Boxy Tee", variant: "Cream · M", qty: 2, price: 129_000 },
     ],
   };

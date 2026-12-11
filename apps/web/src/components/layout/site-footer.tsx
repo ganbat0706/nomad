@@ -4,6 +4,10 @@ import { FOOTER_COLUMNS } from "@/lib/navigation";
 import { site } from "@/lib/site";
 import { LocaleButton } from "./locale-button";
 
+/* Cache Components: prerender-д `new Date()` тогтворгүй утга тул жил нь тогтмол.
+   Шинэ жилд энэ тоог шинэчилнэ. */
+const COPYRIGHT_YEAR = 2026;
+
 const SOCIAL_LINKS = [
   { href: site.social.instagram, label: "Instagram" },
   { href: site.social.tiktok, label: "TikTok" },
@@ -60,7 +64,7 @@ export function SiteFooter() {
         />
 
         <div className="flex flex-wrap items-center justify-between gap-3 text-[13px] text-muted">
-          <span>© {new Date().getFullYear()} {site.name}</span>
+          <span>© {COPYRIGHT_YEAR} {site.name}</span>
           <LocaleButton />
         </div>
       </div>

@@ -7,7 +7,7 @@ import { TrackingForm } from "@/components/content/tracking-form";
 export const metadata: Metadata = {
   title: "Track Order",
   description:
-    "Track your NOMAD order: enter your order number and email or phone to see where it is right now.",
+    "Track your REDLINE order: enter your order number and email or phone to see where it is right now.",
 };
 
 export default function TrackingPage() {

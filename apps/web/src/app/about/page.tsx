@@ -8,7 +8,7 @@ import { CtaBand } from "@/components/content/cta-band";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "NOMAD PROJECT — a streetwear brand started by two friends in Ulaanbaatar in 2024. Our story, our values, and what we make.",
+    "REDLINE — a streetwear brand built in Ulaanbaatar. Our story, our values, and what we make.",
 };
 
 const unsplash = (id: string) =>
@@ -41,11 +41,11 @@ export default function AboutPage() {
     <>
       <PageHero
         eyebrow="About"
-        title="Nomad grit, cut for today."
+        title="Cross the line."
         lead={site.description}
         image={{
           src: unsplash("photo-1441986300917-64674bd600d8"),
-          alt: "Inside the NOMAD store — the collection hanging on the rail",
+          alt: "Inside the REDLINE store — the collection hanging on the rail",
         }}
       />
 
@@ -64,9 +64,9 @@ export default function AboutPage() {
             three stores across Ulaanbaatar and Darkhan.
           </p>
           <p>
-            The name isn&apos;t an accident. Being nomadic isn&apos;t just about moving — it&apos;s
-            about carrying only what&apos;s built to last and fits the ground you&apos;re on. That&apos;s
-            the standard we hold every piece to.
+            The name isn&apos;t an accident. A line is where most people stop. Crossing it
+            is a choice — to be new, free, comfortable and yourself. That&apos;s the standard
+            we hold every piece to.
           </p>
         </div>
       </section>

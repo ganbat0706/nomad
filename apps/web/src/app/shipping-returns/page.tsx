@@ -8,7 +8,7 @@ import { CtaBand } from "@/components/content/cta-band";
 export const metadata: Metadata = {
   title: "Shipping & Returns",
   description:
-    "NOMAD shipping zones, prices and delivery times; free shipping over 250,000₮; 14-day returns, exchange process and refund timelines.",
+    "REDLINE shipping zones, prices and delivery times; free shipping over 250,000₮; 14-day returns, exchange process and refund timelines.",
 };
 
 const threshold = formatPrice(site.freeShippingAbove);

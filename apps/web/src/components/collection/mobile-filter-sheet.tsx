@@ -74,7 +74,7 @@ export function MobileFilterSheet({
         onClick={() => setOpen(true)}
         aria-haspopup="dialog"
         aria-expanded={open}
-        className="inline-flex h-11 items-center gap-2 border border-line-strong bg-ivory px-4 text-xs font-medium transition-colors duration-300 hover:border-ink lg:hidden"
+        className="inline-flex h-11 items-center gap-2 rounded-full border border-line-strong bg-ivory px-4 text-xs font-medium transition-colors duration-300 hover:border-ink lg:hidden"
       >
         <SlidersHorizontal className="size-4" aria-hidden />
         Filters

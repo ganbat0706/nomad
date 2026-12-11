@@ -7,6 +7,7 @@ import { useCart } from "@/components/cart/cart-provider";
 import { CartLineItem } from "@/components/cart/cart-line-item";
 import { CartLinesSkeleton, CartTotals } from "@/components/cart/cart-totals";
 import { FreeShippingBar } from "@/components/cart/free-shipping-bar";
+import { ShippingTabs } from "@/components/cart/shipping-tabs";
 import { ButtonLink } from "@/components/ui/button";
 
 const FOCUSABLE =
@@ -125,6 +126,7 @@ export function CartDrawer() {
                 </div>
 
                 <footer className="border-t border-line bg-ivory px-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-4">
+                  <ShippingTabs />
                   <CartTotals subtotal={subtotal} shipping={shipping} total={total} />
                   <div className="mt-4 flex flex-col gap-2">
                     <ButtonLink href="/checkout" size="lg" onClick={closeCart} className="w-full">

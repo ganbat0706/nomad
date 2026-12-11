@@ -55,7 +55,7 @@ export function ActiveFilters({ filters, colors }: { filters: Filters; colors: C
           type="button"
           onClick={() => navigate(chip.remove())}
           aria-label={`Remove ${chip.label}`}
-          className="group inline-flex h-9 items-center gap-1.5 border border-line-strong bg-ivory pl-3 pr-2 text-xs transition-colors duration-300 hover:border-ink"
+          className="group inline-flex h-9 items-center gap-1.5 rounded-full border border-line-strong bg-ivory pl-3 pr-2 text-xs transition-colors duration-300 hover:border-ink"
         >
           {chip.label}
           <X className="size-3.5 text-muted transition-colors duration-300 group-hover:text-ink" aria-hidden />

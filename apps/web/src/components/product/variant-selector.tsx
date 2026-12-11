@@ -107,7 +107,7 @@ export function VariantSelector({
                 aria-label={disabled ? `${sizeLabel(s)} — sold out` : sizeLabel(s)}
                 onClick={() => onSizeChange(s)}
                 className={cn(
-                  "h-12 border px-2 text-sm font-medium tabular-nums transition-colors duration-300 ease-[var(--ease-out-soft)]",
+                  "h-12 rounded-full border px-2 text-sm font-medium tabular-nums transition-colors duration-300 ease-[var(--ease-out-soft)]",
                   active
                     ? "border-ink bg-ink text-ivory"
                     : "border-line-strong bg-ivory text-ink hover:border-ink",
