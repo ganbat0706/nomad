@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>REDLINE · Cross the line.</title>
+<meta name="claude:search" content="Interactive homepage mockup for the REDLINE streetwear online store, in Mongolian. Shoppers browse a mega menu of clothing categories, product rails with quick-add sizes and colour swatches, a cart drawer, search, wishlist, store locator and newsletter. Ivory, ink black and deep red with a line-and-star motif.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: REDLINE brandbook V1 · friendly-professional, Mongolian, "та / бид"
+   IDEA: a full streetwear store homepage, menu and modules modelled on a large EU streetwear shop
+   PICTURE: campaign photo slots + the brand's line-and-star mark
+   COLOUR and TYPE: ivory 60 / ink 25 / red 10 / blush 5 · Pliant (stand-in Montserrat 800) caps headings, Inter body
+   LAYOUT: announcement > header + mega menu > hero slider > product rails > categories > community > stores > newsletter > footer */
+:root{--red:#B60110;--ink:#111111;--blush:#F2D3CC;--ivory:#FBEFE1;--char:#323232;--muted:#5A524C;--line:#D9CBBE;--head:Pliant,Montserrat,sans-serif;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:120px}
+body{margin:0;background:var(--ivory);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration:none}a:hover{color:var(--red)}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+[hidden]{display:none!important}
+.wrap{max-width:1376px;margin:0 auto;padding:0 max(16px,2.2vw)}
+.h{font-family:var(--head);font-weight:800;text-transform:uppercase;line-height:1.02;margin:0}
+.pill{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 24px;border-radius:999px;font-weight:600;font-size:15px;border:1px solid var(--ink)}
+.pill.dark{background:var(--ink);color:var(--ivory)}.pill.light{background:var(--ivory);color:var(--ink);border-color:var(--ivory)}
+.pill.dark:hover{background:var(--red);border-color:var(--red);color:var(--ivory)}
+.icon{width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;position:relative}
+.icon svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8}
+.badge{position:absolute;top:5px;right:3px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--red);color:var(--ivory);font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.slot{background:#3A3636;color:#C9BFB5;display:flex;align-items:center;justify-content:center;font-size:14px;text-align:center}
+.slot img,.pimg img{width:100%;height:100%;object-fit:cover;display:block}
+/* announcement */
+.ann{background:var(--red);color:var(--ivory);font:800 12px/1 var(--head);letter-spacing:.12em;text-align:center;padding:11px 12px;text-transform:uppercase}
+/* header */
+header{position:sticky;top:0;z-index:40;background:var(--ink);color:var(--ivory)}
+header a:hover{color:var(--blush)}
+.top{display:flex;gap:22px;justify-content:flex-end;font-size:13px;padding:8px 0 0;flex-wrap:wrap}
+.top .new{color:var(--blush)}
+.bar{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:16px;min-height:64px}
+.logo{display:block}
+.bar .logo{order:-1}.bar>div:first-child{justify-content:center}
+.nav{display:flex;gap:2px;flex-wrap:wrap;justify-content:center}
+.nav>button{min-height:44px;padding:0 12px;font-size:14px;font-weight:600;white-space:nowrap}
+.nav>button[aria-expanded=true]{color:var(--blush);box-shadow:inset 0 -3px var(--red)}
+.tools{display:flex;justify-content:flex-end;gap:2px}
+.burger{display:none}
+.mega{position:absolute;left:0;right:0;top:100%;background:var(--ivory);color:var(--ink);border-bottom:6px solid var(--red)}
+.mega .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;padding-block:32px 40px}
+.mega h3{font:800 13px/1.2 var(--head);letter-spacing:.1em;margin:0 0 12px}
+.mega ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:15px}
+.mega .promo{aspect-ratio:4/5;background:var(--blush);color:var(--muted)}
+.tag{font-size:11px;font-weight:700;background:var(--red);color:var(--ivory);border-radius:999px;padding:2px 7px;margin-left:6px;vertical-align:2px}
+/* hero */
+.hero{position:relative;background:var(--char);color:var(--ivory)}
+.slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.slides::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:start;position:relative;min-height:clamp(480px,72vh,720px);display:flex;align-items:flex-end}
+.slide .slot{position:absolute;inset:0}
+.slide .txt{position:relative;padding-bottom:64px;display:grid;gap:14px;justify-items:start;width:100%}
+.slide .h{font-size:clamp(40px,6.4vw,96px)}
+.eyebrow{font:700 13px/1 var(--head);letter-spacing:.14em}
+.hctl{position:absolute;right:max(16px,2.2vw);bottom:24px;display:flex;gap:8px;align-items:center}
+.dot{width:10px;height:10px;border-radius:5px;background:rgba(251,239,225,.45)}.dot[aria-current=true]{background:var(--ivory);width:26px}
+.round{width:44px;height:44px;border-radius:22px;border:1px solid var(--ivory);display:inline-flex;align-items:center;justify-content:center}
+.redline{position:relative;height:6px;background:var(--red)}
+.redline svg{position:absolute;left:66.67%;top:-15px;margin-left:-12px}
+/* sections */
+.sec{padding:72px 0}
+.shead{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+.shead .h{font-size:clamp(30px,3.6vw,48px)}
+.kick{text-transform:uppercase;display:flex;align-items:center;gap:10px;font:800 13px/1 var(--head);letter-spacing:.14em;margin-bottom:10px}
+.kick::before{content:"";width:24px;height:4px;background:var(--red)}
+.more{font-weight:600;border-bottom:2px solid var(--red);padding-bottom:2px}
+.rail{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(240px,calc((100% - 60px)/4));gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-width:thin}
+.rail>*{scroll-snap-align:start}
+/* product card */
+.card{display:grid;gap:10px;position:relative}
+.pimg{position:relative;aspect-ratio:4/5;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.pimg .view{position:absolute;bottom:12px;left:0;right:0;text-align:center;font-size:13px}
+.pimg .lbl{position:absolute;top:12px;left:12px;background:var(--red);color:var(--ivory);font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px}
+.heart{position:absolute;top:8px;right:8px;width:40px;height:40px;border-radius:50%;background:var(--ivory);color:var(--ink)}
+.heart[aria-pressed=true] svg{fill:var(--red);stroke:var(--red)}
+.quick{position:absolute;left:10px;right:10px;bottom:10px;background:var(--ivory);color:var(--ink);padding:10px;display:grid;gap:8px;transform:translateY(120%);transition:transform .2s}
+.card:hover .quick,.card:focus-within .quick{transform:none}
+.quick p{margin:0;font-size:13px;font-weight:600}
+.sizes{display:flex;gap:6px;flex-wrap:wrap}
+.sizes button{min-width:44px;height:36px;border:1px solid var(--ink);border-radius:999px;font-size:13px;font-weight:600}
+.sizes button:hover{background:var(--ink);color:var(--ivory)}
+.meta{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.meta h3{margin:0;font-size:15px;font-weight:600}
+.price{font-weight:700;white-space:nowrap}
+.sw{display:flex;gap:8px}
+.sw button{width:22px;height:22px;border-radius:11px;border:1px solid var(--line);position:relative}
+.sw button::after{content:"";position:absolute;inset:-6px}
+.sw button[aria-pressed=true]{outline:2px solid var(--ink);outline-offset:2px}
+.sub{font-size:14px;color:var(--muted)}
+/* categories */
+.cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:3px}
+.cats a{position:relative;aspect-ratio:1;background:var(--blush);display:flex;align-items:flex-end;padding:18px;font-weight:600}
+.cats a:hover{outline:3px solid var(--red);outline-offset:-3px;color:var(--ink)}
+/* community */
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.duo>div{justify-items:start;padding:clamp(40px,6vw,88px) max(16px,4vw);display:grid;gap:16px;align-content:end;min-height:420px;position:relative;overflow:hidden}
+.duo .h{font-size:clamp(30px,3.6vw,48px)}
+.duo p{margin:0;max-width:440px}
+.pattern{position:absolute;inset:0;display:grid;grid-template-columns:repeat(4,1fr);align-content:space-evenly;opacity:1;pointer-events:none}
+.pattern svg{width:110px;height:47px;justify-self:center}
+/* stores */
+.stores{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px}
+.store{border-top:2px solid var(--ink);padding-top:14px;display:grid;gap:6px}
+.store .slot{aspect-ratio:3/2;margin-bottom:8px}
+.store b{font-family:var(--head);font-size:17px;text-transform:uppercase}
+/* newsletter */
+.news{background:var(--blush)}
+.news form{display:grid;gap:14px;max-width:620px}
+.seg{display:flex;gap:8px;flex-wrap:wrap;border:0;margin:0;padding:0}
+.seg label{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border:1px solid var(--ink);border-radius:999px;cursor:pointer;font-weight:600;font-size:14px}
+.seg input{accent-color:var(--red)}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.field{flex:1 1 260px;height:48px;border:0;border-bottom:1.5px solid var(--ink);background:transparent;font-size:16px;padding:0 2px}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:14px}.chk input{width:20px;height:20px;accent-color:var(--red);margin-top:2px}
+.err{color:var(--red);font-size:14px;font-weight:600;margin:0}
+/* footer */
+footer{padding:56px 0 24px}
+.fcols{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:28px}
+.fcols h4{font:800 13px/1 var(--head);letter-spacing:.12em;margin:0 0 14px}
+.fcols ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:15px}
+.giant{font:800 clamp(64px,15.6vw,236px)/.85 var(--head);color:var(--red);letter-spacing:.08em;text-align:center;margin:40px 0 16px;white-space:nowrap;overflow:hidden}
+.legal{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.locale{border:1px solid var(--ink);border-radius:999px;min-height:40px;padding:0 16px;font-size:13px;font-weight:600}
+/* logo + loader */
+.wm{display:block;width:190px;height:22px}
+.giant{display:block;width:100%;height:auto;aspect-ratio:2000/230;color:var(--red);margin:40px 0 16px}
+#loader{position:fixed;inset:0;z-index:100;background:var(--ivory);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;animation:ldOut .5s ease 2.5s forwards}
+.ld{width:min(420px,70vw);overflow:visible}
+.ld-line{transform-box:fill-box;transform-origin:left center;animation:ldLine .7s cubic-bezier(.7,0,.2,1) both}
+.ld-star{transform-box:fill-box;transform-origin:center;animation:ldStar 1.2s cubic-bezier(.2,.7,.2,1) .35s both}
+.ld-word{opacity:0;animation:ldUp .5s ease 1.35s forwards}
+.ld-tag{margin:0;font:800 13px/1 var(--head);letter-spacing:.3em;opacity:0;animation:ldUp .5s ease 1.6s forwards}
+@keyframes ldLine{from{transform:scaleX(0)}to{transform:none}}
+@keyframes ldStar{0%{transform:translateX(-680px) rotate(-450deg) scale(.4);opacity:0}15%{opacity:1}100%{transform:none}}
+@keyframes ldUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes ldOut{to{opacity:0;visibility:hidden}}
+/* light-beam scroll lines */
+body{position:relative}
+#beams{position:absolute;left:0;top:0;width:100%;z-index:30;pointer-events:none;overflow:hidden}
+.beam{position:absolute;left:-4%;width:108%;height:40px;margin-top:-20px;transform-origin:50% 50%;will-change:transform,clip-path}
+.beam i,.vr i{position:absolute;display:block}
+.beam .glow{left:0;right:0;top:8px;height:24px;border-radius:12px;background:linear-gradient(90deg,rgba(182,1,16,.05),rgba(182,1,16,.32) 18%,rgba(182,1,16,.14) 34%,rgba(182,1,16,.4) 52%,rgba(182,1,16,.12) 70%,rgba(182,1,16,.36) 86%,rgba(182,1,16,.08));background-size:200% 100%;filter:blur(7px);animation:shimmer 9s linear infinite}
+.beam .core{left:0;right:0;top:18px;height:3px;border-radius:2px;background:linear-gradient(90deg,#B60110,#FFE9E4 12%,#FFF7F1 50%,#FFE9E4 88%,#B60110);box-shadow:0 0 4px 1px rgba(182,1,16,.85),0 0 14px 3px rgba(182,1,16,.35)}
+.vr{position:absolute;width:12px;margin-left:-6px;transform-origin:50% 0;will-change:transform}
+.vr .glow{left:0;right:0;top:0;bottom:0;border-radius:6px;background:rgba(182,1,16,.25);filter:blur(5px)}
+.vr .core{left:5px;width:2.5px;top:0;bottom:0;border-radius:2px;background:#FFF1EA;box-shadow:0 0 3px 1px rgba(182,1,16,.9)}
+.rider{position:absolute;width:26px;height:46px;margin:-23px 0 0 -13px;filter:drop-shadow(0 0 6px rgba(182,1,16,.6))}
+.rider path{fill:var(--red);stroke:var(--ivory);stroke-width:2;paint-order:stroke}
+@keyframes shimmer{to{background-position:-200% 0}}
+@media (max-width:600px){.beam .glow{filter:blur(5px);height:16px;top:12px}.vr{width:8px;margin-left:-4px}.vr .core{left:3px;width:2px}.rider{width:18px;height:32px;margin:-16px 0 0 -9px}}
+@media (prefers-reduced-motion:reduce){.beam .glow{animation:none}}
+/* drawers + overlays */
+.scrim{position:fixed;inset:0;background:rgba(17,17,17,.55);z-index:60}
+.drawer{position:fixed;top:0;bottom:0;right:0;width:min(440px,100%);background:var(--ivory);z-index:61;display:flex;flex-direction:column}
+.drawer.left{left:0;right:auto}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:12px 16px 12px 22px;border-bottom:1px solid var(--line)}
+.dh .h{font-size:18px}
+.db{flex:1;overflow:auto;padding:18px 22px;display:grid;gap:16px;align-content:start}
+.df{border-top:1px solid var(--line);padding:18px 22px;display:grid;gap:12px}
+.line{display:grid;grid-template-columns:84px 1fr;gap:14px}
+.line .pimg{aspect-ratio:4/5}
+.qty{display:inline-flex;align-items:center;border:1px solid var(--ink);border-radius:999px}
+.qty button{width:36px;height:36px}
+.tabs{display:flex;gap:8px}.tabs button{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);font-size:14px;font-weight:600}.tabs button[aria-selected=true]{background:var(--ink);color:var(--ivory);border-color:var(--ink)}
+.search{position:fixed;left:0;right:0;top:0;z-index:61;background:var(--ivory);padding:20px 0 32px;border-bottom:6px solid var(--red)}
+.search input{width:100%;height:56px;border:0;border-bottom:2px solid var(--ink);background:transparent;font-size:22px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}.chips button{min-height:40px;padding:0 16px;border:1px solid var(--ink);border-radius:999px;font-size:14px}
+.res{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px}
+.modal{position:fixed;z-index:61;left:50%;top:50%;transform:translate(-50%,-50%);width:min(440px,92vw);background:var(--ivory);padding:28px;display:grid;gap:14px}
+.modal select{height:48px;border:1px solid var(--ink);background:transparent;padding:0 12px;font-size:16px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--ivory);padding:12px 20px;border-radius:999px;z-index:70;font-size:14px;font-weight:600}
+.mnav details{border-bottom:1px solid var(--line)}.mnav summary{min-height:52px;display:flex;align-items:center;font-weight:700;cursor:pointer}
+.mnav ul{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:10px}
+@media (max-width:1100px){.wm{width:156px;height:18px}.nav{display:none}.burger{display:inline-flex}.top{justify-content:center}.bar{grid-template-columns:1fr auto 1fr}.bar .logo{order:0}.bar>div:first-child{justify-content:flex-start}.mega{display:none}.rail{grid-auto-columns:minmax(220px,62%)}}
+@media (max-width:600px){.tools .hide-s{display:none}.quick{transform:none;padding:8px}.quick p,.pimg .view{display:none}.slide .txt{padding-bottom:100px}.hctl{bottom:20px}.rail{grid-auto-columns:78%}.top{display:none}}
+@media (prefers-reduced-motion:reduce){#loader{display:none}*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<mask id="rl-cut" maskUnits="userSpaceOnUse" x="0" y="0" width="1200" height="500"><rect width="1200" height="500" fill="#fff"/><path d="M733.5 28 767.7 213.8 856 246 767.7 278.2 733.5 465 699.3 278.2 611 246 699.3 213.8Z" fill="#000" stroke="#000" stroke-width="24" stroke-miterlimit="10"/></mask>
+<symbol id="rl-mark" viewBox="54 28 1019 437"><rect x="54" y="207" width="1019" height="80" fill="currentColor" mask="url(#rl-cut)"/><path d="M733.5 28 767.7 213.8 856 246 767.7 278.2 733.5 465 699.3 278.2 611 246 699.3 213.8Z" fill="currentColor"/></symbol>
+<symbol id="rl-word" viewBox="6 8 2006 238"><path fill="currentColor" fill-rule="evenodd" d="M6.7 245.3C6.3 245.0 6.0 192.0 6.0 127.5L6.0 10.4L7.2 9.2L8.4 8.0L81.8 8.0L155.1 8.0L164.8 9.0C178.0 10.5 189.4 12.7 195.5 15.0C210.1 20.5 219.2 26.1 228.5 35.5L236.5 43.5L240.3 50.5C242.4 54.4 245.3 61.3 246.7 66.0L249.2 74.5L249.3 87.0L249.4 99.5L247.7 106.0C242.4 126.2 228.0 143.9 209.3 153.0L203.0 156.1L203.0 157.8C203.0 159.5 205.0 163.2 217.3 184.0C222.2 192.3 223.8 195.1 228.1 202.8C229.3 204.8 231.1 207.7 232.1 209.2C233.2 210.6 234.0 212.0 234.0 212.2C234.0 212.5 238.0 219.6 243.0 228.1C247.9 236.6 252.0 244.1 252.0 244.8L252.0 246.0L219.2 246.0L186.5 246.0L185.1 243.9C184.4 242.7 183.0 240.3 182.0 238.6C181.1 236.9 177.9 231.4 175.0 226.5C166.1 211.3 153.2 189.1 146.3 177.2L139.8 166.0L137.7 165.6C136.5 165.3 121.5 164.8 104.4 164.5L73.3 163.9L72.1 165.4L70.9 166.8L71.1 206.2L71.2 245.5L39.3 245.8C21.7 245.9 7.1 245.7 6.7 245.3ZM342.2 127.2L342.5 8.5L448.4 8.2L554.3 8.0L555.6 9.1L557.0 10.2L557.0 34.0C557.0 47.1 556.7 58.5 556.4 59.4L555.8 61.0L482.5 61.0C442.2 61.0 408.5 61.3 407.6 61.6L406.0 62.2L406.0 78.4L406.0 94.6L407.2 96.3L408.5 98.0L479.0 98.2L549.5 98.5L549.5 124.0L549.5 149.5L478.0 150.0L406.5 150.5L406.2 169.6C406.1 180.6 406.4 189.9 407.0 191.4L408.0 194.0L481.4 194.0L554.9 194.0L556.0 195.9L557.0 197.9L557.0 220.4C557.0 232.7 556.7 243.5 556.4 244.4L555.8 246.0L448.9 246.0L342.0 246.0L342.2 127.2ZM645.0 245.2C645.0 244.8 645.0 191.7 645.0 127.1L645.0 9.6L646.2 8.8C648.1 7.6 778.3 7.8 791.9 9.1C814.2 11.1 827.8 14.5 843.8 22.1C867.0 33.0 886.3 52.0 896.7 74.0C904.2 89.9 906.8 101.5 907.7 123.5L908.2 137.5L907.0 146.0C904.7 161.3 901.5 171.8 895.3 183.8C889.3 195.4 883.5 203.2 874.3 212.1C856.2 229.6 836.1 239.1 805.5 244.5L797.5 246.0L721.2 246.0C679.3 246.0 645.0 245.7 645.0 245.2ZM996.7 245.3C996.3 245.0 996.0 192.0 996.0 127.5L996.0 10.4L997.2 9.2L998.4 8.0L1028.5 8.0L1058.6 8.0L1059.8 9.2L1061.0 10.4L1061.0 90.0C1061.0 133.8 1061.3 175.2 1061.7 181.8L1062.3 194.0L1132.5 194.0L1202.6 194.0L1203.8 195.2L1205.0 196.4L1205.0 221.2L1205.0 246.0L1101.2 246.0C1044.1 246.0 997.0 245.7 996.7 245.3ZM1293.7 245.3C1293.3 245.0 1293.0 192.0 1293.0 127.5L1293.0 10.4L1294.2 9.2L1295.4 8.0L1325.5 8.0L1355.6 8.0L1356.8 9.2L1358.0 10.4L1358.0 128.2L1358.0 246.0L1326.2 246.0C1308.7 246.0 1294.0 245.7 1293.7 245.3ZM1453.0 127.6L1453.0 9.2L1454.6 8.6C1455.5 8.3 1469.8 8.0 1486.5 8.0L1516.9 8.0L1521.9 13.7C1524.6 16.9 1531.4 24.9 1537.0 31.5C1542.6 38.1 1549.3 45.9 1551.8 48.8C1554.3 51.7 1557.2 55.3 1558.4 56.8C1559.5 58.3 1560.7 59.7 1561.0 60.0C1561.3 60.3 1567.2 67.2 1574.0 75.4C1580.9 83.6 1591.9 96.7 1598.5 104.5C1605.1 112.3 1616.3 125.5 1623.3 133.8C1630.3 142.2 1636.5 149.0 1637.0 149.0L1638.0 149.0L1638.0 80.1C1638.0 42.2 1638.3 10.5 1638.6 9.6L1639.2 8.0L1670.0 8.0L1700.8 8.0L1701.9 9.4L1703.0 10.7L1702.8 128.1L1702.5 245.5L1670.0 245.8L1637.5 246.0L1620.0 225.3C1610.4 213.8 1596.7 197.6 1589.5 189.1C1582.3 180.6 1569.8 165.8 1561.6 156.1C1553.5 146.4 1541.5 132.2 1535.0 124.4C1521.8 108.7 1520.3 107.0 1518.9 107.0C1518.4 107.0 1517.9 134.9 1517.8 176.2L1517.5 245.5L1485.2 245.8L1453.0 246.0L1453.0 127.6ZM1797.7 245.3C1797.3 245.0 1797.0 191.9 1797.0 127.5L1797.0 10.2L1798.4 9.1L1799.7 8.0L1905.6 8.2L2011.5 8.5L2011.8 34.8L2012.0 61.0L1938.6 61.0C1898.2 61.0 1864.5 61.3 1863.6 61.6L1862.0 62.2L1862.0 79.1L1862.0 95.9L1863.9 97.0L1865.9 98.0L1935.5 98.0L2005.0 98.0L2004.8 123.7L2004.5 149.5L1933.5 150.0L1862.5 150.5L1862.5 172.0L1862.5 193.5L1937.0 194.0C1978.0 194.3 2011.6 194.6 2011.8 194.8C2011.9 194.9 2012.0 206.5 2012.0 220.5L2012.0 246.0L1905.2 246.0C1846.4 246.0 1798.0 245.7 1797.7 245.3ZM795.7 192.5C798.9 191.7 804.4 189.6 808.0 187.9L814.5 184.7L821.5 177.6L828.5 170.5L831.8 163.9C833.6 160.2 835.5 155.7 836.1 153.9C839.7 142.3 841.0 123.6 839.0 114.2C838.4 111.6 837.4 107.2 836.8 104.5C832.4 84.4 815.2 67.3 794.5 62.5L788.1 61.0L749.3 61.2L710.5 61.5L710.2 127.8L710.0 194.0L749.9 194.0L789.9 194.0L795.7 192.5ZM170.5 110.3C175.2 107.8 180.1 102.8 182.4 98.3L184.0 95.1L184.0 87.1L184.0 79.1L181.9 75.3C179.0 70.1 175.6 67.2 169.0 64.1L163.5 61.5L117.5 61.5L71.5 61.5L71.5 86.3L71.5 111.1L73.0 112.0L74.5 113.0L120.5 112.8L166.5 112.5L170.5 110.3Z"/></symbol>
+</defs></svg>
+<div id="loader" aria-hidden="true"><svg class="ld" viewBox="40 20 1047 700">
+<defs><mask id="ld-cut" maskUnits="userSpaceOnUse" x="0" y="0" width="1200" height="500"><rect width="1200" height="500" fill="#fff"/><path class="ld-star" d="M733.5 28 767.7 213.8 856 246 767.7 278.2 733.5 465 699.3 278.2 611 246 699.3 213.8Z" stroke="#000" stroke-width="24" stroke-miterlimit="10"/></mask></defs>
+<rect class="ld-line" x="54" y="207" width="1019" height="80" fill="#B60110" mask="url(#ld-cut)"/>
+<path class="ld-star" d="M733.5 28 767.7 213.8 856 246 767.7 278.2 733.5 465 699.3 278.2 611 246 699.3 213.8Z" fill="#B60110"/>
+<svg class="ld-word" x="63" y="588" width="1003" height="119" viewBox="6 8 2006 238" preserveAspectRatio="none"><path fill="#111111" fill-rule="evenodd" d="M6.7 245.3C6.3 245.0 6.0 192.0 6.0 127.5L6.0 10.4L7.2 9.2L8.4 8.0L81.8 8.0L155.1 8.0L164.8 9.0C178.0 10.5 189.4 12.7 195.5 15.0C210.1 20.5 219.2 26.1 228.5 35.5L236.5 43.5L240.3 50.5C242.4 54.4 245.3 61.3 246.7 66.0L249.2 74.5L249.3 87.0L249.4 99.5L247.7 106.0C242.4 126.2 228.0 143.9 209.3 153.0L203.0 156.1L203.0 157.8C203.0 159.5 205.0 163.2 217.3 184.0C222.2 192.3 223.8 195.1 228.1 202.8C229.3 204.8 231.1 207.7 232.1 209.2C233.2 210.6 234.0 212.0 234.0 212.2C234.0 212.5 238.0 219.6 243.0 228.1C247.9 236.6 252.0 244.1 252.0 244.8L252.0 246.0L219.2 246.0L186.5 246.0L185.1 243.9C184.4 242.7 183.0 240.3 182.0 238.6C181.1 236.9 177.9 231.4 175.0 226.5C166.1 211.3 153.2 189.1 146.3 177.2L139.8 166.0L137.7 165.6C136.5 165.3 121.5 164.8 104.4 164.5L73.3 163.9L72.1 165.4L70.9 166.8L71.1 206.2L71.2 245.5L39.3 245.8C21.7 245.9 7.1 245.7 6.7 245.3ZM342.2 127.2L342.5 8.5L448.4 8.2L554.3 8.0L555.6 9.1L557.0 10.2L557.0 34.0C557.0 47.1 556.7 58.5 556.4 59.4L555.8 61.0L482.5 61.0C442.2 61.0 408.5 61.3 407.6 61.6L406.0 62.2L406.0 78.4L406.0 94.6L407.2 96.3L408.5 98.0L479.0 98.2L549.5 98.5L549.5 124.0L549.5 149.5L478.0 150.0L406.5 150.5L406.2 169.6C406.1 180.6 406.4 189.9 407.0 191.4L408.0 194.0L481.4 194.0L554.9 194.0L556.0 195.9L557.0 197.9L557.0 220.4C557.0 232.7 556.7 243.5 556.4 244.4L555.8 246.0L448.9 246.0L342.0 246.0L342.2 127.2ZM645.0 245.2C645.0 244.8 645.0 191.7 645.0 127.1L645.0 9.6L646.2 8.8C648.1 7.6 778.3 7.8 791.9 9.1C814.2 11.1 827.8 14.5 843.8 22.1C867.0 33.0 886.3 52.0 896.7 74.0C904.2 89.9 906.8 101.5 907.7 123.5L908.2 137.5L907.0 146.0C904.7 161.3 901.5 171.8 895.3 183.8C889.3 195.4 883.5 203.2 874.3 212.1C856.2 229.6 836.1 239.1 805.5 244.5L797.5 246.0L721.2 246.0C679.3 246.0 645.0 245.7 645.0 245.2ZM996.7 245.3C996.3 245.0 996.0 192.0 996.0 127.5L996.0 10.4L997.2 9.2L998.4 8.0L1028.5 8.0L1058.6 8.0L1059.8 9.2L1061.0 10.4L1061.0 90.0C1061.0 133.8 1061.3 175.2 1061.7 181.8L1062.3 194.0L1132.5 194.0L1202.6 194.0L1203.8 195.2L1205.0 196.4L1205.0 221.2L1205.0 246.0L1101.2 246.0C1044.1 246.0 997.0 245.7 996.7 245.3ZM1293.7 245.3C1293.3 245.0 1293.0 192.0 1293.0 127.5L1293.0 10.4L1294.2 9.2L1295.4 8.0L1325.5 8.0L1355.6 8.0L1356.8 9.2L1358.0 10.4L1358.0 128.2L1358.0 246.0L1326.2 246.0C1308.7 246.0 1294.0 245.7 1293.7 245.3ZM1453.0 127.6L1453.0 9.2L1454.6 8.6C1455.5 8.3 1469.8 8.0 1486.5 8.0L1516.9 8.0L1521.9 13.7C1524.6 16.9 1531.4 24.9 1537.0 31.5C1542.6 38.1 1549.3 45.9 1551.8 48.8C1554.3 51.7 1557.2 55.3 1558.4 56.8C1559.5 58.3 1560.7 59.7 1561.0 60.0C1561.3 60.3 1567.2 67.2 1574.0 75.4C1580.9 83.6 1591.9 96.7 1598.5 104.5C1605.1 112.3 1616.3 125.5 1623.3 133.8C1630.3 142.2 1636.5 149.0 1637.0 149.0L1638.0 149.0L1638.0 80.1C1638.0 42.2 1638.3 10.5 1638.6 9.6L1639.2 8.0L1670.0 8.0L1700.8 8.0L1701.9 9.4L1703.0 10.7L1702.8 128.1L1702.5 245.5L1670.0 245.8L1637.5 246.0L1620.0 225.3C1610.4 213.8 1596.7 197.6 1589.5 189.1C1582.3 180.6 1569.8 165.8 1561.6 156.1C1553.5 146.4 1541.5 132.2 1535.0 124.4C1521.8 108.7 1520.3 107.0 1518.9 107.0C1518.4 107.0 1517.9 134.9 1517.8 176.2L1517.5 245.5L1485.2 245.8L1453.0 246.0L1453.0 127.6ZM1797.7 245.3C1797.3 245.0 1797.0 191.9 1797.0 127.5L1797.0 10.2L1798.4 9.1L1799.7 8.0L1905.6 8.2L2011.5 8.5L2011.8 34.8L2012.0 61.0L1938.6 61.0C1898.2 61.0 1864.5 61.3 1863.6 61.6L1862.0 62.2L1862.0 79.1L1862.0 95.9L1863.9 97.0L1865.9 98.0L1935.5 98.0L2005.0 98.0L2004.8 123.7L2004.5 149.5L1933.5 150.0L1862.5 150.5L1862.5 172.0L1862.5 193.5L1937.0 194.0C1978.0 194.3 2011.6 194.6 2011.8 194.8C2011.9 194.9 2012.0 206.5 2012.0 220.5L2012.0 246.0L1905.2 246.0C1846.4 246.0 1798.0 245.7 1797.7 245.3ZM795.7 192.5C798.9 191.7 804.4 189.6 808.0 187.9L814.5 184.7L821.5 177.6L828.5 170.5L831.8 163.9C833.6 160.2 835.5 155.7 836.1 153.9C839.7 142.3 841.0 123.6 839.0 114.2C838.4 111.6 837.4 107.2 836.8 104.5C832.4 84.4 815.2 67.3 794.5 62.5L788.1 61.0L749.3 61.2L710.5 61.5L710.2 127.8L710.0 194.0L749.9 194.0L789.9 194.0L795.7 192.5ZM170.5 110.3C175.2 107.8 180.1 102.8 182.4 98.3L184.0 95.1L184.0 87.1L184.0 79.1L181.9 75.3C179.0 70.1 175.6 67.2 169.0 64.1L163.5 61.5L117.5 61.5L71.5 61.5L71.5 86.3L71.5 111.1L73.0 112.0L74.5 113.0L120.5 112.8L166.5 112.5L170.5 110.3Z"/></svg>
+</svg><p class="ld-tag">CROSS THE LINE.</p></div>
+<a href="#main" class="pill dark" style="position:absolute;left:-9999px" onfocus="this.style.left='8px'" onblur="this.style.left='-9999px'">Үндсэн агуулга руу шилжих</a>
+<div id="beams" aria-hidden="true"></div>
+<div class="ann" id="ann" aria-live="polite">CROSS THE LINE.</div>
+
+<header id="top">
+<div class="wrap">
+<nav class="top" aria-label="Түргэн холбоос"><a href="#rail-0">Шинэ ирэлт</a><a href="#women">Эмэгтэй</a><a href="#collections">FW26 · [НӨХӨХ]</a><a href="#rail-0" class="new">Бэлгийн санаа <span class="tag">Шинэ</span></a></nav>
+<div class="bar">
+<div style="display:flex;align-items:center;gap:4px">
+<button class="icon burger" id="burger" aria-label="Цэс нээх"><svg viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
+<nav class="nav" id="nav" aria-label="Үндсэн цэс"></nav>
+</div>
+<a href="#top" class="logo" aria-label="REDLINE нүүр"><svg class="wm" aria-hidden="true"><use href="#rl-word"/></svg></a>
+<div class="tools">
+<button class="icon" id="openSearch" aria-label="Хайх"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg></button>
+<button class="icon hide-s" aria-label="Нэвтрэх"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button>
+<button class="icon" id="wishBtn" aria-label="Хүслийн жагсаалт"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><span class="badge" id="wishCount" hidden>0</span></button>
+<button class="icon" id="openCart" aria-label="Сагс"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 13H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="badge" id="cartCount" hidden>0</span></button>
+</div>
+</div>
+</div>
+<div class="mega" id="mega" hidden></div>
+</header>
+
+<main id="main">
+<section class="hero" aria-roledescription="carousel" aria-label="Онцлох кампанит ажил">
+<div class="slides" id="slides" tabindex="0"></div>
+<div class="hctl"><button class="round" id="prevS" aria-label="Өмнөх"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 5l-7 7 7 7"/></svg></button><span id="dots" style="display:flex;gap:6px"></span><button class="round" id="nextS" aria-label="Дараах"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5l7 7-7 7"/></svg></button></div>
+</section>
+<div class="redline" aria-hidden="true"><svg width="24" height="36" viewBox="590 16 287 461"><defs><clipPath id="band"><rect x="560" y="209" width="360" height="74"/></clipPath></defs><path d="M733.5 28 767.7 213.8 856 246 767.7 278.2 733.5 465 699.3 278.2 611 246 699.3 213.8Z" fill="none" stroke="#FBEFE1" stroke-width="40" stroke-miterlimit="10" clip-path="url(#band)"/><path d="M733.5 28 767.7 213.8 856 246 767.7 278.2 733.5 465 699.3 278.2 611 246 699.3 213.8Z" fill="#B60110"/></svg></div>
+
+<div id="rails"></div>
+
+<section class="sec" id="collections" style="padding-top:24px">
+<div class="wrap"><div class="shead"><div><div class="kick">Ангилал</div><h2 class="h">Юу хайж байна?</h2></div></div></div>
+<div class="cats" id="cats"></div>
+</section>
+
+<section class="duo" id="universe" aria-label="REDLINE ертөнц">
+<div style="background:var(--ink);color:var(--ivory)"><div class="pattern" id="pat" aria-hidden="true"></div>
+<div class="kick" style="position:relative">REDLINE Community</div><h2 class="h" style="position:relative">Биднийг холбох шугам.</h2><p style="position:relative">[НӨХӨХ: community-ийн арга хэмжээ, хамтын ажиллагааны тайлбар]</p><a href="#universe" class="pill light" style="position:relative">Дэлгэрэнгүй</a></div>
+<div style="background:var(--blush)"><div class="kick">REDLINE Members</div><h2 class="h">Өөрийнхөөрөө байх орон зай.</h2><p>[НӨХӨХ: гишүүнчлэлийн давуу тал]</p><a href="#news" class="pill dark">Гишүүн болох</a></div>
+</section>
+
+<section class="sec" id="stores">
+<div class="wrap"><div class="shead"><div><div class="kick">Дэлгүүрүүд</div><h2 class="h">Биднийг зочлоорой</h2></div></div>
+<div class="stores" id="storeList"></div></div>
+</section>
+
+<section class="sec news" id="news">
+<div class="wrap" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:32px;align-items:start">
+<div><div class="kick">Шинэ мэдээ авах</div><h2 class="h" style="font-size:clamp(30px,3.6vw,48px)">Хамгийн түрүүнд мэдээрэй</h2><p style="margin:12px 0 0;max-width:420px">Шинэ цуглуулга, арга хэмжээний мэдээг имэйлээр. Бүртгүүлсэн хүмүүст [НӨХӨХ]% хөнгөлөлт.</p></div>
+<form id="newsForm" novalidate>
+<fieldset class="seg"><legend class="sub" style="margin-bottom:8px">Таны сонирхол</legend>
+<label><input type="radio" name="pref" value="m">Эрэгтэй</label><label><input type="radio" name="pref" value="w">Эмэгтэй</label><label><input type="radio" name="pref" value="b" checked>Аль аль нь</label></fieldset>
+<label for="email" class="sub">Имэйл хаяг</label>
+<div class="row"><input class="field" id="email" type="email" autocomplete="email" placeholder="tanii@email.mn"><button class="pill dark" type="submit">Бүртгүүлэх</button></div>
+<label class="chk"><input type="checkbox" id="agree">Нууцлалын бодлогыг уншиж, зөвшөөрч байна.</label>
+<p class="err" id="newsErr" hidden></p>
+</form>
+<p id="newsOk" hidden style="font-weight:700;font-size:18px;margin:0">Бүртгүүлсэнд баярлалаа. Шинэ цуглуулга гармагц бид танд имэйлээр мэдэгдэнэ.</p>
+</div>
+</section>
+</main>
+
+<footer>
+<div class="wrap">
+<div class="fcols" id="fcols"></div>
+<svg class="giant" role="img" aria-label="REDLINE"><use href="#rl-word"/></svg>
+<div class="legal"><span>© 2026 REDLINE</span><button class="locale" id="openLocale">MN | MNT ₮ | Монгол</button></div>
+</div>
+</footer>
+
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="cart" hidden aria-label="Сагс" role="dialog" aria-modal="true">
+<div class="dh"><h2 class="h">Сагс (<span id="cartN">0</span>)</h2><button class="icon" data-close aria-label="Хаах"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+<div class="db" id="cartBody"></div>
+<div class="df">
+<div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-tab="ship">Хүргэлт</button><button role="tab" aria-selected="false" data-tab="ret">Буцаалт</button></div>
+<p class="sub" id="tabTxt" style="margin:0">[НӨХӨХ: хүргэлтийн нөхцөл, хугацаа, үнэ]</p>
+<div class="meta"><b>Нийт дүн</b><b class="price">[НӨХӨХ] ₮</b></div>
+<button class="pill dark" id="checkout">Төлбөр төлөх</button>
+</div>
+</aside>
+<aside class="drawer left" id="mmenu" hidden aria-label="Цэс" role="dialog" aria-modal="true">
+<div class="dh"><svg class="wm" role="img" aria-label="REDLINE" style="width:156px;height:18px"><use href="#rl-word"/></svg><button class="icon" data-close aria-label="Хаах"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+<div class="db mnav" id="mnavBody"></div>
+</aside>
+<div class="search" id="search" hidden role="dialog" aria-modal="true" aria-label="Хайлт">
+<div class="wrap" style="display:grid;gap:20px">
+<div style="display:flex;gap:8px;align-items:center"><label for="q" class="sub" style="position:absolute;left:-9999px">Хайх</label><input id="q" type="search" placeholder="Юу хайж байна вэ?" autocomplete="off"><button class="icon" data-close aria-label="Хайлт хаах"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+<div><div class="kick">Түгээмэл хайлт</div><div class="chips" id="chips"></div></div>
+<div><div class="kick" id="resTitle">Танд санал болгох</div><div class="res" id="res"></div></div>
+</div>
+</div>
+<div class="modal" id="locale" hidden role="dialog" aria-modal="true" aria-labelledby="locT">
+<h2 class="h" id="locT" style="font-size:22px">Зөв газраа байна уу?</h2>
+<p class="sub" style="margin:0">Захиалгыг зөвхөн сонгосон улс руу хүргэнэ.</p>
+<label for="country" class="sub">Хүргэх улс</label><select id="country"><option>Монгол · MNT ₮</option><option>[НӨХӨХ: бусад улс]</option></select>
+<label for="lang" class="sub">Хэл</label><select id="lang"><option>Монгол</option><option>English</option></select>
+<button class="pill dark" data-close>Хадгалах</button>
+</div>
+<div class="toast" id="toast" hidden role="status"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const mark=c=>`<svg viewBox="54 28 1019 437" width="44%" aria-hidden="true" style="color:${c}"><use href="#rl-mark"/></svg>`;
+
+/* MENU: structure modelled on the reference store, names in Mongolian. Confirm against REDLINE's real range. */
+const MENU=[
+ {id:'clothing',name:'Хувцас',cols:[['Хувцас',['Пуфер','Гадуур хувцас','Hoodie ба свитшот','Сүлжмэл','Урт ханцуйт','Футболк','Цамц | Поло','Жинс','Өмд','Гэрийн хувцас']],['Онцлох',['Шинэ ирэлт','Үндсэн загварууд','Бэлгийн санаа <span class="tag">Шинэ</span>']]]},
+ {id:'acc',name:'Дагалдах хэрэгсэл',cols:[['Дагалдах хэрэгсэл',['Бүгдийг үзэх','Малгай','Цүнх | Арьсан эдлэл','Гоёл чимэглэл','Дотуур хувцас','Ороолт ба бусад','Эд зүйлс','Бэлгийн карт']]]},
+ {id:'women',name:'Эмэгтэй',cols:[['Эмэгтэй',['Шинэ ирэлт','Топ','Доод хувцас','Юбка ба даашинз','Сүлжмэл | Свитшот','Иж бүрдэл']],['Дагалдах',['Цүнх | Арьсан эдлэл','Бусад хэрэгсэл','Гоёл чимэглэл','Усны хувцас']]]},
+ {id:'collections',name:'Цуглуулга',cols:[['Цуглуулга',['Бүх цуглуулга','FW26 · 03 [НӨХӨХ]','FW26 · 02 [НӨХӨХ]','FW26 · 01 [НӨХӨХ]']]]},
+ {id:'universe',name:'REDLINE ертөнц',cols:[['REDLINE ертөнц',['REDLINE Members','Community','Дэлгүүрүүд','Бидний тухай']]]},
+ {id:'support',name:'Тусламж',cols:[['Тусламж',['Буцаалт','Захиалга хянах','Түгээмэл асуулт','Холбоо барих']]]}
+];
+const BG=['#F2D3CC','#111111','#E9DCCD','#323232'];
+const COLORS=[['Хар','#111111'],['Ivory','#FBEFE1'],['Улаан','#B60110'],['Blush','#F2D3CC']];
+const RAILS=[['Сүлжмэл','FW2026'],['Hoodie ба свитшот','FW2026'],['Гадуур хувцас','FW2026']];
+const P=[];RAILS.forEach((r,ri)=>{for(let i=0;i<6;i++)P.push({id:ri*6+i,cat:r[0],name:'[НӨХӨХ: нэр]',bg:BG[(i+ri)%4],lbl:i===0?'Шинэ':i===3?'Цөөхөн үлдсэн':'',colors:COLORS.slice(0,2+(i%3))})});
+const state={cart:[],wish:new Set(),slide:0};
+
+/* nav + mega */
+$('#nav').innerHTML=MENU.map(m=>`<button aria-expanded="false" aria-controls="mega" data-m="${m.id}">${m.name}</button>`).join('');
+const mega=$('#mega');let megaT;
+function openMega(id){const m=MENU.find(x=>x.id===id);
+ mega.innerHTML=`<div class="wrap">${m.cols.map(c=>`<div><h3>${c[0]}</h3><ul>${c[1].map(l=>`<li><a href="#rails">${l}</a></li>`).join('')}</ul></div>`).join('')}${'<div class="slot promo">Кампанит зураг</div>'.repeat(4-m.cols.length>2?2:4-m.cols.length)}</div>`;
+ mega.hidden=false;$$('#nav button').forEach(b=>b.setAttribute('aria-expanded',b.dataset.m===id))}
+function closeMega(){mega.hidden=true;$$('#nav button').forEach(b=>b.setAttribute('aria-expanded','false'))}
+$$('#nav button').forEach(b=>{b.addEventListener('mouseenter',()=>{clearTimeout(megaT);openMega(b.dataset.m)});b.addEventListener('click',()=>b.getAttribute('aria-expanded')==='true'?closeMega():openMega(b.dataset.m))});
+$('header').addEventListener('mouseleave',()=>{megaT=setTimeout(closeMega,150)});mega.addEventListener('mouseenter',()=>clearTimeout(megaT));
+$('#mnavBody').innerHTML=MENU.map(m=>`<details><summary>${m.name}</summary>${m.cols.map(c=>`<ul>${c[1].map(l=>`<li><a href="#rails" data-close>${l}</a></li>`).join('')}</ul>`).join('')}</details>`).join('');
+
+/* announcement rotation */
+const ANN=['CROSS THE LINE.','[НӨХӨХ: хүргэлтийн мэдээлэл]','[НӨХӨХ] ₮-өөс дээш захиалгад хүргэлт үнэгүй'];let ai=0;
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{ai=(ai+1)%ANN.length;$('#ann').textContent=ANN[ai]},4000);
+
+/* hero */
+const SL=[['FW26 · [НӨХӨХ]','Cross the line.','Шинэ ирэлт','Эмэгтэй'],['Шинэ цуглуулга','[НӨХӨХ: нэр]','Үзэх','Лүүкбүүк'],['REDLINE Members','Биднийг холбох шугам.','Гишүүн болох','Дэлгэрэнгүй']];
+$('#slides').innerHTML=SL.map((s,i)=>`<div class="slide" role="group" aria-roledescription="slide" aria-label="${i+1} / ${SL.length}"><div class="slot" style="background:${['#3A3636','#2B2828','#111111'][i]}">Кампанит зураг ${i+1}</div><div class="wrap txt"><span class="eyebrow">${s[0]}</span><h${i?2:1} class="h">${s[1]}</h${i?2:1}><div class="row"><a href="#rails" class="pill light">${s[2]}</a><a href="#women" class="pill" style="border-color:var(--ivory)">${s[3]}</a></div></div></div>`).join('');
+$('#dots').innerHTML=SL.map((_,i)=>`<button class="dot" aria-label="Слайд ${i+1}" data-i="${i}"></button>`).join('');
+const sl=$('#slides');
+function go(i){state.slide=(i+SL.length)%SL.length;sl.scrollTo({left:sl.clientWidth*state.slide,behavior:'smooth'})}
+function syncDots(){state.slide=Math.round(sl.scrollLeft/sl.clientWidth);$$('.dot').forEach((d,i)=>d.setAttribute('aria-current',i===state.slide))}
+sl.addEventListener('scroll',()=>requestAnimationFrame(syncDots));syncDots();
+$('#prevS').onclick=()=>go(state.slide-1);$('#nextS').onclick=()=>go(state.slide+1);$$('.dot').forEach(d=>d.onclick=()=>go(+d.dataset.i));
+sl.addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(state.slide+1);if(e.key==='ArrowLeft')go(state.slide-1)});
+let auto=matchMedia('(prefers-reduced-motion: reduce)').matches?null:setInterval(()=>go(state.slide+1),6000);
+$('.hero').addEventListener('pointerenter',()=>{clearInterval(auto);auto=null});
+
+/* product cards */
+const card=p=>`<article class="card" data-id="${p.id}">
+<div class="pimg" style="background:${p.bg}">${p.lbl?`<span class="lbl">${p.lbl}</span>`:''}${mark('#B60110')}<span class="view" style="color:${p.bg==='#111111'||p.bg==='#323232'?'#C9BFB5':'#5A524C'}">Урд тал · hover: ар тал</span>
+<button class="icon heart" aria-pressed="false" aria-label="Хүслийн жагсаалтад нэмэх"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button>
+<div class="quick"><p>Түргэн нэмэх · хэмжээ сонгох</p><div class="sizes">${['S','M','L','XL'].map(z=>`<button data-size="${z}" aria-label="${z} хэмжээгээр сагсанд нэмэх">${z}</button>`).join('')}</div></div></div>
+<div class="meta"><h3>${p.name}</h3><span class="price">[НӨХӨХ] ₮</span></div>
+<div class="meta"><span class="sub">${p.cat}</span><div class="sw">${p.colors.map((c,i)=>`<button aria-label="Өнгө: ${c[0]}" aria-pressed="${i===0}" data-c="${c[1]}" style="background:${c[1]}"></button>`).join('')}</div></div></article>`;
+$('#rails').innerHTML=RAILS.map((r,ri)=>`<section class="sec" id="rail-${ri}" ${ri?'style="padding-top:0"':''}><div class="wrap"><div class="shead"><div><div class="kick">${r[1]}</div><h2 class="h">${r[0]}</h2></div><div class="row" style="align-items:center"><a href="#rail-${ri}" class="more">Бүгдийг үзэх</a><button class="round" style="border-color:var(--ink)" data-rail="${ri}" data-d="-1" aria-label="Өмнөх бараа"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 5l-7 7 7 7"/></svg></button><button class="round" style="border-color:var(--ink)" data-rail="${ri}" data-d="1" aria-label="Дараах бараа"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
+<div class="rail" id="r${ri}">${P.filter(p=>p.cat===r[0]).map(card).join('')}</div></div></section>`).join('');
+$$('[data-rail]').forEach(b=>b.onclick=()=>{const r=$('#r'+b.dataset.rail);r.scrollBy({left:r.clientWidth*.8*b.dataset.d,behavior:'smooth'})});
+
+document.addEventListener('mouseover',e=>{const im=e.target.closest('.card .pimg');if(im)im.querySelector('.view').textContent='Ар тал'});
+document.addEventListener('mouseout',e=>{const im=e.target.closest('.card .pimg');if(im&&!im.contains(e.relatedTarget))im.querySelector('.view').textContent='Урд тал · hover: ар тал'});
+document.addEventListener('click',e=>{
+ const h=e.target.closest('.heart');if(h){const id=+h.closest('.card').dataset.id,on=!state.wish.has(id);on?state.wish.add(id):state.wish.delete(id);$$(`.card[data-id="${id}"] .heart`).forEach(x=>x.setAttribute('aria-pressed',on));const n=state.wish.size;$('#wishCount').textContent=n;$('#wishCount').hidden=!n;toast(on?'Хүслийн жагсаалтад нэмэгдлээ':'Хүслийн жагсаалтаас хасагдлаа');return}
+ const z=e.target.closest('[data-size]');if(z){const c=z.closest('.card');addCart(+c.dataset.id,z.dataset.size,c.querySelector('.sw [aria-pressed=true]').getAttribute('aria-label').replace('Өнгө: ',''));return}
+ const s=e.target.closest('.sw button');if(s){s.parentNode.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b===s));const im=s.closest('.card').querySelector('.pimg');im.style.background=s.dataset.c==='#B60110'?'#F2D3CC':s.dataset.c;return}
+ if(e.target.closest('[data-close]')||e.target.id==='scrim')closeAll();
+});
+
+/* cart */
+function addCart(id,size,color){const f=state.cart.find(l=>l.id===id&&l.size===size&&l.color===color);f?f.q++:state.cart.push({id,size,color,q:1});renderCart();open('#cart')}
+function renderCart(){const n=state.cart.reduce((a,l)=>a+l.q,0);$('#cartCount').textContent=n;$('#cartCount').hidden=!n;$('#cartN').textContent=n;
+ $('#cartBody').innerHTML=n?state.cart.map((l,i)=>{const p=P[l.id];return `<div class="line"><div class="pimg" style="background:${p.bg}">${mark('#B60110')}</div><div style="display:grid;gap:6px;align-content:start"><div class="meta"><b style="font-size:15px">${p.name}</b><span class="price">[НӨХӨХ] ₮</span></div><span class="sub">${esc(p.cat)} · ${esc(l.size)} · ${esc(l.color)}</span><div class="row" style="align-items:center"><span class="qty"><button data-q="${i}" data-d="-1" aria-label="Хасах">−</button><span aria-live="polite" style="min-width:24px;text-align:center">${l.q}</span><button data-q="${i}" data-d="1" aria-label="Нэмэх">+</button></span><button class="sub" data-rm="${i}" style="text-decoration:underline;min-height:44px">Устгах</button></div></div></div>`}).join(''):`<p style="margin:0">Таны сагс хоосон байна.</p><a class="pill dark" href="#rail-0" data-close>Шинэ ирэлт үзэх</a><a class="pill" href="#women" data-close>Эмэгтэй</a>`;
+ $('#checkout').disabled=!n;$('#checkout').style.opacity=n?1:.4}
+$('#cartBody').addEventListener('click',e=>{const q=e.target.closest('[data-q]'),r=e.target.closest('[data-rm]');if(q){const l=state.cart[+q.dataset.q];l.q+=+q.dataset.d;if(l.q<1)state.cart.splice(+q.dataset.q,1);renderCart()}if(r){state.cart.splice(+r.dataset.rm,1);renderCart()}});
+const TABS={ship:'[НӨХӨХ: хүргэлтийн нөхцөл, хугацаа, үнэ]',ret:'[НӨХӨХ: буцаалтын нөхцөл, хугацаа]'};
+$$('[data-tab]').forEach(t=>t.onclick=()=>{$$('[data-tab]').forEach(x=>x.setAttribute('aria-selected',x===t));$('#tabTxt').textContent=TABS[t.dataset.tab]});
+$('#checkout').onclick=()=>toast('Энэ бол загвар: төлбөрийн хэсэг дараагийн шатанд');
+renderCart();
+
+/* overlays */
+let lastFocus;
+function open(sel){lastFocus=document.activeElement;closeAll(true);$(sel).hidden=false;$('#scrim').hidden=false;const f=$(sel).querySelector('input,button,a');f&&f.focus()}
+function closeAll(keep){['#cart','#mmenu','#search','#locale'].forEach(s=>$(s).hidden=true);$('#scrim').hidden=true;closeMega();if(!keep&&lastFocus)lastFocus.focus()}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAll()});
+$('#openCart').onclick=()=>open('#cart');$('#burger').onclick=()=>open('#mmenu');$('#openLocale').onclick=()=>open('#locale');
+$('#wishBtn').onclick=()=>toast(state.wish.size?`Хүслийн жагсаалтад ${state.wish.size} бараа байна`:'Хүслийн жагсаалт хоосон байна');
+$('#openSearch').onclick=()=>{open('#search');$('#q').focus();renderRes('')};
+const POP=['Hoodie','Пуфер','Сүлжмэл','Жинс','Малгай','Бэлгийн карт'];
+$('#chips').innerHTML=POP.map(p=>`<button>${p}</button>`).join('');
+$('#chips').onclick=e=>{const b=e.target.closest('button');if(b){$('#q').value=b.textContent;renderRes(b.textContent)}};
+function renderRes(q){const t=q.trim().toLowerCase(),list=t?P.filter(p=>p.cat.toLowerCase().includes(t)).slice(0,6):P.filter((_,i)=>i%5===0).slice(0,4);
+ $('#resTitle').textContent=t?`Илэрц (${list.length})`:'Танд санал болгох';
+ $('#res').innerHTML=list.length?list.map(p=>`<a href="#rail-${Math.floor(p.id/6)}" data-close style="display:grid;gap:6px"><div class="pimg" style="background:${p.bg}">${mark('#B60110')}</div><span style="font-size:14px;font-weight:600">${p.name}</span><span class="sub">${esc(p.cat)}</span></a>`).join(''):'<p class="sub" style="margin:0">Илэрц олдсонгүй. Өөр үгээр хайж үзээрэй.</p>'}
+$('#q').addEventListener('input',e=>renderRes(e.target.value));
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,2400)}
+
+/* categories, pattern, stores, footer */
+$('#cats').innerHTML=['Пуфер','Hoodie ба свитшот','Футболк','Өмд ба жинс','Малгай','Цүнх'].map(c=>`<a href="#rails">${c}</a>`).join('');
+$('#pat').innerHTML=Array.from({length:12},(_,i)=>`<svg viewBox="54 28 1019 437" style="color:${i===6?'#B60110':'#323232'}"><use href="#rl-mark"/></svg>`).join('');
+$('#storeList').innerHTML=['REDLINE дэлгүүр','[НӨХӨХ: 2 дахь дэлгүүр]','[НӨХӨХ: 3 дахь дэлгүүр]'].map((s,i)=>`<div class="store"><div class="slot">Дэлгүүрийн зураг</div><b>${s}</b><span>[НӨХӨХ: хаяг]</span><span class="sub">[НӨХӨХ: цагийн хуваарь]</span><a href="#stores" class="more" style="justify-self:start">Газрын зураг</a></div>`).join('');
+const FC=[['Брэнд',['REDLINE Members','Community','Бидний тухай','Дэлгүүрүүд','Ажлын байр']],['Тусламж',['Буцаалт','Захиалга хянах','Түгээмэл асуулт','Холбоо барих']],['Хууль эрх зүй',['Үйлчилгээний нөхцөл','Нууцлалын бодлого','Хууль зүйн мэдэгдэл']],['Сошиал',['Instagram','TikTok','Facebook','YouTube']]];
+$('#fcols').innerHTML=FC.map(c=>`<div><h4>${c[0]}</h4><ul>${c[1].map(l=>`<li><a href="#top">${l}</a></li>`).join('')}</ul></div>`).join('');
+
+/* newsletter */
+$('#newsForm').addEventListener('submit',e=>{e.preventDefault();const em=$('#email').value.trim(),err=$('#newsErr');
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){err.textContent='Имэйл хаягаа зөв оруулна уу.';err.hidden=false;$('#email').focus();return}
+ if(!$('#agree').checked){err.textContent='Нууцлалын бодлогыг зөвшөөрнө үү.';err.hidden=false;$('#agree').focus();return}
+ err.hidden=true;$('#newsForm').hidden=true;$('#newsOk').hidden=false});
+}
+
+
+/* light-beam scroll lines: a glowing beam sweeps across at each section edge, a glowing rail draws down the left, the REDLINE star rides its tip */
+{
+const box=document.getElementById('beams'),still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const STAR='<svg class="rider" viewBox="-14 -24 28 48"><path d="M0-21.8 3.4-3.2 12.3 0 3.4 3.2 0 21.9-3.4 3.2-12.3 0-3.4-3.2Z"/></svg>';
+let beams=[],rails=[],rider,busy=false;
+const at=el=>el.getBoundingClientRect().bottom+scrollY;
+const clamp=v=>v<0?0:v>1?1:v;
+function build(){
+ const W=document.documentElement.clientWidth,g=W<600?7:Math.max(18,Math.min(30,(W-1376)/2+22));
+ box.style.height=document.body.scrollHeight+'px';
+ const ys=['.redline','#rail-0','#rail-2','#universe','#news'].map(s=>at(document.querySelector(s)));
+ ys.push(document.querySelector('.giant').getBoundingClientRect().top+scrollY-20);
+ let h='';ys.forEach((y,i)=>{if(i&&i<ys.length-1)h+=`<div class="beam" style="top:${y}px"><i class="glow"></i><i class="core"></i></div>`;if(i<ys.length-1)h+=`<div class="vr" style="left:${g}px;top:${y+(i?34:14)}px;height:${Math.max(0,ys[i+1]-y-(i?68:48))}px"><i class="glow"></i><i class="core"></i></div>`});
+ box.innerHTML=h+STAR;
+ beams=[...box.querySelectorAll('.beam')].map(el=>({el,y:parseFloat(el.style.top)}));
+ rails=[...box.querySelectorAll('.vr')].map(el=>({el,y:parseFloat(el.style.top),h:parseFloat(el.style.height)}));
+ rider=box.querySelector('.rider');rider.style.left=g+'px';draw()}
+function draw(){busy=false;const vh=innerHeight,sy=scrollY,end=sy+vh>=document.body.scrollHeight-4;
+ beams.forEach(b=>{const rel=(b.y-sy)/vh,p=still||end?1:clamp((1.02-rel)/.42),a=still?-1:-(.5+2.4*clamp(rel));
+  b.el.style.transform=`rotate(${a}deg)`;b.el.style.clipPath=`inset(0 ${(1-p)*100}% 0 0)`;b.el.style.opacity=p?1:0});
+ let tip=null;const line=sy+vh*.62;
+ rails.forEach(r=>{const q=still||end?1:clamp((line-r.y)/r.h);r.el.style.transform=`scaleY(${q})`;if(q>0&&(q<1||!tip))tip=[r.y+q*r.h,q]});
+ if(rider){rider.style.display=tip&&!still?'':'none';if(tip){rider.style.top=tip[0]+'px';rider.style.transform=`rotate(${(sy*.35)%360}deg)`}}}
+addEventListener('scroll',()=>{if(!busy){busy=true;requestAnimationFrame(draw)}},{passive:true});
+addEventListener('resize',()=>{if(!busy){busy=true;requestAnimationFrame(draw)}});
+let rt;new ResizeObserver(()=>{clearTimeout(rt);rt=setTimeout(build,120)}).observe(document.body);
+addEventListener('load',build);build();
+}
+</script>
+</body>
+</html>
