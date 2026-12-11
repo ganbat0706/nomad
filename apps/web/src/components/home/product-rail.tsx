@@ -82,7 +82,13 @@ export function ProductRail({
         className="grid snap-x snap-mandatory grid-flow-col gap-2 overflow-x-auto px-2 [scroll-padding-inline:0.5rem] [grid-auto-columns:calc((100%-3.5rem)/2)] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:[grid-auto-columns:calc((100%-2.5rem)/3)] lg:[grid-auto-columns:calc((100%-2.5rem)/4)]"
       >
         {products.map((product, index) => (
-          <ProductCard key={product.id} product={product} priority={index < 2} className="snap-start" />
+          <ProductCard
+            key={product.id}
+            product={product}
+            priority={index < 2}
+            showPrice={false}
+            className="snap-start"
+          />
         ))}
 
         {href && (

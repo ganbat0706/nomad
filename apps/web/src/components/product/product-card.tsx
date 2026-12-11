@@ -20,11 +20,18 @@ const IMAGE_SIZES = "(min-width: 1280px) 25vw, (min-width: 768px) 33vw, 50vw";
 export function ProductCard({
   product,
   priority = false,
+  showPrice = true,
   className,
 }: {
   product: Product;
   /** Дэлгэцэнд эхэлж харагдах эхний хэдэн зурагт true — LCP-г хурдасгана */
   priority?: boolean;
+  /**
+   * Нүүр хуудасны эгнээнд mockup-ийн дагуу үнэ харуулахгүй (зөвхөн зураг,
+   * шошго, нэр). Ангиллын жагсаалт, хайлтад үнэ хэвээр — тэнд худалдан
+   * авагч үнээр нь харьцуулдаг.
+   */
+  showPrice?: boolean;
   className?: string;
 }) {
   const discount = discountPercent(product.price, product.compareAtPrice);
@@ -84,17 +91,16 @@ export function ProductCard({
         {!soldOut && <CardQuickAdd product={product} />}
       </div>
 
-      {/* Mockup-д картан дээр үнэ байхгүй — дэлгүүрт үнэгүй жагсаалт утгагүй
-          тул үлдээв. Зөвхөн үнэ: дэд гарчиг хажууд нь байвал хөрш картынхтай
-          холилдож, үнэ алга мэт уншигддаг байв. */}
-      <p className="mt-2.5 px-0.5 text-sm font-medium uppercase underline underline-offset-4 tabular-nums">
-        {onSale && product.compareAtPrice && (
-          <s className="mr-1.5 font-normal normal-case text-muted no-underline line-through">
-            {formatPrice(product.compareAtPrice)}
-          </s>
-        )}
-        <span className={cn(onSale && "text-red")}>{formatPrice(product.price)}</span>
-      </p>
+      {showPrice && (
+        <p className="mt-2.5 px-0.5 text-sm font-medium uppercase underline underline-offset-4 tabular-nums">
+          {onSale && product.compareAtPrice && (
+            <s className="mr-1.5 font-normal normal-case text-muted no-underline line-through">
+              {formatPrice(product.compareAtPrice)}
+            </s>
+          )}
+          <span className={cn(onSale && "text-red")}>{formatPrice(product.price)}</span>
+        </p>
+      )}
     </article>
   );
 }
