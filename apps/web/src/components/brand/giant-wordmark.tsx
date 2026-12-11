@@ -41,6 +41,8 @@ export function GiantWordmark({ label }: { label: string }) {
       viewBox={WORDMARK_VIEWBOX_TALL}
       role="img"
       aria-label={label}
+      // Scroll-ын улаан шугам энд ирж дуусна (light-beams.tsx)
+      data-flow-end
       className={cn("rl-giant mb-3 mt-8 block w-full overflow-visible text-red", shown && "go")}
     >
       <g fill="currentColor">

@@ -2,7 +2,6 @@ import Link from "next/link";
 import { GiantWordmark } from "@/components/brand/giant-wordmark";
 import { FOOTER_COLUMNS } from "@/lib/navigation";
 import { site } from "@/lib/site";
-import { LocaleButton } from "./locale-button";
 
 /* Cache Components: prerender-д `new Date()` тогтворгүй утга тул жил нь тогтмол.
    Шинэ жилд энэ тоог шинэчилнэ. */
@@ -60,8 +59,9 @@ export function SiteFooter() {
         <GiantWordmark label={site.name} />
 
         <div className="flex flex-wrap items-center justify-between gap-3 text-[13px] text-muted">
-          <span>© {COPYRIGHT_YEAR} {site.name}</span>
-          <LocaleButton />
+          <span>
+            © {COPYRIGHT_YEAR} {site.name}
+          </span>
         </div>
       </div>
     </footer>
