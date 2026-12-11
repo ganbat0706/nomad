@@ -18,9 +18,10 @@
   --color-line-strong: #c9bfb5;
   --color-success: #2f6b4f;
 
-  /* Фонт. Pliant-ийн лицензтэй .woff2 ирэхэд доорх @font-face-ийг нээхэд
-     --font-display автоматаар солигдоно — компонент засах шаардлагагүй. */
-  --font-display: Pliant, var(--font-montserrat), ui-sans-serif, system-ui, sans-serif;
+  /* 2026-12-11-ний mockup: гарчигт тусдаа display фонт хэрэглэхгүй — бүхэлдээ
+     Inter, дунд жинтэй, нягт tracking-тэй. Хоёр токеныг үлдээсэн шалтгаан нь
+     компонентууд `font-display`-ээр дамжуулж гарчгийг заадаг. */
+  --font-display: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 
   /* Хөдөлгөөн */
@@ -57,6 +58,10 @@
     color: var(--color-ink);
     font-family: var(--font-sans);
     line-height: 1.55;
+    /* Барааны эгнээ дэлгэцийн ирмэг хүртэл сунахдаа (`calc(50% - 50vw)`)
+       хэвтээ халилт үүсгэдэг — түүнийг таслана, эс бөгөөс бүх агуулга
+       зүүн тийш шилжиж hero-гийн текст ирмэгээс гарна. */
+    overflow-x: clip;
   }
 
   /* Фокусын тойрог брэндийн улаан — хар болон ivory дэвсгэр хоёуланд тод */
@@ -90,13 +95,30 @@
     }
   }
 
-  /* Brandbook-ийн гарчиг: Pliant 800, ТОМ ҮСЭГ, шахсан мөрийн зай */
+  /* Гарчиг: Inter 500, жижиг үсэг, нягт tracking */
   .h {
     font-family: var(--font-display);
-    font-weight: 800;
+    font-weight: 500;
+    line-height: 1.08;
+    letter-spacing: -0.015em;
+  }
+
+  /* Хэсгийн гарчгийн хажуугийн тоо — "New arrivals (08)" */
+  .h sup {
+    font-size: 0.36em;
+    font-weight: 500;
+    vertical-align: 0.9em;
+    margin-left: 0.3rem;
+    color: var(--color-muted);
+  }
+
+  /* Доогуур зураастай текст холбоос — hero-гийн CTA, "View all" */
+  .ulink {
     text-transform: uppercase;
-    line-height: 1.02;
-    letter-spacing: -0.005em;
+    letter-spacing: 0.06em;
+    font-weight: 500;
+    text-decoration: underline;
+    text-underline-offset: 4px;
   }
 
   /* Жижиг том үсэгтэй шошго — ангилал, нэр томьёонд */
@@ -171,6 +193,16 @@
     visibility: hidden;
   }
 }
+/* Hero-гийн сегмент зураас — слайдын хугацааг нүдээр харуулна */
+@keyframes rl-seg {
+  from {
+    width: 0;
+  }
+  to {
+    width: 100%;
+  }
+}
+
 @keyframes rl-shimmer {
   to {
     background-position: -200% 0;

@@ -2,14 +2,11 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Product } from "@/lib/types";
 import { discountPercent, formatPrice } from "@/lib/format";
-import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/cn";
 import { CardQuickAdd } from "./card-quick-add";
 import { CardWishButton } from "./card-wish-button";
 
 const IMAGE_SIZES = "(min-width: 1280px) 25vw, (min-width: 768px) 33vw, 50vw";
-/** Үүнээс олон өнгөтэй бол үлдсэнийг "+N" гэж нугална — карт тайван үлдэнэ */
-const MAX_DOTS = 4;
 
 /**
  * Каталогийн нэг барааны хайрцаг.
@@ -34,20 +31,18 @@ export function ProductCard({
   // Хоёр дахь зураг байхгүй бол ижил зургийг дахин ачаалахгүй
   const hoverImage = product.images[1];
   const soldOut = product.variants.every((v) => v.stock === 0);
+  const onSale = discount !== null && product.compareAtPrice !== null;
 
   return (
     <article className={cn("group relative", className)}>
-      <div className="relative aspect-[3/4] overflow-hidden bg-blush">
+      <div className="relative aspect-[4/5] overflow-hidden bg-blush">
         <Image
           src={product.images[0]}
           alt={product.name}
           fill
           sizes={IMAGE_SIZES}
           priority={priority}
-          className={cn(
-            "object-cover transition-[opacity,transform] duration-700 ease-[var(--ease-out-soft)] group-hover:scale-[1.03]",
-            hoverImage && "lg:group-hover:opacity-0",
-          )}
+          className="object-cover"
         />
         {hoverImage && (
           <Image
@@ -56,10 +51,9 @@ export function ProductCard({
             aria-hidden
             fill
             sizes={IMAGE_SIZES}
-            className="hidden object-cover opacity-0 transition-[opacity,transform] duration-700 ease-[var(--ease-out-soft)] group-hover:scale-[1.03] group-hover:opacity-100 lg:block"
+            className="object-cover opacity-0 transition-opacity duration-[350ms] group-hover:opacity-100"
           />
         )}
-        {/* Дууссан бараа — зургийг бүдгэрүүлж жагсаалтад ялгаатай харуулна */}
         {soldOut && <div aria-hidden className="absolute inset-0 bg-ivory/45" />}
 
         {/* Картын үндсэн холбоос — товчнуудын доор */}
@@ -67,70 +61,40 @@ export function ProductCard({
           <span className="sr-only">{product.name}</span>
         </Link>
 
-        <div className="pointer-events-none absolute left-3 top-3 z-10 flex flex-col items-start gap-1.5">
-          {soldOut ? (
-            <Badge tone="muted">Sold out</Badge>
-          ) : (
-            <>
-              {product.isNew && <Badge>New</Badge>}
-              {discount !== null && <Badge tone="ink">-{discount}%</Badge>}
-            </>
-          )}
-        </div>
+        {/* Шошго: quick-add гарч ирэхэд баруун тийш шилжинэ */}
+        {(product.isNew || onSale || soldOut) && (
+          <span
+            className={cn(
+              "pointer-events-none absolute left-3 top-3 z-[31] rounded-full px-2.5 py-1 text-[11px] font-medium uppercase leading-none tracking-[0.06em] text-ivory transition-[left] duration-[250ms]",
+              onSale || soldOut ? "bg-ink" : "bg-red",
+              "lg:group-hover:left-[72px] group-focus-within:left-[72px]",
+            )}
+          >
+            {soldOut ? "Sold out" : onSale ? `-${discount}%` : "New"}
+          </span>
+        )}
 
         <CardWishButton productId={product.id} productName={product.name} />
+
+        {/* Барааны нэр зургийн доод талд ivory pill болж сууна */}
+        <h3 className="pointer-events-none absolute bottom-3.5 left-1/2 z-[31] m-0 max-w-[calc(100%-1.75rem)] -translate-x-1/2 truncate rounded-full bg-ivory px-3 py-[7px] text-[13px] font-medium leading-tight text-ink">
+          {product.name}
+        </h3>
+
         {!soldOut && <CardQuickAdd product={product} />}
       </div>
 
-      <div className="mt-3 flex flex-col gap-1">
-        <h3 className="line-clamp-2 text-[15px] font-semibold leading-snug">
-          <Link
-            href={`/products/${product.slug}`}
-            className="transition-colors duration-300 hover:text-red"
-          >
-            {product.name}
-          </Link>
-        </h3>
+      <div className="mt-2.5 flex flex-wrap items-baseline justify-between gap-x-2.5 gap-y-1">
+        <p className="text-sm font-medium uppercase underline underline-offset-4 tabular-nums">
+          {onSale && product.compareAtPrice && (
+            <s className="mr-1.5 font-normal normal-case text-muted no-underline line-through">
+              {formatPrice(product.compareAtPrice)}
+            </s>
+          )}
+          <span className={cn(onSale && "text-red")}>{formatPrice(product.price)}</span>
+        </p>
         <p className="truncate text-xs text-muted">{product.subtitle}</p>
-
-        <div className="mt-0.5 flex items-center justify-between gap-3">
-          <p className="text-sm font-bold tabular-nums">
-            <span className={cn(discount !== null && "text-red")}>
-              {formatPrice(product.price)}
-            </span>
-            {discount !== null && product.compareAtPrice && (
-              <s className="ml-1.5 text-xs font-normal text-muted">
-                {formatPrice(product.compareAtPrice)}
-              </s>
-            )}
-          </p>
-          <ColorDots product={product} />
-        </div>
       </div>
     </article>
-  );
-}
-
-function ColorDots({ product }: { product: Product }) {
-  if (product.colors.length < 2) return null;
-  const visible = product.colors.slice(0, MAX_DOTS);
-  const rest = product.colors.length - visible.length;
-  const label = product.colors.map((c) => c.name).join(", ");
-
-  return (
-    <span
-      role="img"
-      aria-label={`${product.colors.length} colors: ${label}`}
-      className="flex shrink-0 items-center gap-1"
-    >
-      {visible.map((color) => (
-        <span
-          key={color.value}
-          className="size-2.5 rounded-full ring-1 ring-inset ring-line-strong"
-          style={{ backgroundColor: color.hex }}
-        />
-      ))}
-      {rest > 0 && <span className="text-[10px] leading-none text-muted">+{rest}</span>}
-    </span>
   );
 }

@@ -3,13 +3,12 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { site } from "@/lib/site";
-import { formatPrice } from "@/lib/format";
 import { EASE_OUT_SOFT } from "./use-overlay";
 
 const MESSAGES = [
   site.tagline,
-  "[TBD: delivery info]",
-  `Free shipping on orders over ${formatPrice(site.freeShippingAbove)}`,
+  "New arrivals: FW26 is here",
+  "Visit us: REDLINE University",
 ];
 
 /** Brandbook: зарлал 4 секунд тутам солигдоно */

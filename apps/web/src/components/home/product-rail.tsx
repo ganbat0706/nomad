@@ -1,134 +1,120 @@
 "use client";
 
-import useEmblaCarousel from "embla-carousel-react";
-import { ArrowLeft, ArrowRight } from "lucide-react";
-import { useEffect, useState, type ReactNode } from "react";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import type { Product } from "@/lib/types";
 import { ProductCard } from "@/components/product/product-card";
-import { cn } from "@/lib/cn";
-import { SectionHead } from "./section-head";
 
 /**
  * Хэвтээ гүйдэг барааны эгнээ.
- * - Утсан дээр баруун ирмэг хүртэл задарна: дараагийн карт хэсэгчлэн
- *   харагдаж "цааш байна" гэдгийг хэлнэ.
- * - Ирмэгийн бүдгэрэл зөвхөн тэр зүгт гүйлгэх боломжтой үед гарна.
- * - Сум товч толгойн холбоосын мөрөнд (утсанд гарчиг бүтэн өргөнтэй үлдэнэ),
- *   доор нь нэг пикселийн явцын шугам.
+ *
+ * Mockup-тай адил дэлгэцийн ирмэг хүртэл сунана, картууд 8px зайтай, 4 нь
+ * багтана. Mockup-ийн `margin-inline: calc(50% - 50vw)` эндээс ХАСАГДСАН:
+ * тэнд эгнээ нь хязгаарлагдсан `.wrap` дотор байдаг тул хэрэгтэй байсан,
+ * бидний эгнээний эцэг аль хэдийн бүтэн өргөнтэй. `100vw` нь scrollbar-ыг
+ * оруулж тооцдог тул хэвтээ халилт үүсгэж, hero-гийн текстийг ирмэг рүү
+ * шахаж байсан.
+ * Хөтчийн scrollbar-ыг нууж, оронд нь доороо чирж болох улаан зураас.
  */
 export function ProductRail({
   products,
   eyebrow,
   title,
-  count,
   href,
+  viewAllLabel,
 }: {
   products: Product[];
   eyebrow?: string;
   title: string;
-  count?: number;
   href?: string;
+  /** Эгнээний төгсгөлийн хавтангийн текст — "All knitwear" */
+  viewAllLabel?: string;
 }) {
-  const [emblaRef, embla] = useEmblaCarousel({
-    align: "start",
-    containScroll: "trimSnaps",
-    dragFree: true,
-  });
-  const [canPrev, setCanPrev] = useState(false);
-  const [canNext, setCanNext] = useState(true);
-  // Явцын шугамын "эрхий": өргөн = харагдах хэсгийн хувь, байрлал = гүйлгэсэн хувь
-  const [thumb, setThumb] = useState({ size: 0.25, offset: 0 });
+  const railRef = useRef<HTMLDivElement>(null);
+  const trackRef = useRef<HTMLDivElement>(null);
+  const [thumb, setThumb] = useState({ width: 25, left: 0 });
 
-  // Галерейтэй ижил загвар: шинэчлэгч effect дотор, Embla-гийн үйл явдлаас л дуудагдана
+  // Явцын зураасыг scroll-той уялдуулна — ResizeObserver нь карт ачаалагдаж
+  // өргөн өөрчлөгдөхөд дахин тооцно.
   useEffect(() => {
-    if (!embla) return;
+    const rail = railRef.current;
+    if (!rail) return;
     const update = () => {
-      setCanPrev(embla.canScrollPrev());
-      setCanNext(embla.canScrollNext());
-      const viewport = embla.rootNode().clientWidth;
-      const content = embla.containerNode().scrollWidth;
-      const size = content > 0 ? Math.min(1, viewport / content) : 1;
-      const progress = Math.min(1, Math.max(0, embla.scrollProgress()));
-      setThumb({ size, offset: progress * (1 - size) });
+      const visible = Math.min(1, rail.clientWidth / rail.scrollWidth);
+      const max = rail.scrollWidth - rail.clientWidth;
+      setThumb({
+        width: visible * 100,
+        left: max > 0 ? (rail.scrollLeft / max) * (1 - visible) * 100 : 0,
+      });
     };
-    embla.on("select", update).on("scroll", update).on("reInit", update);
+    const observer = new ResizeObserver(update);
+    observer.observe(rail);
+    rail.addEventListener("scroll", update, { passive: true });
     update();
     return () => {
-      embla.off("select", update).off("scroll", update).off("reInit", update);
+      observer.disconnect();
+      rail.removeEventListener("scroll", update);
     };
-  }, [embla]);
+  }, []);
+
+  const seek = useCallback((clientX: number) => {
+    const rail = railRef.current;
+    const track = trackRef.current;
+    if (!rail || !track) return;
+    const box = track.getBoundingClientRect();
+    const ratio = Math.max(0, Math.min(1, (clientX - box.left) / box.width));
+    rail.scrollTo({ left: ratio * (rail.scrollWidth - rail.clientWidth) });
+  }, []);
 
   return (
     <div>
-      <SectionHead
-        eyebrow={eyebrow}
-        title={title}
-        count={count}
-        href={href}
-        className="mb-8 md:mb-10"
-        aside={
-          <div className="flex shrink-0 gap-px bg-line-strong">
-            <RailButton label="Previous products" disabled={!canPrev} onClick={() => embla?.scrollPrev()}>
-              <ArrowLeft className="size-4" strokeWidth={1.5} />
-            </RailButton>
-            <RailButton label="Next products" disabled={!canNext} onClick={() => embla?.scrollNext()}>
-              <ArrowRight className="size-4" strokeWidth={1.5} />
-            </RailButton>
-          </div>
-        }
-      />
-
-      <div
-        ref={emblaRef}
-        className={cn(
-          "-mr-5 overflow-hidden md:-mr-8 xl:-mr-12",
-          canPrev && "mask-l-from-94%",
-          canNext && "mask-r-from-88%",
-        )}
-      >
-        <div className="flex touch-pan-y gap-4 pr-5 md:gap-6 md:pr-8 xl:pr-12">
-          {products.map((product) => (
-            <div
-              key={product.id}
-              className="min-w-0 shrink-0 basis-[70%] sm:basis-[44%] lg:basis-[31%] xl:basis-[23.5%]"
-            >
-              <ProductCard product={product} />
-            </div>
-          ))}
-        </div>
+      <div className="container-page mb-5 flex flex-wrap items-end justify-between gap-3">
+        <h2 className="h text-[clamp(1.875rem,3.6vw,3rem)]">
+          {title}
+          <sup>({String(products.length).padStart(2, "0")})</sup>
+        </h2>
+        {eyebrow && <p className="kick mb-1.5">{eyebrow}</p>}
       </div>
 
-      {/* Явцын шугам — хэр хол гүйлгэснийг хэлнэ; бүгд багтаж байвал бүтэн дүүрнэ */}
-      <div className="relative mt-8 h-px w-full bg-line" aria-hidden>
-        <div
-          className="absolute inset-y-0 left-0 w-full origin-left bg-ink transition-transform duration-200 ease-out"
-          style={{ transform: `translateX(${thumb.offset * 100}%) scaleX(${thumb.size})` }}
+      <div
+        ref={railRef}
+        className="grid snap-x snap-mandatory grid-flow-col gap-2 overflow-x-auto px-2 [grid-auto-columns:calc((100%-3.5rem)/2)] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:[grid-auto-columns:calc((100%-2.5rem)/3)] lg:[grid-auto-columns:calc((100%-2.5rem)/4)]"
+      >
+        {products.map((product, index) => (
+          <ProductCard key={product.id} product={product} priority={index < 2} className="snap-start" />
+        ))}
+
+        {href && (
+          <Link
+            href={href}
+            className="flex aspect-[4/5] snap-start flex-col items-center justify-center gap-3 bg-blush text-[15px] font-medium uppercase tracking-[0.04em] text-ink underline underline-offset-4 transition-colors duration-300 hover:bg-red hover:text-ivory"
+          >
+            <span>{viewAllLabel ?? `All ${title.toLowerCase()}`}</span>
+            <ArrowRight className="size-7" strokeWidth={1.6} aria-hidden />
+          </Link>
+        )}
+      </div>
+
+      {/* Чирж болох явцын зураас — хөтчийн scrollbar-ыг орлоно */}
+      <div
+        ref={trackRef}
+        aria-hidden
+        onPointerDown={(event) => {
+          event.currentTarget.setPointerCapture(event.pointerId);
+          seek(event.clientX);
+        }}
+        onPointerMove={(event) => {
+          if (event.currentTarget.hasPointerCapture(event.pointerId)) seek(event.clientX);
+        }}
+        className="relative mx-auto mt-3.5 h-[18px] w-[min(13.75rem,50%)] cursor-pointer touch-none"
+      >
+        <span className="absolute inset-x-0 top-2 h-px bg-line" />
+        <span
+          className="absolute top-[7px] h-[3px] rounded-sm bg-red transition-[left] duration-300"
+          style={{ width: `${thumb.width}%`, left: `${thumb.left}%` }}
         />
       </div>
     </div>
-  );
-}
-
-function RailButton({
-  label,
-  disabled,
-  onClick,
-  children,
-}: {
-  label: string;
-  disabled: boolean;
-  onClick: () => void;
-  children: ReactNode;
-}) {
-  return (
-    <button
-      type="button"
-      aria-label={label}
-      disabled={disabled}
-      onClick={onClick}
-      className="flex size-11 items-center justify-center bg-ivory text-ink transition-colors duration-300 hover:bg-ink hover:text-ivory disabled:cursor-default disabled:text-muted/60 disabled:hover:bg-ivory disabled:hover:text-muted/60"
-    >
-      {children}
-    </button>
   );
 }

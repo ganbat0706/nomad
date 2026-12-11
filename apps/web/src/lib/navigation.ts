@@ -1,9 +1,9 @@
 /**
- * Сайтын цэсний бүтэц — толгой (mega menu), гар утасны цэс, хөл хоёулаа эндээс уншина.
+ * Сайтын цэсний бүтэц — толгой (mega menu), гар утасны цэс, хөл бүгд эндээс уншина.
  *
- * Зөвхөн БОДИТ маршрут руу холбоно. Brandbook-д байгаа ч каталогт өгөгдөлгүй
- * хэсгүүд (Women, FW26 · 01–03 цуглуулга) бодит бараа ирэх хүртэл цэсэнд орохгүй —
- * хоосон хуудас руу хөтлөх нь худал амлалт.
+ * Зөвхөн БОДИТ маршрут руу холбоно. Mockup дээр байгаа ч каталогт өгөгдөлгүй
+ * холбоосыг хамгийн ойрын бодит хуудас руу чиглүүлнэ — хоосон хуудас руу
+ * хөтлөх нь худал амлалт.
  */
 
 export interface MenuLink {
@@ -21,12 +21,39 @@ export interface MenuColumn {
 export interface MenuGroup {
   id: string;
   label: string;
+  /** Цэсний нэрийг брэндийн улаанаар — зөвхөн Sale */
+  accent?: boolean;
   columns: MenuColumn[];
   /** Цэсний баруун талд гарах ангиллын slug-ууд (зурагтай хавтан) */
   promoSlugs: string[];
 }
 
 export const MENU: MenuGroup[] = [
+  {
+    id: "new",
+    label: "New Arrivals",
+    columns: [
+      {
+        title: "New Arrivals",
+        links: [
+          { href: "/collections/new-arrivals", label: "View all" },
+          { href: "/collections/hoodies", label: "Hoodies & Sweatshirts" },
+          { href: "/collections/knitwear", label: "Knitwear" },
+          { href: "/collections/outerwear", label: "Outerwear" },
+          { href: "/collections/accessories", label: "Accessories" },
+        ],
+      },
+      {
+        title: "Featured",
+        links: [
+          { href: "/collections/new-arrivals", label: "FW26 · Cross the line." },
+          { href: "/collections/outerwear", label: "Built for the cold." },
+          { href: "/collections", label: "All products" },
+        ],
+      },
+    ],
+    promoSlugs: ["new-arrivals", "outerwear"],
+  },
   {
     id: "clothing",
     label: "Clothing",
@@ -35,32 +62,34 @@ export const MENU: MenuGroup[] = [
         title: "Clothing",
         links: [
           { href: "/collections/outerwear", label: "Outerwear" },
-          { href: "/collections/hoodies", label: "Hoodies & Sweatshirts" },
           { href: "/collections/knitwear", label: "Knitwear" },
+          { href: "/collections/hoodies", label: "Hoodies & Sweatshirts" },
           { href: "/collections/t-shirts", label: "T-Shirts" },
-          { href: "/collections/pants", label: "Pants & Jeans" },
+          { href: "/collections/pants", label: "Pants" },
         ],
       },
       {
         title: "Featured",
         links: [
           { href: "/collections/new-arrivals", label: "New Arrivals" },
-          { href: "/collections", label: "All Products" },
-          { href: "/collections/sale", label: "Sale", tag: "Sale" },
+          { href: "/collections/knitwear", label: "100% Mongolian cashmere" },
+          { href: "/collections/outerwear", label: "Rated to −35°C" },
         ],
       },
     ],
-    promoSlugs: ["new-arrivals", "outerwear"],
+    promoSlugs: ["knitwear", "hoodies"],
   },
   {
-    id: "accessories",
+    id: "acc",
     label: "Accessories",
     columns: [
       {
         title: "Accessories",
         links: [
-          { href: "/collections/accessories", label: "All Accessories" },
-          { href: "/collections", label: "All Products" },
+          { href: "/collections/accessories", label: "View all" },
+          { href: "/collections/accessories", label: "Bags" },
+          { href: "/collections/accessories", label: "Headwear" },
+          { href: "/collections/accessories", label: "Scarves" },
         ],
       },
     ],
@@ -73,17 +102,17 @@ export const MENU: MenuGroup[] = [
       {
         title: "Collections",
         links: [
-          { href: "/collections", label: "All Collections" },
-          { href: "/collections/new-arrivals", label: "New Arrivals" },
-          { href: "/collections/sale", label: "Sale", tag: "Sale" },
+          { href: "/collections", label: "All collections" },
+          { href: "/collections/new-arrivals", label: "FW26 · Cross the line." },
+          { href: "/collections/outerwear", label: "Built for the cold." },
         ],
       },
     ],
-    promoSlugs: ["new-arrivals", "sale"],
+    promoSlugs: ["new-arrivals", "outerwear"],
   },
   {
     id: "world",
-    label: "REDLINE World",
+    label: "World",
     columns: [
       {
         title: "REDLINE World",
@@ -113,14 +142,22 @@ export const MENU: MenuGroup[] = [
     ],
     promoSlugs: [],
   },
-];
-
-/** Толгойн дээд талын түргэн холбоос */
-export const TOP_LINKS: MenuLink[] = [
-  { href: "/collections/new-arrivals", label: "New Arrivals" },
-  { href: "/collections/knitwear", label: "Knitwear" },
-  { href: "/collections/outerwear", label: "Outerwear" },
-  { href: "/collections/sale", label: "Sale", tag: "Sale" },
+  {
+    id: "sale",
+    label: "Sale",
+    accent: true,
+    columns: [
+      {
+        title: "Sale",
+        links: [
+          { href: "/collections/sale", label: "View all" },
+          { href: "/collections/knitwear", label: "Knitwear" },
+          { href: "/collections/outerwear", label: "Outerwear" },
+        ],
+      },
+    ],
+    promoSlugs: ["sale"],
+  },
 ];
 
 /** Хөлийн багана */

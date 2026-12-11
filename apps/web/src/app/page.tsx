@@ -40,44 +40,41 @@ export default function HomePage() {
         <RedLine />
       </div>
 
-      <section className="container-page pb-16 pt-16 md:pt-20" data-beam-anchor>
+      <section className="pb-10 pt-10" data-beam-anchor>
         <Reveal>
           <ProductRail
             products={newArrivals}
-            eyebrow="FW2026"
+            eyebrow="FW26"
             title="New arrivals"
-            count={newArrivals.length}
             href="/collections/new-arrivals"
           />
         </Reveal>
       </section>
 
-      <section className="container-page pb-16">
+      <section className="pb-10">
         <Reveal>
           <ProductRail
             products={knitwear}
-            eyebrow="FW2026"
+            eyebrow="FW26"
             title="Knitwear"
-            count={knitwear.length}
             href="/collections/knitwear"
           />
         </Reveal>
       </section>
 
-      <section className="container-page pb-16 md:pb-20" data-beam-anchor>
+      <section className="pb-10" data-beam-anchor>
         <Reveal>
           <ProductRail
             products={outerwear}
-            eyebrow="FW2026"
+            eyebrow="FW26"
             title="Outerwear"
-            count={outerwear.length}
             href="/collections/outerwear"
           />
         </Reveal>
       </section>
 
-      <section className="pb-16 md:pb-20">
-        <div className="container-page mb-6">
+      <section className="pb-10">
+        <div className="container-page mb-5">
           <SectionHead eyebrow="Categories" title="What are you looking for?" />
         </div>
         <CategoryTiles categories={tileCategories} />
@@ -87,7 +84,7 @@ export default function HomePage() {
         <BrandDuo />
       </div>
 
-      <section className="container-page py-16 md:py-24">
+      <section className="container-page py-10">
         <div className="mb-6">
           <SectionHead eyebrow="Stores" title="Come in. Try it on." href="/stores" />
         </div>

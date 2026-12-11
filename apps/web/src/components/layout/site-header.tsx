@@ -9,7 +9,6 @@ import { MENU } from "@/lib/navigation";
 import { site } from "@/lib/site";
 import { cn } from "@/lib/cn";
 import { AnnouncementBar } from "./announcement-bar";
-import { HeaderTopLinks } from "./header-top-links";
 import { HeaderToolsConnected } from "./header-tools";
 import { MegaMenu } from "./mega-menu";
 import { MobileMenu } from "./mobile-menu";
@@ -78,10 +77,13 @@ export function SiteHeader() {
           onBlur={onContainerBlur}
         >
           <div className="container-page">
-            <HeaderTopLinks />
+            {/* Лого зүүнд, цэс голд, хэрэгсэл баруунд — mockup-ийн дараалал */}
+            <div className="grid min-h-16 grid-cols-[auto_1fr_auto] items-center gap-4">
+              <Link href="/" aria-label={`${site.name} — Home`} className="block">
+                <RedlineWordmark className="h-[18px] w-[156px] md:h-[22px] md:w-[190px]" />
+              </Link>
 
-            <div className="grid min-h-16 grid-cols-[1fr_auto_1fr] items-center gap-4">
-              <div className="flex items-center">
+              <div className="flex items-center justify-center">
                 <button
                   type="button"
                   onClick={() => setMobileOpen(true)}
@@ -110,17 +112,13 @@ export function SiteHeader() {
                           ? closeMenu()
                           : openGroup(group.id, event.currentTarget)
                       }
-                      className={navItem}
+                      className={cn(navItem, group.accent && "text-red hover:text-red")}
                     >
                       {group.label}
                     </button>
                   ))}
                 </nav>
               </div>
-
-              <Link href="/" aria-label={`${site.name} — Home`} className="block">
-                <RedlineWordmark className="h-[18px] w-[156px] md:h-[22px] md:w-[190px]" />
-              </Link>
 
               <HeaderToolsConnected
                 onOpenSearch={() => setSearchOpen(true)}
