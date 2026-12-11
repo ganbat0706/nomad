@@ -177,6 +177,123 @@
   }
 }
 
+/* ------------------------------------------------------------------
+   Scroll-ын гэрлийн шугам. Байрлалыг JS бичнэ (light-beams.tsx),
+   харагдах байдал нь энд — scroll бүрт класс сольж байхаас хэмнэнэ.
+   ------------------------------------------------------------------ */
+body {
+  /* Шугамын хост нь хуудасны эхлэлээс тоологдоно */
+  position: relative;
+}
+
+.rl-beam,
+.rl-rail,
+.rl-rider {
+  position: absolute;
+  display: block;
+}
+
+.rl-beam {
+  left: -4%;
+  width: 108%;
+  height: 40px;
+  margin-top: -20px;
+  transform-origin: 50% 50%;
+  will-change: transform, clip-path;
+}
+
+.rl-beam .rl-glow {
+  position: absolute;
+  inset: 8px 0 auto;
+  height: 24px;
+  border-radius: 12px;
+  background: linear-gradient(
+    90deg,
+    rgb(182 1 16 / 0.05),
+    rgb(182 1 16 / 0.32) 18%,
+    rgb(182 1 16 / 0.14) 34%,
+    rgb(182 1 16 / 0.4) 52%,
+    rgb(182 1 16 / 0.12) 70%,
+    rgb(182 1 16 / 0.36) 86%,
+    rgb(182 1 16 / 0.08)
+  );
+  background-size: 200% 100%;
+  filter: blur(7px);
+  animation: rl-shimmer 9s linear infinite;
+}
+
+.rl-beam .rl-core {
+  position: absolute;
+  inset: 18px 0 auto;
+  height: 3px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #b60110, #ffe9e4 12%, #fff7f1 50%, #ffe9e4 88%, #b60110);
+  box-shadow:
+    0 0 4px 1px rgb(182 1 16 / 0.85),
+    0 0 14px 3px rgb(182 1 16 / 0.35);
+}
+
+.rl-rail {
+  width: 12px;
+  margin-left: -6px;
+  transform-origin: 50% 0;
+  will-change: transform;
+}
+
+.rl-rail .rl-glow {
+  position: absolute;
+  inset: 0;
+  border-radius: 6px;
+  background: rgb(182 1 16 / 0.25);
+  filter: blur(5px);
+}
+
+.rl-rail .rl-core {
+  position: absolute;
+  inset: 0 auto 0 5px;
+  width: 2.5px;
+  border-radius: 2px;
+  background: #fff1ea;
+  box-shadow: 0 0 3px 1px rgb(182 1 16 / 0.9);
+}
+
+/* Босоо шугамын үзүүрт эргэлдэн гүйх од */
+.rl-rider {
+  width: 26px;
+  height: 46px;
+  margin: -23px 0 0 -13px;
+  overflow: visible;
+  filter: drop-shadow(0 0 6px rgb(182 1 16 / 0.6));
+}
+
+.rl-rider path {
+  fill: var(--color-red);
+  stroke: var(--color-ivory);
+  stroke-width: 40;
+  paint-order: stroke;
+}
+
+@media (max-width: 600px) {
+  .rl-beam .rl-glow {
+    height: 16px;
+    top: 12px;
+    filter: blur(5px);
+  }
+  .rl-rail {
+    width: 8px;
+    margin-left: -4px;
+  }
+  .rl-rail .rl-core {
+    left: 3px;
+    width: 2px;
+  }
+  .rl-rider {
+    width: 18px;
+    height: 32px;
+    margin: -16px 0 0 -9px;
+  }
+}
+
 /* Хөдөлгөөн багасгах тохиргоотой хэрэглэгчид бүх анимацийг зогсооно */
 @media (prefers-reduced-motion: reduce) {
   *,

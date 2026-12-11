@@ -7,6 +7,7 @@ import { ToastProvider } from "@/components/ui/toast";
 import { CartDrawer } from "@/components/cart/cart-drawer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
+import { BrandLoader } from "@/components/layout/brand-loader";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -48,6 +49,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="flex min-h-full flex-col">
         <ToastProvider>
           <CartProvider>
+            <BrandLoader />
             <SiteHeader />
             <main className="flex-1">{children}</main>
             <SiteFooter />

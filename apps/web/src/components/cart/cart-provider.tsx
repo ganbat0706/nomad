@@ -54,15 +54,21 @@ export function CartProvider({ children }: { children: ReactNode }) {
   const [isOpen, setIsOpen] = useState(false);
   const [isHydrating, setIsHydrating] = useState(true);
 
-  // localStorage-оос сэргээх
+  // localStorage-оос сэргээх. Дараагийн frame дээр тавина — effect дотор
+  // шууд setState хийвэл каскад render үүсгэнэ (react-hooks/set-state-in-effect).
   useEffect(() => {
+    let restored: CartLine[] | null = null;
     try {
       const raw = window.localStorage.getItem(STORAGE_KEY);
-      if (raw) setLines(JSON.parse(raw) as CartLine[]);
+      if (raw) restored = JSON.parse(raw) as CartLine[];
     } catch {
       // Хадгалалт боломжгүй (private горим) — хоосон сагсаар үргэлжилнэ
     }
-    setIsHydrating(false);
+    const frame = window.requestAnimationFrame(() => {
+      if (restored) setLines(restored);
+      setIsHydrating(false);
+    });
+    return () => window.cancelAnimationFrame(frame);
   }, []);
 
   // Өөрчлөлт бүрд буцааж хадгалах

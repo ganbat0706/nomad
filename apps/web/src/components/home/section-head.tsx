@@ -29,7 +29,7 @@ export function SectionHead({
     <div className={cn("flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between sm:gap-8", className)}>
       <div className="min-w-0">
         {eyebrow && <Eyebrow className="mb-4">{eyebrow}</Eyebrow>}
-        <h2 className="font-display text-[2rem] leading-[0.92] tracking-[-0.03em] sm:text-5xl lg:text-6xl">
+        <h2 className="h text-[1.875rem] sm:text-4xl lg:text-5xl">
           {title}
           {count !== undefined && (
             <sup className="ml-2 align-top font-sans text-xs font-medium tracking-[0.1em] text-muted sm:text-sm">
@@ -58,13 +58,9 @@ export function Eyebrow({
   className?: string;
   tone?: "muted" | "ivory" | "red";
 }) {
-  const tones = { muted: "text-muted", ivory: "text-ivory/70", red: "text-red" };
-  return (
-    <p className={cn("eyebrow flex items-center gap-3", tones[tone], className)}>
-      <span className="h-px w-6 bg-current" aria-hidden />
-      {children}
-    </p>
-  );
+  // Brandbook: хэсгийн шошгоны өмнө 24×4px улаан зураас (.kick)
+  const tones = { muted: "text-ink", ivory: "text-ivory", red: "text-red" };
+  return <p className={cn("kick", tones[tone], className)}>{children}</p>;
 }
 
 /** Доогуур зураастай текст холбоос — "Бүгдийг үзэх", "Instagram дээр дагах" */
@@ -82,8 +78,8 @@ export function InlineLink({
   className?: string;
 }) {
   const classes = cn(
-    "group inline-flex min-h-11 w-fit shrink-0 items-center gap-1.5 self-start border-b pb-0.5 text-xs uppercase tracking-[0.1em] transition-colors duration-300",
-    tone === "ink" ? "border-ink hover:border-muted hover:text-muted" : "border-ivory/60 text-ivory hover:border-ivory",
+    "group inline-flex min-h-11 w-fit shrink-0 items-center gap-1.5 self-start border-b-2 pb-0.5 text-sm font-semibold transition-colors duration-300",
+    tone === "ink" ? "border-red hover:text-red" : "border-red text-ivory hover:text-blush",
     className,
   );
   const inner = (

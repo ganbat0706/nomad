@@ -1,20 +1,15 @@
 import type { Metadata } from "next";
-import {
-  getCategories,
-  getFeaturedProducts,
-  getNewArrivals,
-  getProducts,
-} from "@/lib/catalog";
+import { getCategories, getNewArrivals, getProducts } from "@/lib/catalog";
 import { site } from "@/lib/site";
-import { Hero } from "@/components/home/hero";
-import { Marquee } from "@/components/home/marquee";
+import { HeroSlider } from "@/components/home/hero-slider";
+import { RedLine } from "@/components/home/red-line";
 import { ProductRail } from "@/components/home/product-rail";
-import { CategoryShowcase } from "@/components/home/category-showcase";
-import { BrandStory } from "@/components/home/brand-story";
-import { Lookbook } from "@/components/home/lookbook";
-import { SaleSpotlight } from "@/components/home/sale-spotlight";
-import { TrustBar } from "@/components/home/trust-bar";
-import { Community } from "@/components/home/community";
+import { CategoryTiles } from "@/components/home/category-tiles";
+import { BrandDuo } from "@/components/home/brand-duo";
+import { StoreList } from "@/components/home/store-list";
+import { Newsletter } from "@/components/home/newsletter";
+import { LightBeams } from "@/components/home/light-beams";
+import { SectionHead } from "@/components/home/section-head";
 import { Reveal } from "@/components/home/reveal";
 
 export const metadata: Metadata = {
@@ -22,85 +17,86 @@ export const metadata: Metadata = {
   description: site.description,
 };
 
-const marqueeItems = [
-  site.fullName,
-  "Winter 2026",
-  site.tagline,
-  "Made in Mongolia",
-  "Free shipping over 250,000₮",
-];
-
 /**
- * Хэсгүүдийн хэмнэл зориуд ээлжилнэ:
- * хар (hero, marquee) → цөцгий эгнээ → хайрлайн сүлжээ (ирмэгээс ирмэг) →
- * хар хуваагдсан lookbook → цөцгий текст/зураг → хар 2×2 → цөцгий эгнээ →
- * хайрлайн нүднүүд → зургийн мөр. Нэг хэлбэр хоёр удаа дараалахгүй.
+ * Brandbook §5-ийн дараалал:
+ * hero слайдер → улаан шугам + од → барааны эгнээ ×3 → ангиллын хавтан →
+ * Community/Members → дэлгүүрүүд → newsletter.
+ *
+ * `data-beam-anchor` нь scroll-ын гэрлийн шугам хаана огтлохыг тэмдэглэнэ.
  */
 export default function HomePage() {
   const newArrivals = getNewArrivals(8);
-  const featured = getFeaturedProducts(8);
-  const shopCategories = getCategories().filter((c) => c.group === "shop").slice(0, 4);
-  const onSale = getProducts({ category: "sale" });
-  const lookbookProduct = featured[0];
+  const knitwear = getProducts({ category: "knitwear" });
+  const outerwear = getProducts({ category: "outerwear" });
+  const tileCategories = getCategories()
+    .filter((category) => category.slug !== "sale")
+    .slice(0, 6);
 
   return (
     <>
-      <Hero />
-      <Marquee items={marqueeItems} />
+      <LightBeams />
+      <HeroSlider />
+      <div data-beam-anchor>
+        <RedLine />
+      </div>
 
-      <section className="container-page pb-20 pt-16 md:pb-28 md:pt-24">
+      <section className="container-page pb-16 pt-16 md:pt-20" data-beam-anchor>
         <Reveal>
           <ProductRail
             products={newArrivals}
-            eyebrow="Just dropped"
-            title="New Arrivals"
+            eyebrow="FW2026"
+            title="New arrivals"
             count={newArrivals.length}
             href="/collections/new-arrivals"
           />
         </Reveal>
       </section>
 
-      <Reveal>
-        <CategoryShowcase categories={shopCategories} />
-      </Reveal>
-
-      {lookbookProduct && <Lookbook product={lookbookProduct} />}
-
-      <section className="container-page py-20 md:py-28">
-        <Reveal>
-          <BrandStory />
-        </Reveal>
-      </section>
-
-      {onSale.length > 0 && (
-        <section className="bg-ink py-20 text-ivory md:py-28">
-          <Reveal>
-            <SaleSpotlight products={onSale} />
-          </Reveal>
-        </section>
-      )}
-
-      <section className="container-page py-20 md:py-28">
+      <section className="container-page pb-16">
         <Reveal>
           <ProductRail
-            products={featured}
-            eyebrow="Featured"
-            title="Best sellers"
-            count={featured.length}
-            href="/collections"
+            products={knitwear}
+            eyebrow="FW2026"
+            title="Knitwear"
+            count={knitwear.length}
+            href="/collections/knitwear"
           />
         </Reveal>
       </section>
 
-      <Reveal>
-        <TrustBar />
-      </Reveal>
-
-      <section className="py-20 md:py-28">
+      <section className="container-page pb-16 md:pb-20" data-beam-anchor>
         <Reveal>
-          <Community />
+          <ProductRail
+            products={outerwear}
+            eyebrow="FW2026"
+            title="Outerwear"
+            count={outerwear.length}
+            href="/collections/outerwear"
+          />
         </Reveal>
       </section>
+
+      <section className="pb-16 md:pb-20">
+        <div className="container-page mb-6">
+          <SectionHead eyebrow="Categories" title="What are you looking for?" />
+        </div>
+        <CategoryTiles categories={tileCategories} />
+      </section>
+
+      <div data-beam-anchor>
+        <BrandDuo />
+      </div>
+
+      <section className="container-page py-16 md:py-24">
+        <div className="mb-6">
+          <SectionHead eyebrow="Stores" title="Come in. Try it on." href="/stores" />
+        </div>
+        <StoreList />
+      </section>
+
+      <div data-beam-anchor>
+        <Newsletter />
+      </div>
     </>
   );
 }
