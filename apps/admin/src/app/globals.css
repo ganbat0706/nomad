@@ -1,0 +1,300 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------
+   REDLINE админ — дизайн токен (brandbook V1)
+   Гурван гадаргуу: хар бүрхүүл (rail) → ivory ажлын талбай (canvas) →
+   цагаан карт (surface). Цэс, дээд мөр нь хар тул цагаан карт агуулгыг
+   "өргөж" харуулна. Компонент дотор hex бичихгүй.
+   ------------------------------------------------------------------ */
+
+@theme {
+  /* Текст */
+  --color-ink: #111111;
+  --color-ink-soft: #323232;
+  --color-muted: #5a524c;
+  --color-muted-soft: #8a8178;
+
+  /* Гадаргуу */
+  --color-canvas: #fbefe1;
+  --color-surface: #ffffff;
+
+  /* Хар бүрхүүл — зүүн цэс ба дээд мөр. Дэлгүүрийн header-тэй нэг хэл. */
+  --color-rail: #111111;
+  --color-rail-text: #fbefe1;
+  --color-rail-text-muted: #8d8781;
+  --color-rail-line: #262626;
+  --color-rail-hover: #1c1c1c;
+
+  /* Хүрээ: panel-д `line`, хүснэгтийн мөр хооронд `line-soft` */
+  --color-line: #e5dccf;
+  --color-line-soft: #f0e7da;
+  --color-line-strong: #d9cbbe;
+
+  /* Утга заасан өнгө. Улаан нь зөвхөн брэнд/CTA/анхааруулга —
+     амжилт, сануулга, мэдээлэл нь утгаа алдахгүйн тулд хэвээр. */
+  --color-accent: #b60110;
+  --color-accent-soft: #f2d3cc;
+  --color-success: #2d6549;
+  --color-success-soft: #e6f0ea;
+  --color-warning: #90640f;
+  --color-warning-soft: #faf0dc;
+  --color-info: #295778;
+  --color-info-soft: #e7eff5;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  /* Зөвхөн хуудасны гарчиг, тоон үзүүлэлтэд — хүснэгт/форм Inter хэвээр */
+  --font-display: Pliant, var(--font-montserrat), ui-sans-serif, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  --ease-out-soft: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Радиус — бүх товч, талбар 6px; карт, модал 8px */
+  --radius-control: 0.375rem;
+  --radius-panel: 0.5rem;
+
+  /* Сүүдэр — 1px хүрээг тодруулах зэрэглэлийн маш зөөлөн */
+  --shadow-panel: 0 1px 2px rgba(22, 21, 15, 0.035);
+  --shadow-pop: 0 16px 36px -18px rgba(22, 21, 15, 0.3), 0 2px 6px rgba(22, 21, 15, 0.05);
+
+  /* Бүрхүүлийн хэмжээ — sidebar/topbar хоёр нэг эх сурвалжаас уншина */
+  --rail-width: 15rem;
+  --rail-width-collapsed: 3.75rem;
+  --topbar-height: 3.25rem;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-line);
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    /* Үндсэн текст: 13px / 20px — админы нягт хэмжээ */
+    font-size: 0.8125rem;
+    line-height: 1.25rem;
+  }
+
+  /* Бүх дүрс нэг зузаантай — хэт бүдүүн нь бүдүүлэг харагдуулдаг */
+  .lucide {
+    stroke-width: 1.75;
+  }
+
+  /* Хулганаар дарахад харагдахгүй, зөвхөн клавиатурт тод */
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+    border-radius: var(--radius-control);
+  }
+
+  ::selection {
+    background-color: var(--color-accent);
+    color: var(--color-surface);
+  }
+
+  /* Checkbox/radio нь брэндийн өнгөтэй (хөтчийн анхдагч цэнхэр биш) */
+  input[type="checkbox"],
+  input[type="radio"] {
+    accent-color: var(--color-accent);
+    cursor: pointer;
+  }
+
+  input[type="checkbox"]:disabled,
+  input[type="radio"]:disabled {
+    cursor: not-allowed;
+  }
+
+  /* Огнооны талбарын хөтчийн дүрс хэт тод харагдахгүй */
+  input[type="date"]::-webkit-calendar-picker-indicator {
+    cursor: pointer;
+    opacity: 0.45;
+  }
+
+  input[type="date"]:hover::-webkit-calendar-picker-indicator {
+    opacity: 0.75;
+  }
+
+  /* Тоон багана бүр нэг өргөнтэй цифр ашиглана */
+  th,
+  td {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@layer components {
+  /* ----- Хэмжээний шатлал (5 шат) -------------------------------- */
+
+  /* 1. Хуудасны гарчиг */
+  .t-title {
+    font-size: 1.125rem;
+    line-height: 1.5rem;
+    font-weight: 600;
+    letter-spacing: -0.012em;
+  }
+
+  /* 2. Хэсгийн гарчиг — картын толгой, модалын нэр */
+  .t-section {
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    font-weight: 600;
+    letter-spacing: -0.006em;
+  }
+
+  /* 3. Үндсэн текст нь body-гоос ирнэ (13px/20px) */
+
+  /* 4. Туслах текст — тайлбар, тэмдэглэл */
+  .t-meta {
+    font-size: 0.75rem;
+    line-height: 1.125rem;
+    color: var(--color-muted);
+  }
+
+  /* 5. Хамгийн жижиг — хүснэгтийн толгой, шошго */
+  .t-label {
+    font-size: 0.75rem;
+    line-height: 1rem;
+    font-weight: 500;
+    color: var(--color-muted);
+  }
+
+  /* ----- Гадаргуу ------------------------------------------------ */
+
+  /* Картын суурь — хүснэгт, форм, статистик бүгд үүн дээр суудаг */
+  .panel {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-panel);
+    box-shadow: var(--shadow-panel);
+  }
+
+  /* Зүүн цэсний бүлгийн гарчиг */
+  .rail-label {
+    font-size: 0.6875rem;
+    line-height: 1rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: var(--color-muted-soft);
+  }
+
+  /* ----- Интерактив элемент -------------------------------------- */
+
+  /* Таб — хуудсан доторх хэсгүүд (товч ба холбоос хоёул) */
+  .tab-item {
+    position: relative;
+    margin-bottom: -1px;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    border-bottom: 2px solid transparent;
+    padding: 0.5rem 0.125rem 0.625rem;
+    font-size: 0.8125rem;
+    line-height: 1.25rem;
+    color: var(--color-muted);
+    transition: color 160ms var(--ease-out-soft), border-color 160ms var(--ease-out-soft);
+    white-space: nowrap;
+  }
+
+  .tab-item:hover {
+    color: var(--color-ink);
+  }
+
+  .tab-item[data-active="true"] {
+    border-bottom-color: var(--color-ink);
+    color: var(--color-ink);
+    font-weight: 600;
+  }
+
+  /* Шүүлтүүрийн чип — товч, талбартай нэг өндөр (32px) */
+  .chip {
+    display: inline-flex;
+    height: 2rem;
+    align-items: center;
+    gap: 0.25rem;
+    border-radius: 9999px;
+    border: 1px solid var(--color-line);
+    background-color: var(--color-surface);
+    padding: 0 0.6875rem;
+    font-size: 0.75rem;
+    line-height: 1rem;
+    font-weight: 500;
+    color: var(--color-ink-soft);
+    transition: background-color 160ms var(--ease-out-soft),
+      border-color 160ms var(--ease-out-soft), color 160ms var(--ease-out-soft);
+  }
+
+  .chip:hover:not(:disabled) {
+    border-color: var(--color-line-strong);
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+  }
+
+  .chip[data-active="true"] {
+    border-color: var(--color-ink);
+    background-color: var(--color-ink);
+    color: var(--color-surface);
+  }
+
+  .chip:active:not(:disabled) {
+    transform: scale(0.98);
+  }
+
+  .chip:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+  }
+
+  /* Унждаг цэсний мөр */
+  .menu-item {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    gap: 0.5rem;
+    border-radius: var(--radius-control);
+    padding: 0.4375rem 0.625rem;
+    text-align: left;
+    font-size: 0.8125rem;
+    color: var(--color-ink-soft);
+    transition: background-color 160ms var(--ease-out-soft), color 160ms var(--ease-out-soft);
+  }
+
+  .menu-item:hover {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+  }
+
+  /* Ачаалж буй мөрийн тайван анивчилт */
+  .shimmer {
+    background-color: var(--color-line-soft);
+    animation: shimmer-pulse 1.5s ease-in-out infinite;
+  }
+}
+
+@keyframes shimmer-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .chip:active:not(:disabled) {
+    transform: none;
+  }
+}

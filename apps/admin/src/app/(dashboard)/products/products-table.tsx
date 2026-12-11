@@ -1,0 +1,247 @@
+"use client";
+
+import { useMemo, useState, useTransition } from "react";
+import { useRouter } from "next/navigation";
+import { ImageOff, Package, Pencil, Plus, Trash } from "lucide-react";
+import { toast } from "sonner";
+
+import { ConfirmDialog } from "@/components/confirm-dialog";
+import { DataTable } from "@/components/data-table";
+import { StatusBadge } from "@/components/status-badge";
+import { Button, ButtonLink } from "@/components/ui/button";
+import { apiDelete, errorMessage } from "@/lib/api";
+import { formatNumber, formatPrice } from "@/lib/format";
+import { adminColumnHelper, type AdminColumnDef } from "@/lib/table";
+import type { Sort } from "@/lib/types";
+
+import { SORTABLE_FIELDS, type ProductListParams } from "./list-params";
+import { productName, type Product } from "./types";
+
+type ProductsTableProps = {
+  rows: Product[];
+  count: number;
+  variantCounts: Record<string, number>;
+  categoryNames: Record<string, string>;
+  params: ProductListParams;
+  error: string | null;
+  canCreate: boolean;
+  canUpdate: boolean;
+  canDelete: boolean;
+};
+
+const columnHelper = adminColumnHelper<Product>();
+
+/** Жагсаалтын хүснэгт. Хайлт/хуудаслалт/эрэмбэ URL-ээр дамжиж сервер талд хийгдэнэ. */
+export function ProductsTable({
+  rows,
+  count,
+  variantCounts,
+  categoryNames,
+  params,
+  error,
+  canCreate,
+  canUpdate,
+  canDelete,
+}: ProductsTableProps) {
+  const router = useRouter();
+  const [pending, startTransition] = useTransition();
+  const [target, setTarget] = useState<Product | null>(null);
+
+  function navigate(next: Partial<Record<"page" | "size" | "q" | "sort" | "dir", string>>) {
+    const query = new URLSearchParams({
+      page: String(params.pageNo),
+      size: String(params.pageSize),
+      sort: params.sort.fieldName,
+      dir: params.sort.sortType,
+      ...(params.search ? { q: params.search } : {}),
+      ...next,
+    });
+    if (!query.get("q")) query.delete("q");
+    startTransition(() => router.push(`/products?${query.toString()}`));
+  }
+
+  async function handleDelete() {
+    if (!target) return;
+    try {
+      const response = await apiDelete("product", target.id);
+      toast.success(response.responseMsg || "Бараа устлаа");
+      setTarget(null);
+      startTransition(() => router.refresh());
+    } catch (deleteError) {
+      // Захиалгад орсон бараа устдаггүй — backend-ийн мессеж шууд харагдана.
+      toast.error(errorMessage(deleteError));
+    }
+  }
+
+  const columns = useMemo<AdminColumnDef<Product>[]>(
+    () => [
+      columnHelper.display({
+        id: "image",
+        header: "Зураг",
+        cell: ({ row }) => <Thumbnail product={row.original} />,
+      }),
+      columnHelper.display({
+        id: "name",
+        header: "Нэр",
+        cell: ({ row }) => (
+          <span className="block max-w-56 truncate font-medium text-ink">
+            {productName(row.original)}
+          </span>
+        ),
+      }),
+      // Эрэмбэлэхэд баганын id нь backend-ийн fieldName болж явдаг тул
+      // id-г camelCase талбарын нэрээр яг таарууллаа.
+      columnHelper.display({
+        id: "slug",
+        header: "Slug",
+        cell: ({ row }) => (
+          <span className="whitespace-nowrap font-mono text-xs text-muted">
+            {row.original.slug}
+          </span>
+        ),
+      }),
+      columnHelper.display({
+        id: "category",
+        header: "Ангилал",
+        cell: ({ row }) => {
+          const id = row.original.categoryId;
+          const label = id ? (categoryNames[id] ?? row.original.category?.slug) : null;
+          return <span className="text-sm text-ink-soft">{label ?? "—"}</span>;
+        },
+      }),
+      columnHelper.display({
+        id: "status",
+        header: "Статус",
+        cell: ({ row }) => <StatusBadge status={row.original.status} />,
+      }),
+      columnHelper.display({
+        id: "basePrice",
+        header: "Эхлэх үнэ",
+        cell: ({ row }) => (
+          <span className="tabular-nums">{formatPrice(row.original.basePrice)}</span>
+        ),
+      }),
+      columnHelper.display({
+        id: "variants",
+        header: "Хувилбар",
+        cell: ({ row }) => (
+          <span className="tabular-nums text-ink-soft">
+            {formatNumber(variantCounts[row.original.id] ?? 0)}
+          </span>
+        ),
+      }),
+      columnHelper.display({
+        id: "actions",
+        header: "Үйлдэл",
+        cell: ({ row }) => (
+          <div
+            className="flex items-center justify-end gap-1"
+            onClick={(event) => event.stopPropagation()}
+          >
+            {canUpdate ? (
+              <ButtonLink
+                href={`/products/${row.original.id}`}
+                variant="ghost"
+                size="icon"
+                aria-label={`${productName(row.original)} — засах`}
+              >
+                <Pencil className="size-4" aria-hidden />
+              </ButtonLink>
+            ) : null}
+            {canDelete ? (
+              <Button
+                type="button"
+                variant="ghost"
+                size="icon"
+                aria-label={`${productName(row.original)} — устгах`}
+                onClick={() => setTarget(row.original)}
+              >
+                <Trash className="size-4 text-accent" aria-hidden />
+              </Button>
+            ) : null}
+          </div>
+        ),
+      }),
+    ],
+    [canDelete, canUpdate, categoryNames, variantCounts],
+  );
+
+  return (
+    <>
+      <DataTable
+        columns={columns}
+        rows={rows}
+        count={count}
+        pageNo={params.pageNo}
+        pageSize={params.pageSize}
+        onPageChange={(pageNo) => navigate({ page: String(pageNo) })}
+        onPageSizeChange={(pageSize) => navigate({ page: "1", size: String(pageSize) })}
+        numericFields={["basePrice", "variants"]}
+        sortableFields={SORTABLE_FIELDS}
+        sort={params.sort}
+        onSortChange={(sort: Sort) =>
+          navigate({ page: "1", sort: sort.fieldName, dir: sort.sortType })
+        }
+        search={params.search}
+        onSearchChange={(value) => navigate({ page: "1", q: value })}
+        searchPlaceholder="Slug-аар хайх..."
+        loading={pending}
+        error={error}
+        onRetry={() => startTransition(() => router.refresh())}
+        emptyTitle={params.search ? "Хайлтад тохирох бараа олдсонгүй" : "Бараа бүртгэгдээгүй"}
+        emptyDescription={
+          params.search
+            ? "Өөр slug-аар хайж үзэх эсвэл хайлтаа цэвэрлэнэ үү."
+            : "Эхний бараагаа нэмснээр дэлгүүрийн каталог үүснэ."
+        }
+        emptyIcon={Package}
+        emptyAction={
+          canCreate && !params.search ? (
+            <ButtonLink href="/products/new" size="sm">
+              <Plus className="size-4" aria-hidden />
+              Шинэ бараа
+            </ButtonLink>
+          ) : undefined
+        }
+        onRowClick={canUpdate ? (row) => router.push(`/products/${row.id}`) : undefined}
+        getRowId={(row) => row.id}
+      />
+
+      <ConfirmDialog
+        open={target !== null}
+        onClose={() => setTarget(null)}
+        onConfirm={handleDelete}
+        title="Бараа устгах уу?"
+        description={
+          target
+            ? `"${productName(target)}" барааг устгана. Захиалгад орсон бараа устахгүй — тэр тохиолдолд статусыг нь "Архивласан" болгоно уу.`
+            : undefined
+        }
+        confirmLabel="Устгах"
+      />
+    </>
+  );
+}
+
+/** Эхний зураг (backend sortOrder-оор эрэмбэлж өгдөг). */
+function Thumbnail({ product }: { product: Product }) {
+  const image = product.images?.[0];
+  if (!image?.url) {
+    return (
+      <span className="flex size-10 items-center justify-center rounded-md bg-canvas text-muted">
+        <ImageOff className="size-4" aria-hidden />
+      </span>
+    );
+  }
+  return (
+    // Зургийн домэйн урьдчилан мэдэгддэггүй тул next/image ашиглахгүй
+    // (remotePatterns нь хуваалцсан next.config-д тохируулагдах шаардлагатай).
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src={image.url}
+      alt={image.alt || productName(product)}
+      className="size-10 rounded-md border border-line object-cover"
+      loading="lazy"
+    />
+  );
+}

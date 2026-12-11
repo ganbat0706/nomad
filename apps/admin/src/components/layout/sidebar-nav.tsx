@@ -1,0 +1,91 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+
+import { cn } from "@/lib/cn";
+import { visibleNavGroups } from "@/lib/nav";
+
+/**
+ * Зүүн цэс — логик бүлгүүдэд хуваагдсан. Эрхгүй зүйлсийг нуудаг (disable
+ * хийдэггүй). Хумигдсан горимд зөвхөн дүрс үлдэнэ.
+ */
+export function SidebarNav({
+  permissions,
+  collapsed = false,
+  onNavigate,
+}: {
+  permissions: string[];
+  collapsed?: boolean;
+  onNavigate?: () => void;
+}) {
+  const pathname = usePathname();
+  const groups = visibleNavGroups(permissions);
+
+  return (
+    <nav
+      aria-label="Үндсэн цэс"
+      className={cn("flex-1 overflow-y-auto py-3", collapsed ? "px-2" : "px-3")}
+    >
+      {groups.map((group, index) => (
+        <div key={group.label ?? "root"} className={index > 0 ? "mt-4" : undefined}>
+          {group.label ? (
+            collapsed ? (
+              <div className="mx-2 mb-2 border-t border-line" aria-hidden />
+            ) : (
+              <p className="rail-label mb-1 px-2">{group.label}</p>
+            )
+          ) : null}
+          <ul className="space-y-px">
+            {group.items.map((item) => {
+              const active =
+                pathname === item.href ||
+                (item.href !== "/" && pathname.startsWith(`${item.href}/`));
+              const Icon = item.icon;
+              return (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    onClick={onNavigate}
+                    aria-current={active ? "page" : undefined}
+                    title={collapsed ? item.label : undefined}
+                    className={cn(
+                      "group relative flex items-center rounded-[var(--radius-control)] text-sm",
+                      "transition-colors duration-150 ease-[var(--ease-out-soft)]",
+                      collapsed ? "h-9 justify-center" : "h-9 gap-2.5 px-2",
+                      active
+                        ? "bg-canvas font-medium text-ink"
+                        : "text-ink-soft hover:bg-canvas/70 hover:text-ink",
+                    )}
+                  >
+                    {/* Идэвхтэй зүйлийн зүүн ирмэгийн тэмдэг */}
+                    <span
+                      aria-hidden
+                      className={cn(
+                        "absolute left-0 top-1/2 h-4 w-0.5 -translate-y-1/2 rounded-full bg-ink transition-opacity",
+                        active ? "opacity-100" : "opacity-0",
+                        collapsed && "-left-1",
+                      )}
+                    />
+                    <Icon
+                      className={cn(
+                        "size-4 shrink-0",
+                        active ? "text-ink" : "text-muted group-hover:text-ink",
+                      )}
+                      aria-hidden
+                    />
+                    {collapsed ? (
+                      <span className="sr-only">{item.label}</span>
+                    ) : (
+                      <span className="truncate">{item.label}</span>
+                    )}
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      ))}
+    </nav>
+  );
+}
