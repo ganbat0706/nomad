@@ -19,7 +19,7 @@ export function SettingsView({ permissions }: { permissions: string[] }) {
     tabs.push({ id: "general", label: "General settings" });
   }
   if (hasPermission(permissions, "shippingMethod.list")) {
-    tabs.push({ id: "shipping", label: "Shipping method" });
+    tabs.push({ id: "shipping", label: "Shipping methods" });
   }
 
   const [active, setActive] = useState<TabId>(tabs[0]?.id ?? "general");

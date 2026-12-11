@@ -18,8 +18,8 @@ type TabId = "banners" | "pages";
  */
 export function ContentView({ permissions }: { permissions: string[] }) {
   const tabs: TabItem<TabId>[] = [];
-  if (hasPermission(permissions, "banner.list")) tabs.push({ id: "banners", label: "Banner" });
-  if (hasPermission(permissions, "cmsPage.list")) tabs.push({ id: "pages", label: "Page" });
+  if (hasPermission(permissions, "banner.list")) tabs.push({ id: "banners", label: "Banners" });
+  if (hasPermission(permissions, "cmsPage.list")) tabs.push({ id: "pages", label: "Pages" });
 
   const [active, setActive] = useState<TabId>(tabs[0]?.id ?? "banners");
 

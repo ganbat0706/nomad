@@ -56,8 +56,10 @@ export function GeneralSettings({ permissions }: { permissions: string[] }) {
 
   return (
     <>
-      <div className="panel divide-y divide-line">
-        <div className="flex items-center justify-between gap-2 px-3 py-2.5">
+      {/* Хөвж буй карт биш — бусад жагсаалттай адил ажлын талбайн ирмэгт
+          наалдаж, удирдлагын зурвас ivory, өгөгдөл цагаан байна. */}
+      <section className="-mx-4 -mb-4 flex min-h-0 flex-1 flex-col border-t border-line bg-surface sm:-mx-6">
+        <div className="flex shrink-0 items-center justify-between gap-2 border-b border-line bg-canvas px-4 py-2.5 sm:px-6">
           <p className="text-xs text-muted">
             Each key holds one store setting.
           </p>
@@ -76,6 +78,7 @@ export function GeneralSettings({ permissions }: { permissions: string[] }) {
           ) : null}
         </div>
 
+        <div className="min-h-0 flex-1 divide-y divide-line-soft overflow-auto">
         {loading ? (
           <SettingSkeleton />
         ) : error ? (
@@ -103,7 +106,8 @@ export function GeneralSettings({ permissions }: { permissions: string[] }) {
             />
           ))
         )}
-      </div>
+        </div>
+      </section>
 
       <SettingDialog
         open={dialogOpen}
@@ -129,7 +133,7 @@ function SettingRow({
 }) {
   const kind = settingValueKind(setting.value);
   return (
-    <div className="flex flex-col gap-2 p-4 sm:flex-row sm:items-start sm:justify-between">
+    <div className="flex flex-col gap-2 px-4 py-4 sm:flex-row sm:items-start sm:justify-between sm:px-6">
       <div className="min-w-0 space-y-1">
         <div className="flex flex-wrap items-center gap-2">
           <span className="font-mono text-xs text-ink">{setting.key}</span>
@@ -165,7 +169,7 @@ function SettingSkeleton() {
   return (
     <>
       {Array.from({ length: 4 }).map((_, index) => (
-        <div key={index} className="space-y-2 p-4">
+        <div key={index} className="space-y-2 px-4 py-4 sm:px-6">
           <span className="block h-3 w-40 rounded-full shimmer" />
           <span className="block h-3 w-64 rounded-full shimmer" />
         </div>

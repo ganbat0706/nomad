@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { MessageSquareText } from "lucide-react";
 
 import { DataTable } from "@/components/data-table";
+import { FilterChips } from "@/components/filter-chips";
 import { PageHeader } from "@/components/page-header";
 import { Badge } from "@/components/ui/badge";
 import { apiList, errorMessage } from "@/lib/api";
@@ -89,39 +90,33 @@ export function ReviewView({
         count={count || undefined}
         description="Moderate shopper reviews and decide whether they appear in the store."
         actions={
-          pendingCount > 0 ? (
-            <Badge tone="warning">
-              {formatNumber(pendingCount)} reviews pending
+          loading ? null : pendingCount > 0 ? (
+            <Badge tone="warning" dot>
+              {formatNumber(pendingCount)} pending
             </Badge>
           ) : (
-            <Badge tone="success">No pending reviews</Badge>
+            <Badge tone="success" dot>
+              Nothing pending
+            </Badge>
           )
         }
       />
 
       <DataTable
         filters={
-          <div className="flex flex-wrap gap-1.5" role="group" aria-label="Filter by status">
-            {REVIEW_STATUS_FILTERS.map((item) => {
-              const active = status === item.value;
-              return (
-                <button
-                  key={item.value || "all"}
-                  type="button"
-                  aria-pressed={active}
-                  data-active={active}
-                  onClick={() => {
-                    setStatus(item.value);
-                    setPageNo(1);
-                  }}
-                  className="chip"
-                >
-                  {item.label}
-                  {item.value === "pending" && pendingCount > 0 ? ` (${pendingCount})` : ""}
-                </button>
-              );
-            })}
-          </div>
+          <FilterChips
+            label="Filter by status"
+            value={status}
+            onChange={(next) => {
+              setStatus(next);
+              setPageNo(1);
+            }}
+            options={REVIEW_STATUS_FILTERS.map((item) => ({
+              value: item.value,
+              label: item.label,
+              count: item.value === "pending" && pendingCount > 0 ? pendingCount : undefined,
+            }))}
+          />
         }
         columns={columns}
         rows={rows}
