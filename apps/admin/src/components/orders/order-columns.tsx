@@ -53,7 +53,7 @@ export const orderColumns: AdminColumnDef<Order>[] = [
   }),
   helper.display({
     id: "itemCount",
-    header: "Product",
+    header: "Items",
     cell: ({ row }) => (
       <span className="text-muted">
         {formatNumber(totalQuantity(row.original.items))} pcs

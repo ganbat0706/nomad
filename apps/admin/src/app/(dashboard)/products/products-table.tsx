@@ -128,7 +128,7 @@ export function ProductsTable({
       }),
       columnHelper.display({
         id: "variants",
-        header: "Variant",
+        header: "Variants",
         cell: ({ row }) => (
           <span className="tabular-nums text-ink-soft">
             {formatNumber(variantCounts[row.original.id] ?? 0)}

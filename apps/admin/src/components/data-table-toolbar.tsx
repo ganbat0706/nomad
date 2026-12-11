@@ -43,7 +43,7 @@ export function DataTableToolbar({
   if (!onSearchChange && !filters && !actions) return null;
 
   return (
-    <div className="flex shrink-0 flex-wrap items-center gap-x-3 gap-y-2 border-b border-line px-4 py-2 sm:px-6">
+    <div className="flex shrink-0 flex-wrap items-center gap-x-3 gap-y-2 border-b border-line bg-canvas px-4 py-2.5 sm:px-6">
       {onSearchChange ? (
         <div className="relative w-full sm:w-60">
           <Search

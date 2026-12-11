@@ -2,6 +2,7 @@
 
 import { X } from "lucide-react";
 
+import { FilterChips } from "@/components/filter-chips";
 import { Input } from "@/components/ui/input";
 import {
   ORDER_STATUS_TABS,
@@ -31,24 +32,16 @@ export function OrderListFilters({
 
   return (
     <div className="flex flex-col gap-2 lg:flex-row lg:items-center lg:justify-between">
-      <div className="flex flex-wrap gap-1.5" role="group" aria-label="Filter by status">
-        {ORDER_STATUS_TABS.map((tab) => {
-          const active = tab.value === status;
-          return (
-            <button
-              key={tab.label}
-              type="button"
-              aria-pressed={active}
-              data-active={active}
-              disabled={disabled}
-              onClick={() => onStatusChange(tab.value)}
-              className="chip"
-            >
-              {tab.label}
-            </button>
-          );
-        })}
-      </div>
+      {/* Бүх жагсаалттай нэг хэлбэртэй байхын тулд нийтлэг сегмент хяналт */}
+      <FilterChips
+        label="Filter by status"
+        value={status ?? ""}
+        onChange={(next) => onStatusChange((next || null) as OrderStatus | null)}
+        options={ORDER_STATUS_TABS.map((tab) => ({
+          value: (tab.value ?? "") as string,
+          label: tab.label,
+        }))}
+      />
 
       <div className="flex shrink-0 items-center gap-1.5">
         <span className="shrink-0 text-xs text-muted">Date</span>
@@ -60,7 +53,7 @@ export function OrderListFilters({
           max={dateTo || undefined}
           disabled={disabled}
           onChange={(event) => onDateChange(event.target.value, dateTo)}
-          className="h-8 min-w-0 flex-1 text-xs sm:w-36 sm:flex-none"
+          className="h-8 min-w-0 flex-1 text-xs sm:w-[8.5rem] sm:flex-none"
         />
         <span className="text-xs text-muted-soft" aria-hidden>
           —
@@ -73,7 +66,7 @@ export function OrderListFilters({
           min={dateFrom || undefined}
           disabled={disabled}
           onChange={(event) => onDateChange(dateFrom, event.target.value)}
-          className="h-8 min-w-0 flex-1 text-xs sm:w-36 sm:flex-none"
+          className="h-8 min-w-0 flex-1 text-xs sm:w-[8.5rem] sm:flex-none"
         />
         {hasDate ? (
           <button

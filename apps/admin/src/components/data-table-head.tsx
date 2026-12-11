@@ -48,7 +48,7 @@ export function DataTableHead({
                 sortable ? (active ? (ascending ? "ascending" : "descending") : "none") : undefined
               }
               className={cn(
-                "t-label whitespace-nowrap border-b border-line-strong bg-surface px-4 py-2.5 align-middle",
+                "t-label whitespace-nowrap border-b border-line-strong bg-canvas px-4 py-2.5 align-middle",
                 right ? "text-right" : "text-left",
               )}
             >
