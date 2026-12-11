@@ -32,15 +32,27 @@ function readStorage(): readonly string[] {
   }
 }
 
+/**
+ * Өөр табын бичилтийг барина. Үгүй бол хоёр таб тус тусдаа snapshot барьж,
+ * сүүлийн бичилт нөгөөгийн зүрхэлсэн барааг бүхэлд нь дарна.
+ */
+function onStorage(event: StorageEvent) {
+  if (event.key !== null && event.key !== STORAGE_KEY) return;
+  snapshot = readStorage();
+  listeners.forEach((listener) => listener());
+}
+
 export function subscribe(listener: () => void) {
   // Эхний subscribe бол клиент дээр мөн гэсэн үг — энд л localStorage-г уншина
   if (!loaded) {
     loaded = true;
     snapshot = readStorage();
   }
+  if (listeners.size === 0) window.addEventListener("storage", onStorage);
   listeners.add(listener);
   return () => {
     listeners.delete(listener);
+    if (listeners.size === 0) window.removeEventListener("storage", onStorage);
   };
 }
 

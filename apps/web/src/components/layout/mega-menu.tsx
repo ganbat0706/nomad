@@ -40,7 +40,9 @@ export function MegaMenu({ id, open, group, onNavigate }: MegaMenuProps) {
       {open && group && (
         <motion.nav
           id={id}
-          key={group.id}
+          // Тогтмол key — бүлэг солигдоход хоёр panel зэрэг render хийгдэж
+          // `id` давхардахаас сэргийлнэ (агуулга нь дотроо шинэчлэгдэнэ)
+          key="mega-menu"
           aria-label={`${group.label} menu`}
           className="absolute inset-x-0 top-full hidden border-b-[6px] border-red bg-ivory text-ink lg:block"
           initial={{ opacity: 0, y: -6 }}

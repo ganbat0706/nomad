@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import useEmblaCarousel from "embla-carousel-react";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
 import { ButtonLink } from "@/components/ui/button";
 import { cn } from "@/lib/cn";
@@ -40,6 +40,10 @@ const AUTOPLAY_MS = 6000;
 export function HeroSlider() {
   const [emblaRef, embla] = useEmblaCarousel({ loop: true });
   const [selected, setSelected] = useState(0);
+  // WCAG 2.2.2: 5 сек-ээс урт автомат хөдөлгөөнийг зогсоох арга байх ёстой.
+  // Hover/focus үед түр зогсоно, товчоор бүрмөсөн зогсооно.
+  const [paused, setPaused] = useState(false);
+  const [stopped, setStopped] = useState(false);
 
   useEffect(() => {
     if (!embla) return;
@@ -53,11 +57,11 @@ export function HeroSlider() {
 
   // Хөдөлгөөн багасгах тохиргоотой хэрэглэгчид слайд өөрөө солигдохгүй
   useEffect(() => {
-    if (!embla) return;
+    if (!embla || paused || stopped) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const timer = window.setInterval(() => embla.scrollNext(), AUTOPLAY_MS);
     return () => window.clearInterval(timer);
-  }, [embla]);
+  }, [embla, paused, stopped]);
 
   const scrollTo = useCallback((index: number) => embla?.scrollTo(index), [embla]);
 
@@ -66,6 +70,12 @@ export function HeroSlider() {
       className="relative bg-charcoal text-ivory"
       aria-roledescription="carousel"
       aria-label="Featured campaigns"
+      onPointerEnter={() => setPaused(true)}
+      onPointerLeave={() => setPaused(false)}
+      onFocusCapture={() => setPaused(true)}
+      onBlurCapture={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) setPaused(false);
+      }}
     >
       <div ref={emblaRef} className="overflow-hidden">
         <div className="flex">
@@ -136,6 +146,16 @@ export function HeroSlider() {
         </span>
         <SliderButton label="Next slide" onClick={() => embla?.scrollNext()}>
           <ChevronRight className="h-[18px] w-[18px]" strokeWidth={2} aria-hidden="true" />
+        </SliderButton>
+        <SliderButton
+          label={stopped ? "Start slideshow" : "Stop slideshow"}
+          onClick={() => setStopped((current) => !current)}
+        >
+          {stopped ? (
+            <Play className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
+          ) : (
+            <Pause className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
+          )}
         </SliderButton>
       </div>
     </section>

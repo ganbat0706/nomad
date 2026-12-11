@@ -28,12 +28,13 @@ export function BrandLoader() {
       // Storage боломжгүй бол loader-ыг огт үзүүлэхгүй — дахин давтагдах эрсдэлтэй
       return;
     }
-    // Дараагийн frame дээр асаана — effect дотор шууд setState хийхгүй
-    const frame = window.requestAnimationFrame(() => setVisible(true));
-    const timer = window.setTimeout(() => setVisible(false), TOTAL_MS);
+    // Хоёулаа setTimeout — rAF нь нуугдсан табад зогсдог тул асаах/унтраах
+    // хоёр нь салж, хэрэглэгч табаа нээхэд splash хожуу гарах эрсдэлтэй.
+    const show = window.setTimeout(() => setVisible(true), 0);
+    const hide = window.setTimeout(() => setVisible(false), TOTAL_MS);
     return () => {
-      window.cancelAnimationFrame(frame);
-      window.clearTimeout(timer);
+      window.clearTimeout(show);
+      window.clearTimeout(hide);
     };
   }, []);
 

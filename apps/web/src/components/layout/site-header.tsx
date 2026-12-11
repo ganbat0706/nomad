@@ -99,8 +99,11 @@ export function SiteHeader() {
                       key={group.id}
                       type="button"
                       aria-expanded={megaOpen && activeId === group.id}
-                      aria-controls="mega-menu"
+                      aria-controls={megaOpen ? "mega-menu" : undefined}
                       onMouseEnter={(event) => openGroup(group.id, event.currentTarget)}
+                      // Клавиатураар дамжихад цэс нь фокустай товчоо дагана —
+                      // эс бөгөөс өмнөх бүлгийн цэс нээлттэй хэвээр үлдэнэ
+                      onFocus={(event) => openGroup(group.id, event.currentTarget)}
                       // Клавиатур (detail=0): дахин дарахад хаана. Хулгана: hover аль хэдийн нээсэн
                       onClick={(event) =>
                         event.detail === 0 && megaOpen && activeId === group.id
