@@ -1,20 +1,23 @@
 /**
  * Brand settings. To change a name or value, edit this single file.
  * Ready to be pulled from the backend API later — the shape matches the settings table.
+ *
+ * `[TBD]` = brandbook-ийн "нөхөх шаардлагатай" жагсаалт. Зохиосон утга бичихгүй.
  */
 export const site = {
-  name: "NOMAD",
-  fullName: "NOMAD PROJECT",
-  tagline: "From Ulaanbaatar to the world",
+  name: "REDLINE",
+  fullName: "REDLINE",
+  tagline: "Cross the line.",
   description:
-    "NOMAD PROJECT — a streetwear brand founded in Ulaanbaatar in 2024. We bring the nomadic spirit into modern form.",
-  email: "sain@nomadproject.mn",
-  phone: "+976 7000 1234",
-  address: "Sukhbaatar District, 1st Khoroo, Ikh Toiruu 15, Ulaanbaatar",
+    "REDLINE — streetwear made to keep you free, comfortable and in style every day.",
+  email: "[TBD]",
+  phone: "[TBD]",
+  address: "[TBD]",
   social: {
     instagram: "https://instagram.com",
     facebook: "https://facebook.com",
     tiktok: "https://tiktok.com",
+    youtube: "https://youtube.com",
   },
   freeShippingAbove: 250_000,
   currency: "MNT",

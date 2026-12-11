@@ -20,7 +20,7 @@ import { site } from "@/lib/site";
  * талын API (`useCart`) өөрчлөгдөхгүй.
  */
 
-const STORAGE_KEY = "nomad.cart.v1";
+const STORAGE_KEY = "redline.cart.v1";
 
 interface CartState {
   lines: CartLine[];

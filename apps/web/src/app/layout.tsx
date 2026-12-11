@@ -22,7 +22,7 @@ const montserrat = Montserrat({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://nomadproject.mn"),
+  metadataBase: new URL("https://redline.mn"),
   title: {
     default: `${site.fullName} — ${site.tagline}`,
     template: `%s | ${site.name}`,

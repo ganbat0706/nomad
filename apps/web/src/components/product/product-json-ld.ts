@@ -2,7 +2,7 @@ import type { Product } from "@/lib/types";
 import { site } from "@/lib/site";
 
 /** `app/layout.tsx` дахь metadataBase-тэй ижил — JSON-LD-д бүтэн URL шаардлагатай */
-const BASE_URL = "https://nomadproject.mn";
+const BASE_URL = "https://redline.mn";
 
 /**
  * schema.org Product бүтэц — Google-д үнэ, үлдэгдэл, үнэлгээ харуулахад.
