@@ -65,7 +65,7 @@ export function Hero() {
               <ButtonLink
                 href="/collections"
                 size="lg"
-                variant="secondary"
+                variant="outline"
                 className="border-ivory/40 px-2 text-center text-[11px] leading-tight text-ivory hover:border-ivory hover:bg-ivory hover:text-ink sm:px-8 sm:text-xs"
               >
                 All Collections

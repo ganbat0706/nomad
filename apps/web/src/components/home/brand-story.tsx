@@ -40,7 +40,7 @@ export function BrandStory() {
           ))}
         </dl>
 
-        <ButtonLink href="/about" variant="secondary" className="mt-10 w-fit">
+        <ButtonLink href="/about" variant="outline" className="mt-10 w-fit">
           Our story
         </ButtonLink>
       </div>

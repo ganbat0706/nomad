@@ -41,7 +41,7 @@ export function CouponField() {
           placeholder="NOMAD10"
           className="h-11 min-w-0 flex-1 border border-line-strong bg-ivory px-3 text-sm uppercase tracking-wider placeholder:normal-case placeholder:tracking-normal placeholder:text-muted/60 focus:border-ink focus:outline-none"
         />
-        <Button type="submit" variant="secondary" size="md" className="h-11 shrink-0 border-l-0 px-4">
+        <Button type="submit" variant="outline" size="md" className="h-11 shrink-0 border-l-0 px-4">
           Apply
         </Button>
       </div>

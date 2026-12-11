@@ -56,7 +56,7 @@ export function ContactForm() {
           Thanks. We reply by email within 24 hours on business days. If it&apos;s urgent,
           give us a call.
         </p>
-        <Button variant="secondary" size="sm" className="mt-6" onClick={() => setSent(false)}>
+        <Button variant="outline" size="sm" className="mt-6" onClick={() => setSent(false)}>
           Send another message
         </Button>
       </div>

@@ -1,9 +1,9 @@
 import { cn } from "@/lib/cn";
 
-/** Барааны зураг дээрх жижиг шошго — "ШИНЭ", "-20%", "ДУУССАН" */
+/** Барааны зураг дээрх жижиг шошго — "NEW", "-20%", "SOLD OUT" */
 export function Badge({
   children,
-  tone = "ink",
+  tone = "red",
   className,
 }: {
   children: React.ReactNode;
@@ -12,13 +12,13 @@ export function Badge({
 }) {
   const tones = {
     ink: "bg-ink text-ivory",
-    red: "bg-red text-white",
-    muted: "bg-ivory/90 text-ink backdrop-blur-sm",
+    red: "bg-red text-ivory",
+    muted: "bg-ivory text-ink",
   };
   return (
     <span
       className={cn(
-        "eyebrow inline-flex items-center px-2 py-1 leading-none",
+        "inline-flex items-center rounded-full px-2.5 py-1 text-[11px] font-bold uppercase leading-none tracking-[0.06em]",
         tones[tone],
         className,
       )}

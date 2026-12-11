@@ -25,7 +25,7 @@ export function CtaBand({ title, text, primary, secondary }: CtaBandProps) {
           {secondary ? (
             <ButtonLink
               href={secondary.href}
-              variant="secondary"
+              variant="outline"
               className="border-ivory/40 text-ivory hover:border-ivory hover:bg-ivory hover:text-ink"
             >
               {secondary.label}

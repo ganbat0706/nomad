@@ -2,24 +2,28 @@ import Link from "next/link";
 import type { ComponentProps, ReactNode } from "react";
 import { cn } from "@/lib/cn";
 
-type Variant = "primary" | "secondary" | "ghost" | "red";
+type Variant = "dark" | "light" | "outline" | "ghost";
 type Size = "sm" | "md" | "lg";
 
 const base =
-  "inline-flex items-center justify-center gap-2 font-medium uppercase tracking-[0.1em] " +
-  "transition-all duration-300 ease-[var(--ease-out-soft)] disabled:pointer-events-none disabled:opacity-40";
+  "inline-flex items-center justify-center gap-2 rounded-full font-semibold " +
+  "transition-colors duration-200 ease-[var(--ease-out-soft)] " +
+  "disabled:pointer-events-none disabled:opacity-40";
 
 const variants: Record<Variant, string> = {
-  primary: "bg-ink text-ivory hover:bg-charcoal",
-  secondary: "border border-ink text-ink hover:bg-ink hover:text-ivory",
-  ghost: "text-ink hover:text-muted",
-  red: "bg-red text-white hover:brightness-110",
+  // Brandbook: хар товч ivory тексттэй, hover дээр брэндийн улаан болно
+  dark: "border border-ink bg-ink text-ivory hover:border-red hover:bg-red",
+  // Хар дэвсгэр дээр ашиглана
+  light: "border border-ivory bg-ivory text-ink hover:border-blush hover:bg-blush",
+  outline: "border border-ink text-ink hover:bg-ink hover:text-ivory",
+  ghost: "text-ink hover:text-red",
 };
 
+/** Brandbook: товч хамгийн багадаа 44px өндөр (h-11) */
 const sizes: Record<Size, string> = {
-  sm: "h-9 px-4 text-[11px]",
-  md: "h-12 px-6 text-xs",
-  lg: "h-14 px-8 text-xs",
+  sm: "h-11 px-5 text-sm",
+  md: "h-12 px-6 text-[15px]",
+  lg: "h-14 px-8 text-[15px]",
 };
 
 interface SharedProps {
@@ -30,7 +34,7 @@ interface SharedProps {
 }
 
 export function Button({
-  variant = "primary",
+  variant = "dark",
   size = "md",
   className,
   children,
@@ -44,7 +48,7 @@ export function Button({
 }
 
 export function ButtonLink({
-  variant = "primary",
+  variant = "dark",
   size = "md",
   className,
   children,

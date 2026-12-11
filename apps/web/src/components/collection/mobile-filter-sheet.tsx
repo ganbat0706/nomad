@@ -136,7 +136,7 @@ export function MobileFilterSheet({
                 {hasActiveFilters(filters) && (
                   <Button
                     type="button"
-                    variant="secondary"
+                    variant="outline"
                     onClick={() => navigate(clearFilters(filters))}
                     className="shrink-0"
                   >

@@ -20,7 +20,7 @@ export function EmptyState({
       </span>
       <p className="mt-6 font-display text-xl font-medium tracking-tight text-balance md:text-2xl">{title}</p>
       <p className="mt-3 max-w-md text-sm leading-relaxed text-muted">{description}</p>
-      <ButtonLink href={actionHref} variant="secondary" className="mt-8">
+      <ButtonLink href={actionHref} variant="outline" className="mt-8">
         {actionLabel}
       </ButtonLink>
     </div>

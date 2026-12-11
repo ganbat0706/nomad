@@ -62,7 +62,7 @@ export default function CheckoutSuccessPage() {
         </ol>
 
         <div className="mt-14 flex flex-col items-center justify-center gap-3 sm:flex-row">
-          <ButtonLink href="/tracking" variant="secondary" size="lg" className="w-full sm:w-auto">
+          <ButtonLink href="/tracking" variant="outline" size="lg" className="w-full sm:w-auto">
             Track order
           </ButtonLink>
           <ButtonLink href="/collections" size="lg" className="w-full sm:w-auto">
