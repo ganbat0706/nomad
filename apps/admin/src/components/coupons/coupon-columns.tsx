@@ -18,7 +18,11 @@ import { couponTypeLabel, type Coupon } from "./types";
 
 export function CouponStateBadge({ coupon }: { coupon: Coupon }) {
   const meta = COUPON_STATE_META[couponState(coupon)];
-  return <Badge tone={meta.tone}>{meta.label}</Badge>;
+  return (
+    <Badge tone={meta.tone} dot>
+      {meta.label}
+    </Badge>
+  );
 }
 
 export function couponColumns({

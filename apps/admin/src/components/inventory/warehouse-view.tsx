@@ -116,7 +116,9 @@ export function WarehouseView({
         header: "Default",
         cell: ({ row }) =>
           row.original.isDefault ? (
-            <Badge tone="success">Default</Badge>
+            <Badge tone="success" dot>
+                Default
+              </Badge>
           ) : (
             <span className="text-muted">—</span>
           ),

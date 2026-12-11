@@ -34,14 +34,18 @@ var demoCustomers = []struct {
 
 func seedCustomers(tx *gorm.DB) ([]models.CoreCustomer, error) {
 	created := make([]models.CoreCustomer, 0, len(demoCustomers))
+	now := time.Now()
 
-	for _, row := range demoCustomers {
+	for index, row := range demoCustomers {
 		var customer models.CoreCustomer
 		if err := tx.Where(models.CoreCustomer{Email: row.email}).
 			Assign(models.CoreCustomer{
 				Name:   row.name,
 				Phone:  row.phone,
 				Locale: localeEn,
+				// Бүгд нэг хормынх бол "Registered" багана утгагүй болно —
+				// сүүлийн жилд тараана.
+				CreatedAt: now.AddDate(0, 0, -(index*365/len(demoCustomers) + 3)),
 			}).FirstOrCreate(&customer).Error; err != nil {
 			return nil, fmt.Errorf("харилцагч %s: %w", row.email, err)
 		}

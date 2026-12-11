@@ -6,6 +6,7 @@ import { Users } from "lucide-react";
 
 import { customerColumns } from "@/components/customers/customer-columns";
 import { DataTable } from "@/components/data-table";
+import { FilterChips } from "@/components/filter-chips";
 import { Select } from "@/components/ui/select";
 import type { Sort } from "@/lib/types";
 import {
@@ -73,26 +74,17 @@ export function CustomerList({
               ))}
             </Select>
           </label>
-          <label className="flex items-center gap-1.5 text-xs text-muted">
-            <span className="hidden sm:inline">Status</span>
-            <Select
-              id="customer-status"
-              aria-label="Filter by status"
-              className="h-8 w-32 text-xs"
-              value={query.status}
-              disabled={pending}
-              onChange={(event) =>
-                apply({
-                  status: event.target.value as CustomerStatusFilter,
-                  pageNo: 1,
-                })
-              }
-            >
-              <option value="all">All</option>
-              <option value="active">Active</option>
-              <option value="disabled">Disabled</option>
-            </Select>
-          </label>
+          {/* Бусад жагсаалттай нэг хэлбэртэй байхын тулд dropdown биш сегмент хяналт */}
+          <FilterChips
+            label="Filter by status"
+            value={query.status}
+            onChange={(status) => apply({ status, pageNo: 1 })}
+            options={[
+              { value: "all" as CustomerStatusFilter, label: "All" },
+              { value: "active" as CustomerStatusFilter, label: "Active" },
+              { value: "disabled" as CustomerStatusFilter, label: "Disabled" },
+            ]}
+          />
         </>
       }
       columns={customerColumns}

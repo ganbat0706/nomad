@@ -39,7 +39,7 @@ export const customerColumns: AdminColumnDef<Customer>[] = [
   }),
   helper.display({
     id: "addressCount",
-    header: "Address",
+    header: "Addresses",
     cell: ({ row }) => (
       <span className="text-muted">{row.original.addresses?.length ?? 0}</span>
     ),
@@ -57,7 +57,7 @@ export const customerColumns: AdminColumnDef<Customer>[] = [
     id: "isDisabled",
     header: "Status",
     cell: ({ row }) => (
-      <Badge tone={row.original.isDisabled ? "neutral" : "success"}>
+      <Badge tone={row.original.isDisabled ? "neutral" : "success"} dot>
         {customerStatusLabel(row.original.isDisabled)}
       </Badge>
     ),

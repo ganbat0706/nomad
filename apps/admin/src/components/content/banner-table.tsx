@@ -253,8 +253,16 @@ function RowPeriod({ banner }: { banner: Banner }) {
           ? `${formatDate(banner.startsAt)} — ${formatDate(banner.endsAt)}`
           : "No end date"}
       </p>
-      {expired ? <Badge tone="danger">Expired</Badge> : null}
-      {!expired && pending ? <Badge tone="warning">Pending</Badge> : null}
+      {expired ? (
+        <Badge tone="danger" dot>
+          Expired
+        </Badge>
+      ) : null}
+      {!expired && pending ? (
+        <Badge tone="warning" dot>
+          Pending
+        </Badge>
+      ) : null}
     </div>
   );
 }
