@@ -116,33 +116,28 @@ export function DataTable<TData extends RowData>({
   }
 
   return (
-    // Эцэг нь `flex min-h-0 flex-1 flex-col` бол хүснэгт үлдсэн өндрийг дүүргэнэ;
-    // эс бөгөөс агуулгынхаа хэрээр л өндөрсөнө.
-    <div className="panel flex min-h-0 flex-1 flex-col overflow-hidden">
-      {filters ? (
-        <div
-          className={cn(
-            "px-3 pt-3",
-            // Доор нь хайлтын мөр байвал зураас шаардлагагүй — нэг толгой блок.
-            hasToolbar ? "pb-0" : "border-b border-line pb-3",
-          )}
-        >
+    // Хүснэгт нь хөвж буй карт биш, хуудасны нэг хэсэг: шүүлтүүр/хайлт нь
+    // дэвсгэр дээр чөлөөтэй суугаад, мөрүүд нь ажлын талбайн ирмэг хүртэл
+    // сунасан цагаан зурвас дотор байна. Эцэг нь `flex min-h-0 flex-1 flex-col`
+    // бол үлдсэн өндрийг яг дүүргэнэ.
+    <div className="flex min-h-0 flex-1 flex-col">
+      {filters || hasToolbar ? (
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-2 pb-3">
           {filters}
+          <DataTableToolbar
+            search={search}
+            onSearchChange={onSearchChange}
+            searchPlaceholder={searchPlaceholder}
+          >
+            {toolbarActions}
+          </DataTableToolbar>
         </div>
       ) : null}
-
-      <DataTableToolbar
-        search={search}
-        onSearchChange={onSearchChange}
-        searchPlaceholder={searchPlaceholder}
-      >
-        {toolbarActions}
-      </DataTableToolbar>
 
       {/* Мөр байхгүй үед хүснэгт зурахгүй — эс бөгөөс утсан дээр хоосон
           төлөв хэвтээ гүйлгээний цаана үлддэг. */}
       {showStates ? (
-        <div className="flex min-h-0 flex-1 items-center justify-center border-b border-line last:border-0">
+        <div className="-mx-4 flex min-h-0 flex-1 items-center justify-center border-y border-line bg-surface sm:-mx-6">
           {error ? (
             <TableError message={error} onRetry={onRetry} />
           ) : (
@@ -155,7 +150,19 @@ export function DataTable<TData extends RowData>({
           )}
         </div>
       ) : (
-        <div className="min-h-0 flex-1 overflow-auto">
+        <div
+          className={cn(
+            // Ажлын талбайн хажуугийн зайг таслаж бүтэн өргөнөөр сунана —
+            // ингэснээр хүснэгт хөвж буй цонх биш, хуудасны хэсэг болж харагдана.
+            "-mx-4 min-h-0 flex-1 overflow-auto border-y border-line bg-surface sm:-mx-6",
+            // Эхний/сүүлийн баганыг хуудасны ирмэгийн зайтай тэгшилнэ
+            "[&_td:first-child]:pl-4 [&_th:first-child]:pl-4 sm:[&_td:first-child]:pl-6 sm:[&_th:first-child]:pl-6",
+            "[&_td:last-child]:pr-4 [&_th:last-child]:pr-4 sm:[&_td:last-child]:pr-6 sm:[&_th:last-child]:pr-6",
+            // Эхний багана нь мөрийн таних тэмдэг — илүү тод
+            "[&_tbody_td:first-child]:font-medium [&_tbody_td:first-child]:text-ink",
+            "table-scroll",
+          )}
+        >
           <table className="w-full border-collapse">
             {table.getHeaderGroups().map((group) => (
               <DataTableHead
@@ -206,6 +213,7 @@ export function DataTable<TData extends RowData>({
         </div>
       )}
 
+      {/* Хуудаслалт мөн дэвсгэр дээр — цагаан зурвасын гадна */}
       <DataTablePagination
         pageNo={pageNo}
         pageSize={pageSize}

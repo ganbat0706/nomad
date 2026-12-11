@@ -36,7 +36,7 @@ export function DataTablePagination({
   const to = Math.min(current * pageSize, count);
 
   return (
-    <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-line px-4 py-2.5">
+    <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 pt-3">
       <p className="t-meta tabular-nums">
         {count === 0 ? (
           "No rows"

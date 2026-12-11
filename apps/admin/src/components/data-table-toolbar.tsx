@@ -40,7 +40,7 @@ export function DataTableToolbar({
   if (!onSearchChange && !children) return null;
 
   return (
-    <div className="flex flex-wrap items-center gap-2 border-b border-line px-3 py-3">
+    <div className="flex min-w-0 flex-1 flex-wrap items-center gap-2">
       {onSearchChange ? (
         <div className="relative min-w-0 flex-1 sm:max-w-xs">
           <Search

@@ -41,7 +41,7 @@ export function DataTableHead({
               key={header.id}
               scope="col"
               className={cn(
-                "whitespace-nowrap border-b border-line bg-surface px-4 py-2.5 align-middle",
+                "whitespace-nowrap border-b border-line bg-canvas/70 px-4 py-2.5 align-middle backdrop-blur-sm",
                 rightAligned.has(header.columnId) ? "text-right" : "text-left",
               )}
             >
