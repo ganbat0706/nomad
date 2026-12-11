@@ -6,6 +6,7 @@ import { cn } from "@/lib/cn";
 /**
  * Хоосон төлөв — жагсаалт хоосон байхад хоосон дэлгэц үлдээхгүй.
  * Гунигтай биш: юу хийхийг зөвлөж, боломжтой бол товч санал болгоно.
+ * Дүрсний хайрцаг 8px радиустай — админд дугуй (pill) хэлбэр хэрэглэхгүй.
  */
 export function EmptyState({
   title = "Nothing found",
@@ -23,21 +24,19 @@ export function EmptyState({
   return (
     <div
       className={cn(
-        "flex flex-col items-center justify-center gap-3 px-6 py-14 text-center",
+        "flex flex-col items-center justify-center gap-3 px-6 py-16 text-center",
         className,
       )}
     >
       <span
         aria-hidden
-        className="flex size-10 items-center justify-center rounded-full border border-line bg-canvas text-muted-soft"
+        className="flex size-10 items-center justify-center rounded-[var(--radius-panel)] border border-line bg-canvas text-muted"
       >
-        <Icon className="size-4" />
+        <Icon className="size-[18px]" />
       </span>
       <div className="max-w-sm space-y-1">
         <p className="t-section text-ink">{title}</p>
-        {description ? (
-          <p className="leading-relaxed text-muted">{description}</p>
-        ) : null}
+        {description ? <p className="text-muted">{description}</p> : null}
       </div>
       {action ? <div className="pt-1">{action}</div> : null}
     </div>

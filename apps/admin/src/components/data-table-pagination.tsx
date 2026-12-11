@@ -10,7 +10,12 @@ import { formatNumber } from "@/lib/format";
 
 const PAGE_SIZES = [20, 50, 100];
 
-/** Серверийн талын хуудаслалт — `count` нь backend-ийн нийт мөрийн тоо. */
+/**
+ * Хуудаслалт — цагаан хуудасны доод зурвас, мөрүүд доогуур нь гүйнэ.
+ * Зүүнд «хаана байна» (муж/нийт), баруунд «яаж өөрчлөх» (мөрийн тоо, нягт,
+ * хуудас) — уншихаас өөрчлөх рүү нэг чиглэлд.
+ * `count` нь backend-ийн нийт мөрийн тоо.
+ */
 export function DataTablePagination({
   pageNo,
   pageSize,
@@ -19,7 +24,7 @@ export function DataTablePagination({
   onPageSizeChange,
   density,
   onDensityChange,
-  disabled,
+  loading,
 }: {
   pageNo: number;
   pageSize: number;
@@ -28,7 +33,7 @@ export function DataTablePagination({
   onPageSizeChange?: (pageSize: number) => void;
   density?: Density;
   onDensityChange?: (density: Density) => void;
-  disabled?: boolean;
+  loading?: boolean;
 }) {
   const pageCount = pageSize > 0 ? Math.max(1, Math.ceil(count / pageSize)) : 1;
   const current = Math.min(pageNo, pageCount);
@@ -36,10 +41,10 @@ export function DataTablePagination({
   const to = Math.min(current * pageSize, count);
 
   return (
-    <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 pt-3">
+    <div className="flex shrink-0 flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-line px-4 py-1.5 sm:px-6">
       <p className="t-meta tabular-nums">
         {count === 0 ? (
-          "No rows"
+          loading ? "Loading rows" : "No rows"
         ) : (
           <>
             <span className="font-medium text-ink-soft">
@@ -50,7 +55,7 @@ export function DataTablePagination({
         )}
       </p>
 
-      <div className="flex items-center gap-2">
+      <div className="flex items-center gap-3">
         {onPageSizeChange ? (
           <label className="hidden items-center gap-1.5 t-meta sm:flex">
             <span>Rows</span>
@@ -58,7 +63,7 @@ export function DataTablePagination({
               className="h-8 w-[4.5rem] pl-2.5 pr-7 text-xs"
               value={pageSize}
               onChange={(event) => onPageSizeChange(Number(event.target.value))}
-              disabled={disabled}
+              disabled={loading}
               aria-label="Rows per page"
             >
               {PAGE_SIZES.map((size) => (
@@ -74,27 +79,27 @@ export function DataTablePagination({
           <DensityToggle density={density} onChange={onDensityChange} />
         ) : null}
 
-        <span className="px-1 t-meta tabular-nums">
-          {current} / {pageCount}
-        </span>
-
         <div className="flex items-center gap-1">
           <Button
             variant="secondary"
             size="icon"
             type="button"
             aria-label="Previous page"
-            disabled={disabled || current <= 1}
+            disabled={loading || current <= 1}
             onClick={() => onPageChange(current - 1)}
           >
             <ChevronLeft className="size-4" aria-hidden />
           </Button>
+          {/* Тогтмол өргөн: 9 → 10 хуудас руу шилжихэд товчнууд хөдлөхгүй */}
+          <span className="min-w-[5.5rem] text-center t-meta tabular-nums">
+            Page <span className="font-medium text-ink-soft">{current}</span> of {pageCount}
+          </span>
           <Button
             variant="secondary"
             size="icon"
             type="button"
             aria-label="Next page"
-            disabled={disabled || current >= pageCount}
+            disabled={loading || current >= pageCount}
             onClick={() => onPageChange(current + 1)}
           >
             <ChevronRight className="size-4" aria-hidden />

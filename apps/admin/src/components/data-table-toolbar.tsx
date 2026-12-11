@@ -6,20 +6,23 @@ import { Search } from "lucide-react";
 import { Input } from "@/components/ui/input";
 
 /**
- * Хүснэгтийн дээд мөр — хайлт (сервер талд шүүгдэнэ) ба нэмэлт үйлдлүүд.
- * Зүүнд хайлт, баруунд үйлдэл гэсэн нэг дараалал бүх хуудсанд. Хоёул
- * байхгүй бол мөр огт зурагдахгүй — хоосон зурвас үлдээхгүй.
+ * Хүснэгтийн дээд зурвас — цагаан хуудасны эхний мөр, дэвсгэр дээр хөвдөггүй.
+ * Нэг дараалал бүх хуудсанд: ол (хайлт) → нарийсга (шүүлтүүр) → үйлд (товч).
+ * Ингэснээр ажилтан хуудас солиход хайлтыг нэг л газраас хайна.
+ * Гурвуулаа байхгүй бол зурвас огт зурагдахгүй.
  */
 export function DataTableToolbar({
   search,
   onSearchChange,
   searchPlaceholder = "Search...",
-  children,
+  filters,
+  actions,
 }: {
   search?: string;
   onSearchChange?: (value: string) => void;
   searchPlaceholder?: string;
-  children?: ReactNode;
+  filters?: ReactNode;
+  actions?: ReactNode;
 }) {
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -37,14 +40,14 @@ export function DataTableToolbar({
     timerRef.current = setTimeout(() => onSearchChange(value), 400);
   }
 
-  if (!onSearchChange && !children) return null;
+  if (!onSearchChange && !filters && !actions) return null;
 
   return (
-    <div className="flex min-w-0 flex-1 flex-wrap items-center gap-2">
+    <div className="flex shrink-0 flex-wrap items-center gap-x-3 gap-y-2 border-b border-line px-4 py-2 sm:px-6">
       {onSearchChange ? (
-        <div className="relative min-w-0 flex-1 sm:max-w-xs">
+        <div className="relative w-full sm:w-60">
           <Search
-            className="pointer-events-none absolute left-2.5 top-1/2 size-4 -translate-y-1/2 text-muted"
+            className="pointer-events-none absolute left-2.5 top-1/2 size-3.5 -translate-y-1/2 text-muted-soft"
             aria-hidden
           />
           <Input
@@ -56,12 +59,15 @@ export function DataTableToolbar({
             className="h-8 pl-8 text-[13px]"
           />
         </div>
-      ) : (
-        <span className="flex-1" />
-      )}
+      ) : null}
 
-      {children ? (
-        <div className="ml-auto flex shrink-0 items-center gap-2">{children}</div>
+      {filters ? (
+        // basis: утсан дээр шүүлтүүр шинэ мөрөнд бүтэн өргөнөөр орно
+        <div className="min-w-0 flex-1 basis-56">{filters}</div>
+      ) : null}
+
+      {actions ? (
+        <div className="ml-auto flex shrink-0 items-center gap-2">{actions}</div>
       ) : null}
     </div>
   );

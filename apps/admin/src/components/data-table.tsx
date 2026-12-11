@@ -4,14 +4,16 @@ import type { ReactNode } from "react";
 import { useTable, type RowData } from "@tanstack/react-table";
 import type { LucideIcon } from "lucide-react";
 
+import { DataTableBody } from "@/components/data-table-body";
+import { DataTableHead } from "@/components/data-table-head";
+import { DataTablePagination } from "@/components/data-table-pagination";
 import {
   DENSITY_CELL,
+  LoadingBar,
   SkeletonRows,
   TableError,
   type Density,
 } from "@/components/data-table-states";
-import { DataTableHead } from "@/components/data-table-head";
-import { DataTablePagination } from "@/components/data-table-pagination";
 import { DataTableToolbar } from "@/components/data-table-toolbar";
 import { EmptyState } from "@/components/empty-state";
 import { cn } from "@/lib/cn";
@@ -39,7 +41,7 @@ export type DataTableProps<TData extends RowData> = {
   searchPlaceholder?: string;
   /** Хэрэгслийн мөрний баруун талд суух товч (жишээ нь «... нэмэх»). */
   toolbarActions?: ReactNode;
-  /** Хүснэгтийн дээд талд, нэг картын дотор суух шүүлтүүрийн мөр. */
+  /** Хэрэгслийн мөрөнд хайлтын хажууд суух шүүлтүүр (чип, огноо г.м.). */
   filters?: ReactNode;
   /** Баруун тийш тэгшлэх багануудын id (тоо, үнэ, тоо ширхэг). */
   numericFields?: string[];
@@ -57,8 +59,14 @@ export type DataTableProps<TData extends RowData> = {
 
 /**
  * Жагсаалтын нийтлэг хүснэгт. Шүүлт, эрэмбэ, хуудаслалтыг бүгдийг backend
- * хийдэг тул энд зөвхөн core row model ашиглана. Ачаалж буй / хоосон /
- * алдаатай гурван төлөвийг үргэлж харуулна.
+ * хийдэг тул энд зөвхөн core row model ашиглана.
+ *
+ * Хэлбэр: хөвөх карт биш, ажлын талбайн доод хэсгийг бүхэлд нь эзлэх
+ * нэг цагаан «хуудас» — хажуу болон доод ирмэг хүртэл сунана, зөвхөн дээд
+ * талдаа нэг зураастай. Хэрэгслийн мөр нь хуудасны эхний зурвас, хуудаслалт
+ * нь сүүлийн зурвас, дунд нь мөрүүд гүйнэ (толгой наалдмал). Ингэснээр
+ * шүүлтүүр, мөр, хуудаслалт гурав нэг багаж болж уншигдана.
+ * Эцэг `flex min-h-0 flex-1 flex-col` бол үлдсэн өндрийг яг дүүргэнэ.
  */
 export function DataTable<TData extends RowData>({
   columns,
@@ -102,11 +110,15 @@ export function DataTable<TData extends RowData>({
   );
 
   const columnCount = table.getAllFlatColumns().length || 1;
-  const hasToolbar = Boolean(onSearchChange || toolbarActions);
-  // Ачаалж байх үед skeleton мөрүүд хүснэгтийн бүтцийг барина.
-  const showStates = !loading && (Boolean(error) || rows.length === 0);
+  const hasRows = rows.length > 0;
+  // Алдаа гарсан бол хуучин мөрүүдийг харуулахгүй — тэдгээр нь хуучирсан.
+  const showError = !loading && Boolean(error);
+  const showEmpty = !loading && !error && !hasRows;
+  // Skeleton зөвхөн анхны ачаалалтад; дараа нь мөрүүд бүдгэрч байрандаа үлдэнэ.
+  const initialLoading = loading && !hasRows;
+  const refreshing = loading && hasRows;
   const cellPad = DENSITY_CELL[density];
-  // Qtyн багана болон үйлдлийн багана үргэлж баруун талдаа тэгшилнэ.
+  // Тоон багана болон үйлдлийн багана үргэлж баруун талдаа тэгшилнэ.
   const rightAligned = new Set([...numericFields, "actions"]);
 
   function toggleSort(columnId: string) {
@@ -116,54 +128,34 @@ export function DataTable<TData extends RowData>({
   }
 
   return (
-    // Хүснэгт нь хөвж буй карт биш, хуудасны нэг хэсэг: шүүлтүүр/хайлт нь
-    // дэвсгэр дээр чөлөөтэй суугаад, мөрүүд нь ажлын талбайн ирмэг хүртэл
-    // сунасан цагаан зурвас дотор байна. Эцэг нь `flex min-h-0 flex-1 flex-col`
-    // бол үлдсэн өндрийг яг дүүргэнэ.
-    <div className="flex min-h-0 flex-1 flex-col">
-      {filters || hasToolbar ? (
-        <div className="flex flex-wrap items-center gap-x-3 gap-y-2 pb-3">
-          {filters}
-          <DataTableToolbar
-            search={search}
-            onSearchChange={onSearchChange}
-            searchPlaceholder={searchPlaceholder}
-          >
-            {toolbarActions}
-          </DataTableToolbar>
-        </div>
-      ) : null}
+    <section
+      aria-busy={loading || undefined}
+      className={cn(
+        // Эцгийн px/pb зайг сөрөг margin-аар идэж, хуудас гурван ирмэгт наалдана
+        "-mx-4 -mb-4 flex min-h-0 flex-1 flex-col border-t border-line bg-surface sm:-mx-6",
+      )}
+    >
+      <DataTableToolbar
+        search={search}
+        onSearchChange={onSearchChange}
+        searchPlaceholder={searchPlaceholder}
+        filters={filters}
+        actions={toolbarActions}
+      />
 
-      {/* Мөр байхгүй үед хүснэгт зурахгүй — эс бөгөөс утсан дээр хоосон
-          төлөв хэвтээ гүйлгээний цаана үлддэг. */}
-      {showStates ? (
-        <div className="-mx-4 flex min-h-0 flex-1 items-center justify-center border-y border-line bg-surface sm:-mx-6">
-          {error ? (
-            <TableError message={error} onRetry={onRetry} />
-          ) : (
-            <EmptyState
-              title={emptyTitle}
-              description={emptyDescription}
-              icon={emptyIcon}
-              action={emptyAction}
-            />
-          )}
-        </div>
-      ) : (
+      <div className="relative flex min-h-0 flex-1 flex-col">
+        {loading ? <LoadingBar /> : null}
+
         <div
           className={cn(
-            // Ажлын талбайн хажуугийн зайг таслаж бүтэн өргөнөөр сунана —
-            // ингэснээр хүснэгт хөвж буй цонх биш, хуудасны хэсэг болж харагдана.
-            "-mx-4 min-h-0 flex-1 overflow-auto border-y border-line bg-surface sm:-mx-6",
-            // Эхний/сүүлийн баганыг хуудасны ирмэгийн зайтай тэгшилнэ
+            "table-scroll flex min-h-0 flex-1 flex-col overflow-auto",
+            // Эхний/сүүлийн багана ажлын талбайн ирмэгийн зайтай (px-4 / sm:px-6) тэгшилнэ
             "[&_td:first-child]:pl-4 [&_th:first-child]:pl-4 sm:[&_td:first-child]:pl-6 sm:[&_th:first-child]:pl-6",
             "[&_td:last-child]:pr-4 [&_th:last-child]:pr-4 sm:[&_td:last-child]:pr-6 sm:[&_th:last-child]:pr-6",
-            // Эхний багана нь мөрийн таних тэмдэг — илүү тод
-            "[&_tbody_td:first-child]:font-medium [&_tbody_td:first-child]:text-ink",
-            "table-scroll",
           )}
         >
-          <table className="w-full border-collapse">
+          {/* Толгой хоосон/алдаатай үед ч үлдэнэ — шүүлтүүр солиход бүтэц үсрэхгүй */}
+          <table className="w-full shrink-0 border-separate border-spacing-0">
             {table.getHeaderGroups().map((group) => (
               <DataTableHead
                 key={group.id}
@@ -179,41 +171,43 @@ export function DataTable<TData extends RowData>({
                 onToggleSort={toggleSort}
               />
             ))}
-            <tbody>
-              {loading ? (
+            <tbody
+              className={cn(
+                "transition-opacity duration-200",
+                refreshing && "pointer-events-none opacity-50",
+              )}
+            >
+              {initialLoading ? (
                 <SkeletonRows columnCount={columnCount} density={density} />
-              ) : (
-                table.getRowModel().rows.map((row) => (
-                  <tr
-                    key={row.id}
-                    onClick={onRowClick ? () => onRowClick(row.original) : undefined}
-                    className={cn(
-                      "border-b border-line-soft transition-colors duration-[120ms] last:border-0",
-                      onRowClick ? "cursor-pointer hover:bg-canvas" : "hover:bg-canvas/60",
-                    )}
-                  >
-                    {row.getAllCells().map((cell) => (
-                      <td
-                        key={cell.id}
-                        className={cn(
-                          "align-middle text-ink",
-                          cellPad,
-                          rightAligned.has(cell.column.id) && "text-right",
-                          numericFields.includes(cell.column.id) && "tabular-nums",
-                        )}
-                      >
-                        <table.FlexRender cell={cell} />
-                      </td>
-                    ))}
-                  </tr>
-                ))
+              ) : showError ? null : (
+                <DataTableBody
+                  rows={table.getRowModel().rows}
+                  cellPad={cellPad}
+                  rightAligned={rightAligned}
+                  numericFields={numericFields}
+                  onRowClick={onRowClick}
+                />
               )}
             </tbody>
           </table>
-        </div>
-      )}
 
-      {/* Хуудаслалт цагаан зурвасын гадна, доод ирмэгт наалдана */}
+          {showError || showEmpty ? (
+            <div className="flex flex-1 items-center justify-center">
+              {showError ? (
+                <TableError message={error ?? ""} onRetry={onRetry} />
+              ) : (
+                <EmptyState
+                  title={emptyTitle}
+                  description={emptyDescription}
+                  icon={emptyIcon}
+                  action={emptyAction}
+                />
+              )}
+            </div>
+          ) : null}
+        </div>
+      </div>
+
       <DataTablePagination
         pageNo={pageNo}
         pageSize={pageSize}
@@ -222,8 +216,8 @@ export function DataTable<TData extends RowData>({
         onPageSizeChange={onPageSizeChange}
         density={density}
         onDensityChange={changeDensity}
-        disabled={loading}
+        loading={loading}
       />
-    </div>
+    </section>
   );
 }
