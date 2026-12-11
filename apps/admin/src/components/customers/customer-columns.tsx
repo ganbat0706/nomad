@@ -14,7 +14,7 @@ const helper = adminColumnHelper<Customer>();
 export const customerColumns: AdminColumnDef<Customer>[] = [
   helper.display({
     id: "name",
-    header: "Нэр",
+    header: "Name",
     cell: ({ row }) => (
       <span className="font-medium text-ink">
         {row.original.name.trim() || "—"}
@@ -23,14 +23,14 @@ export const customerColumns: AdminColumnDef<Customer>[] = [
   }),
   helper.display({
     id: "email",
-    header: "И-мэйл",
+    header: "Email",
     cell: ({ row }) => (
       <span className="text-ink-soft">{row.original.email || "—"}</span>
     ),
   }),
   helper.display({
     id: "phone",
-    header: "Утас",
+    header: "Phone",
     cell: ({ row }) => (
       <span className="whitespace-nowrap text-muted">
         {row.original.phone || "—"}
@@ -39,14 +39,14 @@ export const customerColumns: AdminColumnDef<Customer>[] = [
   }),
   helper.display({
     id: "addressCount",
-    header: "Хаяг",
+    header: "Address",
     cell: ({ row }) => (
       <span className="text-muted">{row.original.addresses?.length ?? 0}</span>
     ),
   }),
   helper.display({
     id: "createdAt",
-    header: "Бүртгүүлсэн",
+    header: "Registered",
     cell: ({ row }) => (
       <span className="whitespace-nowrap text-muted">
         {formatDate(row.original.createdAt)}
@@ -55,7 +55,7 @@ export const customerColumns: AdminColumnDef<Customer>[] = [
   }),
   helper.display({
     id: "isDisabled",
-    header: "Төлөв",
+    header: "Status",
     cell: ({ row }) => (
       <Badge tone={row.original.isDisabled ? "neutral" : "success"}>
         {customerStatusLabel(row.original.isDisabled)}

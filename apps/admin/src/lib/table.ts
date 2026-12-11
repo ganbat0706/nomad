@@ -14,7 +14,7 @@ export const adminTableFeatures = tableFeatures({});
 
 export type AdminTableFeatures = typeof adminTableFeatures;
 
-/** Хуудаснууд багана тодорхойлохдоо энэ төрлийг ашиглана. */
+/** Pageнууд багана тодорхойлохдоо энэ төрлийг ашиглана. */
 export type AdminColumnDef<TData extends RowData> = ColumnDef<
   AdminTableFeatures,
   TData

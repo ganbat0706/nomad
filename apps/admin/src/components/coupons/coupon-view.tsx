@@ -6,6 +6,7 @@ import { toast } from "sonner";
 
 import { ConfirmDialog } from "@/components/confirm-dialog";
 import { DataTable } from "@/components/data-table";
+import { FilterChips } from "@/components/filter-chips";
 import { PageHeader } from "@/components/page-header";
 import { Button } from "@/components/ui/button";
 import { apiDelete, apiList, errorMessage } from "@/lib/api";
@@ -31,6 +32,7 @@ export function CouponView({
   const [pageNo, setPageNo] = useState(1);
   const [pageSize, setPageSize] = useState(20);
   const [search, setSearch] = useState("");
+  const [state, setState] = useState<"" | "active" | "disabled">("");
   const [sort, setSort] = useState<Sort>({ fieldName: "code", sortType: "asc" });
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -49,6 +51,13 @@ export function CouponView({
     const filter: Filter[] = search.trim()
       ? [{ fieldName: "code", value: search.trim().toUpperCase(), operation: "like" }]
       : [];
+    if (state) {
+      filter.push({
+        fieldName: "isDisabled",
+        operation: "=",
+        value: state === "disabled" ? "true" : "false",
+      });
+    }
 
     apiList<Coupon>("coupon", { filter, pageNo, pageSize, sort })
       .then((result) => {
@@ -66,7 +75,7 @@ export function CouponView({
     return () => {
       cancelled = true;
     };
-  }, [pageNo, pageSize, sort, search, reloadKey]);
+  }, [pageNo, pageSize, sort, search, state, reloadKey]);
 
   const openForm = useCallback((coupon: Coupon | null) => {
     setEditing(coupon);
@@ -79,7 +88,7 @@ export function CouponView({
       // Ашиглагдсан купоныг backend устгахын оронд идэвхгүй болгоно —
       // ялгааг `responseMsg` дээр нь хэлнэ.
       const response = await apiDelete("coupon", removing.id);
-      toast.success(response.responseMsg || "Устгалаа");
+      toast.success(response.responseMsg || "Deleted");
       reload();
     } catch (cause) {
       toast.error(errorMessage(cause));
@@ -104,19 +113,34 @@ export function CouponView({
   return (
     <>
       <PageHeader
-        title="Хөнгөлөлт"
-        description="Худалдан авагчийн ашиглах хөнгөлөлтийн кодууд."
+        title="Coupons"
+        description="Discount codes shoppers can use at checkout."
         actions={
           canCreate ? (
             <Button type="button" size="sm" onClick={() => openForm(null)}>
               <Plus className="size-4" aria-hidden />
-              Хөнгөлөлт нэмэх
+              Add coupon
             </Button>
           ) : null
         }
       />
 
       <DataTable
+        filters={
+          <FilterChips
+            label="Filter by state"
+            value={state}
+            onChange={(next) => {
+              setState(next);
+              setPageNo(1);
+            }}
+            options={[
+              { value: "", label: "All" },
+              { value: "active", label: "Active" },
+              { value: "disabled", label: "Disabled" },
+            ]}
+          />
+        }
         columns={columns}
         rows={rows}
         count={count}
@@ -136,16 +160,16 @@ export function CouponView({
           setSearch(value);
           setPageNo(1);
         }}
-        searchPlaceholder="Кодоор хайх..."
+        searchPlaceholder="Search by code..."
         loading={loading}
         error={error}
         onRetry={reload}
         getRowId={(row) => row.id}
-        emptyTitle="Хөнгөлөлт бүртгэгдээгүй байна"
+        emptyTitle="No coupons yet"
         emptyDescription={
           canCreate
-            ? "«Хөнгөлөлт нэмэх» товчоор эхний урамшууллын кодоо үүсгэнэ үү."
-            : "Хөнгөлөлт үүсгэх эрх танд байхгүй байна."
+            ? "Use “Add coupon” to create your first promotion code."
+            : "You do not have permission to create coupons."
         }
       />
 
@@ -160,13 +184,13 @@ export function CouponView({
         open={Boolean(removing)}
         onClose={() => setRemoving(null)}
         onConfirm={handleDelete}
-        title={isUsed ? "Хөнгөлөлтийг идэвхгүй болгох уу?" : "Хөнгөлөлтийг устгах уу?"}
+        title={isUsed ? "Disable this coupon?" : "Delete this coupon?"}
         description={
           isUsed
-            ? `«${removing?.code ?? ""}» код ${removing?.usedCount ?? 0} удаа ашиглагдсан тул устгахгүй — өмнөх захиалгууд хүчинтэй байхын тулд зөвхөн ИДЭВХГҮЙ болно.`
-            : `«${removing?.code ?? ""}» кодыг устгана. Энэ үйлдлийг буцаах боломжгүй.`
+            ? `The code “${removing?.code ?? ""}” has been used ${removing?.usedCount ?? 0} times, so it will not be deleted — it will only be DISABLED so past orders stay valid.`
+            : `This deletes the code “${removing?.code ?? ""}”. It cannot be undone.`
         }
-        confirmLabel={isUsed ? "Идэвхгүй болгох" : "Устгах"}
+        confirmLabel={isUsed ? "Disable" : "Delete"}
       />
     </>
   );

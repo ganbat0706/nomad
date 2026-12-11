@@ -22,7 +22,7 @@ import type { Sort } from "@/lib/types";
 const DEFAULT_SORT: Sort = { fieldName: "label", sortType: "asc" };
 
 /**
- * Дүрүүдийн жагсаалт ба эрхийн засвар. `builtin` дүрийг backend засах ч,
+ * Roleүүдийн жагсаалт ба эрхийн засвар. `builtin` дүрийг backend засах ч,
  * устгах ч зөвшөөрөхгүй тул UI дээр түгжээтэй харуулна.
  */
 export function RoleTable({ permissions }: { permissions: string[] }) {
@@ -82,7 +82,7 @@ export function RoleTable({ permissions }: { permissions: string[] }) {
     if (!removing) return;
     try {
       await apiDelete("role", removing.id);
-      toast.success("Дүр устгагдлаа");
+      toast.success("Role deleted");
       setRemoving(null);
       void load();
     } catch (caught) {
@@ -94,23 +94,23 @@ export function RoleTable({ permissions }: { permissions: string[] }) {
     const helper = adminColumnHelper<Role>();
     return helper.columns([
       helper.accessor("label", {
-        header: "Нэр",
+        header: "Name",
         cell: ({ row }) => (
           <span className="flex items-center gap-1.5">
             {row.original.label}
             {row.original.builtin ? (
-              <Lock className="size-3 text-muted" aria-label="Системийн дүр" />
+              <Lock className="size-3 text-muted" aria-label="System role" />
             ) : null}
           </span>
         ),
       }),
       helper.accessor("key", {
-        header: "Түлхүүр",
+        header: "Key",
         cell: (info) => <span className="font-mono text-xs">{info.getValue()}</span>,
       }),
       helper.display({
         id: "permissions",
-        header: "Эрх",
+        header: "Permissions",
         cell: ({ row }) => {
           const keys = row.original.permissions ?? [];
           const byGroup = new Set(
@@ -118,7 +118,7 @@ export function RoleTable({ permissions }: { permissions: string[] }) {
           );
           return (
             <div className="flex flex-wrap items-center gap-1">
-              <Badge tone="info">{keys.length} эрх</Badge>
+              <Badge tone="info">{keys.length} permissions</Badge>
               {[...byGroup]
                 .filter(Boolean)
                 .slice(0, 3)
@@ -140,7 +140,7 @@ export function RoleTable({ permissions }: { permissions: string[] }) {
               <Button
                 variant="ghost"
                 size="icon"
-                aria-label={row.original.builtin ? "Эрхийг харах" : "Дүр засах"}
+                aria-label={row.original.builtin ? "View permissions" : "Edit role"}
                 onClick={() => {
                   setEditing(row.original);
                   setDialogOpen(true);
@@ -153,7 +153,7 @@ export function RoleTable({ permissions }: { permissions: string[] }) {
               <Button
                 variant="ghost"
                 size="icon"
-                aria-label="Дүр устгах"
+                aria-label="Delete role"
                 onClick={() => setRemoving(row.original)}
               >
                 <Trash2 className="size-4" />
@@ -179,7 +179,7 @@ export function RoleTable({ permissions }: { permissions: string[] }) {
               }}
             >
               <Plus className="size-4" aria-hidden />
-              Шинэ дүр
+              New role
             </Button>
           ) : null
         }
@@ -202,8 +202,8 @@ export function RoleTable({ permissions }: { permissions: string[] }) {
         loading={loading}
         error={error}
         onRetry={() => void load()}
-        emptyTitle="Дүр алга"
-        emptyDescription="Ажилтнуудад эрх олгохын тулд эхлээд дүр үүсгэнэ."
+        emptyTitle="No roles"
+        emptyDescription="Create a role first to grant permissions to staff."
         getRowId={(row) => row.id}
       />
 
@@ -220,9 +220,9 @@ export function RoleTable({ permissions }: { permissions: string[] }) {
 
       <ConfirmDialog
         open={Boolean(removing)}
-        title="Дүр устгах"
-        description={`"${removing?.label ?? ""}" дүрийг устгах уу? Энэ дүртэй ажилтан байвал backend татгалзана.`}
-        confirmLabel="Устгах"
+        title="Delete role"
+        description={`Delete the role “${removing?.label ?? ""}”? The backend will refuse while staff are still assigned to it.`}
+        confirmLabel="Delete"
         danger
         onConfirm={() => void remove()}
         onClose={() => setRemoving(null)}

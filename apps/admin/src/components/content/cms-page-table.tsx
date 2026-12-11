@@ -81,12 +81,12 @@ export function CmsPageTable({ permissions }: { permissions: string[] }) {
     const helper = adminColumnHelper<CmsPage>();
     return helper.columns([
       helper.accessor("slug", {
-        header: "Слаг",
+        header: "Slug",
         cell: (info) => <span className="font-mono text-xs">{info.getValue()}</span>,
       }),
       helper.display({
         id: "title",
-        header: "Монгол гарчиг",
+        header: "Mongolian title",
         cell: ({ row }) => (
           <span className="block max-w-64 truncate">
             {translationOf(row.original, "mn")?.title || "—"}
@@ -95,7 +95,7 @@ export function CmsPageTable({ permissions }: { permissions: string[] }) {
       }),
       helper.display({
         id: "locales",
-        header: "Хэл",
+        header: "Language",
         cell: ({ row }) => (
           <div className="flex gap-1">
             {(row.original.translations ?? []).map((item) => (
@@ -108,11 +108,11 @@ export function CmsPageTable({ permissions }: { permissions: string[] }) {
         ),
       }),
       helper.accessor("isPublished", {
-        header: "Төлөв",
+        header: "Status",
         cell: (info) => <StatusBadge status={info.getValue() ? "published" : "draft"} />,
       }),
       helper.accessor("updatedAt", {
-        header: "Шинэчилсэн",
+        header: "Updated",
         cell: (info) => (
           <span className="whitespace-nowrap text-xs text-muted">
             {formatDateTime(info.getValue())}
@@ -129,7 +129,7 @@ export function CmsPageTable({ permissions }: { permissions: string[] }) {
                 variant="ghost"
                 size="icon"
                 type="button"
-                aria-label="Засах"
+                aria-label="Edit"
                 onClick={() => {
                   setEditing(row.original);
                   setDialogOpen(true);
@@ -143,7 +143,7 @@ export function CmsPageTable({ permissions }: { permissions: string[] }) {
                 variant="ghost"
                 size="icon"
                 type="button"
-                aria-label="Устгах"
+                aria-label="Delete"
                 onClick={() => setRemoving(row.original)}
               >
                 <Trash2 className="size-4 text-accent" aria-hidden />
@@ -169,7 +169,7 @@ export function CmsPageTable({ permissions }: { permissions: string[] }) {
               }}
             >
               <Plus className="size-4" aria-hidden />
-              Хуудас нэмэх
+              Add page
             </Button>
           ) : null
         }
@@ -195,15 +195,15 @@ export function CmsPageTable({ permissions }: { permissions: string[] }) {
           setSearch(value);
           setPageNo(1);
         }}
-        searchPlaceholder="Слагаар хайх..."
+        searchPlaceholder="Search by slug..."
         loading={loading}
         error={error}
         onRetry={() => void load()}
-        emptyTitle="Хуудас алга"
+        emptyTitle="No pages"
         emptyDescription={
           canCreate
-            ? "“Хуудас нэмэх” товчоор “Бидний тухай”, “Үйлчилгээний нөхцөл” зэрэг хуудсаа үүсгэнэ үү."
-            : "Одоогоор бүртгэгдсэн хуудас байхгүй байна."
+            ? "Use “Add page” to create pages such as “About us” or “Terms of service”."
+            : "No pages have been created yet."
         }
         getRowId={(row) => row.id}
       />
@@ -222,8 +222,8 @@ export function CmsPageTable({ permissions }: { permissions: string[] }) {
         open={Boolean(removing)}
         onClose={() => setRemoving(null)}
         onConfirm={handleDelete}
-        title="Хуудас устгах"
-        description={`“${removing?.slug}” хуудсыг бүх орчуулгатай нь устгах уу? Үйлдлийг буцаах боломжгүй.`}
+        title="Delete page"
+        description={`Delete the page “${removing?.slug}” with all its translations? This cannot be undone.`}
       />
     </>
   );

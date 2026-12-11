@@ -4,7 +4,7 @@ import { EmptyState } from "@/components/empty-state";
 import { PageHeader } from "@/components/page-header";
 
 /**
- * Эрх хүрэхгүй хуудасны нэг хэв маяг. Цэс нь аль хэдийн нуугддаг тул энэ нь
+ * Permissions хүрэхгүй хуудасны нэг хэв маяг. Цэс нь аль хэдийн нуугддаг тул энэ нь
  * зөвхөн шууд холбоосоор орж ирсэн хүнд зориулагдсан — эцсийн шалгалтыг
  * backend хийнэ.
  */

@@ -6,6 +6,7 @@ import { toast } from "sonner";
 
 import { ConfirmDialog } from "@/components/confirm-dialog";
 import { DataTable } from "@/components/data-table";
+import { FilterChips } from "@/components/filter-chips";
 import { PageHeader } from "@/components/page-header";
 import { Button } from "@/components/ui/button";
 import { apiDelete, apiList, errorMessage } from "@/lib/api";
@@ -39,6 +40,7 @@ export function CategoriesView({
   const [pageNo, setPageNo] = useState(1);
   const [pageSize, setPageSize] = useState(20);
   const [search, setSearch] = useState("");
+  const [visibility, setVisibility] = useState<"" | "visible" | "hidden">("");
   const [sort, setSort] = useState<Sort>(DEFAULT_SORT);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -49,7 +51,7 @@ export function CategoriesView({
   const [editing, setEditing] = useState<Category | null>(null);
   const [deleting, setDeleting] = useState<Category | null>(null);
 
-  // Жагсаалтын хуудас. Төлөвийг зөвхөн хариу ирсний дараа шинэчилнэ —
+  // Жагсаалтын хуудас. Statusийг зөвхөн хариу ирсний дараа шинэчилнэ —
   // ачаалж буй төлөвийг доорх үйлдлүүд өөрсдөө асаадаг.
   useEffect(() => {
     let active = true;
@@ -57,6 +59,13 @@ export function CategoriesView({
     const filter: Filter[] = keyword
       ? [{ fieldName: "slug", operation: "like", value: keyword }]
       : [];
+    if (visibility) {
+      filter.push({
+        fieldName: "isHidden",
+        operation: "=",
+        value: visibility === "hidden" ? "true" : "false",
+      });
+    }
     apiList<Category>(ENTITY, { filter, pageNo, pageSize, sort })
       .then((result) => {
         if (!active) return;
@@ -73,7 +82,7 @@ export function CategoriesView({
     return () => {
       active = false;
     };
-  }, [search, pageNo, pageSize, sort, reloadKey]);
+  }, [search, visibility, pageNo, pageSize, sort, reloadKey]);
 
   // Эцэг ангиллын нэр, формын сонголтод бүх ангилал хэрэгтэй (pageSize 0).
   useEffect(() => {
@@ -138,7 +147,7 @@ export function CategoriesView({
     if (!deleting) return;
     try {
       await apiDelete(ENTITY, deleting.id);
-      toast.success("Ангилал устгагдлаа");
+      toast.success("Category deleted");
       setDeleting(null);
       refresh();
     } catch (caught) {
@@ -162,19 +171,34 @@ export function CategoriesView({
   return (
     <>
       <PageHeader
-        title="Ангилал"
-        description="Дэлгүүрийн каталогийн ангиллын мод, мөн монгол, англи нэршил."
+        title="Categories"
+        description="The category tree of the store catalog, with Mongolian and English names."
         actions={
           canCreate ? (
             <Button type="button" size="sm" onClick={openCreate}>
               <Plus className="size-4" aria-hidden />
-              Шинэ ангилал
+              New category
             </Button>
           ) : null
         }
       />
 
       <DataTable<Category>
+        filters={
+          <FilterChips
+            label="Filter by visibility"
+            value={visibility}
+            onChange={(next) => {
+              setVisibility(next);
+              setPageNo(1);
+            }}
+            options={[
+              { value: "", label: "All" },
+              { value: "visible", label: "Visible" },
+              { value: "hidden", label: "Hidden" },
+            ]}
+          />
+        }
         columns={columns}
         rows={page.rows}
         count={page.count}
@@ -188,22 +212,22 @@ export function CategoriesView({
         onSortChange={changeSort}
         search={search}
         onSearchChange={changeSearch}
-        searchPlaceholder="Slug-аар хайх..."
+        searchPlaceholder="Search by slug..."
         loading={loading}
         error={error}
         onRetry={refresh}
-        emptyTitle={search.trim() ? "Хайлтад тохирох ангилал олдсонгүй" : "Ангилал бүртгэгдээгүй"}
+        emptyTitle={search.trim() ? "No categories match your search" : "No categories yet"}
         emptyDescription={
           search.trim()
-            ? "Өөр түлхүүр үгээр хайж үзнэ үү."
-            : "Эхний ангиллаа нэмснээр бараагаа бүлэглэх боломжтой болно."
+            ? "Try a different search term."
+            : "Add your first category to start grouping products."
         }
         emptyIcon={FolderTree}
         emptyAction={
           canCreate && !search.trim() ? (
             <Button type="button" size="sm" onClick={openCreate}>
               <Plus className="size-4" aria-hidden />
-              Шинэ ангилал
+              New category
             </Button>
           ) : undefined
         }
@@ -226,10 +250,10 @@ export function CategoriesView({
         open={Boolean(deleting)}
         onClose={() => setDeleting(null)}
         onConfirm={confirmDelete}
-        title="Ангилал устгах"
+        title="Delete category"
         description={
           deleting
-            ? `"${categoryName(deleting)}" ангиллыг устгах уу? Доторх бараа эсвэл дэд ангилалтай бол устгах боломжгүй.`
+            ? `Delete the category “${categoryName(deleting)}”? It cannot be deleted while it still holds products or subcategories.`
             : undefined
         }
       />

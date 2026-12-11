@@ -14,7 +14,7 @@ export function OrderPrintButton() {
       onClick={() => window.print()}
     >
       <Printer className="size-3.5" aria-hidden />
-      Хэвлэх
+      Print
     </Button>
   );
 }

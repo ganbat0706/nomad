@@ -33,15 +33,15 @@ export type Customer = {
 
 /** Хэрэглэгчийн төлөвийн монгол нэрс. */
 export const CUSTOMER_STATUS_LABELS = {
-  active: "Идэвхтэй",
-  disabled: "Хаагдсан",
+  active: "Active",
+  disabled: "Disabled",
 } as const;
 
 export function customerStatusLabel(isDisabled: boolean): string {
   return isDisabled ? CUSTOMER_STATUS_LABELS.disabled : CUSTOMER_STATUS_LABELS.active;
 }
 
-/** Нэр хоосон байж болно — и-мэйлээр орлуулна. */
+/** Name хоосон байж болно — и-мэйлээр орлуулна. */
 export function customerDisplayName(customer: {
   name: string;
   email: string;
@@ -51,9 +51,9 @@ export function customerDisplayName(customer: {
 
 /** Хайлтын талбарууд — backend нэг удаад нэг талбараар шүүнэ. */
 export const CUSTOMER_SEARCH_FIELDS = [
-  { value: "email", label: "И-мэйл" },
-  { value: "name", label: "Нэр" },
-  { value: "phone", label: "Утас" },
+  { value: "email", label: "Email" },
+  { value: "name", label: "Name" },
+  { value: "phone", label: "Phone" },
 ] as const;
 
 export type CustomerSearchField = (typeof CUSTOMER_SEARCH_FIELDS)[number]["value"];

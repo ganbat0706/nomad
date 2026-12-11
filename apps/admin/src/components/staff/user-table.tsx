@@ -8,6 +8,7 @@ import { roleLabel, type Role, type StaffUser } from "@/app/(dashboard)/staff/_l
 import { UserDialog } from "@/components/staff/user-dialog";
 import { ConfirmDialog } from "@/components/confirm-dialog";
 import { DataTable } from "@/components/data-table";
+import { FilterChips } from "@/components/filter-chips";
 import { StatusBadge } from "@/components/status-badge";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -38,6 +39,7 @@ export function UserTable({
   const [pageSize, setPageSize] = useState(20);
   const [sort, setSort] = useState<Sort>(DEFAULT_SORT);
   const [search, setSearch] = useState("");
+  const [state, setState] = useState<"" | "active" | "disabled">("");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -53,9 +55,20 @@ export function UserTable({
         pageNo,
         pageSize,
         sort,
-        filter: search.trim()
-          ? [{ fieldName: "name", operation: "like", value: search.trim() }]
-          : [],
+        filter: [
+          ...(search.trim()
+            ? [{ fieldName: "name", operation: "like" as const, value: search.trim() }]
+            : []),
+          ...(state
+            ? [
+                {
+                  fieldName: "isDisabled",
+                  operation: "=" as const,
+                  value: state === "disabled" ? "true" : "false",
+                },
+              ]
+            : []),
+        ],
       });
       setRows(result.rows);
       setCount(result.count);
@@ -66,7 +79,7 @@ export function UserTable({
     } finally {
       setLoading(false);
     }
-  }, [pageNo, pageSize, sort, search]);
+  }, [pageNo, pageSize, sort, search, state]);
 
   useEffect(() => {
     void load();
@@ -100,14 +113,14 @@ export function UserTable({
   const columns = useMemo(() => {
     const helper = adminColumnHelper<StaffUser>();
     return helper.columns([
-      helper.accessor("name", { header: "Нэр" }),
+      helper.accessor("name", { header: "Name" }),
       helper.accessor("username", {
-        header: "Нэвтрэх нэр",
+        header: "Username",
         cell: (info) => <span className="font-mono text-xs">{info.getValue()}</span>,
       }),
       helper.display({
         id: "roles",
-        header: "Дүр",
+        header: "Role",
         cell: ({ row }) => (
           <div className="flex flex-wrap gap-1">
             {(row.original.roles ?? []).map((key) => (
@@ -116,17 +129,17 @@ export function UserTable({
               </Badge>
             ))}
             {(row.original.roles ?? []).length === 0 ? (
-              <span className="text-xs text-muted">Дүр олгоогүй</span>
+              <span className="text-xs text-muted">No role assigned</span>
             ) : null}
           </div>
         ),
       }),
       helper.accessor("active", {
-        header: "Төлөв",
+        header: "Status",
         cell: (info) => <StatusBadge status={info.getValue()} />,
       }),
       helper.accessor("lastLoginAt", {
-        header: "Сүүлд нэвтэрсэн",
+        header: "Last sign-in",
         cell: (info) => (
           <span className="whitespace-nowrap text-xs text-muted">
             {formatDateTime(info.getValue())}
@@ -143,7 +156,7 @@ export function UserTable({
                 variant="ghost"
                 size="icon"
                 type="button"
-                aria-label="Засах"
+                aria-label="Edit"
                 onClick={() => {
                   setEditing(row.original);
                   setDialogOpen(true);
@@ -157,7 +170,7 @@ export function UserTable({
                 variant="ghost"
                 size="icon"
                 type="button"
-                aria-label="Устгах"
+                aria-label="Delete"
                 onClick={() => setRemoving(row.original)}
               >
                 <Trash2 className="size-4 text-accent" aria-hidden />
@@ -172,6 +185,21 @@ export function UserTable({
   return (
     <>
       <DataTable
+        filters={
+          <FilterChips
+            label="Filter by state"
+            value={state}
+            onChange={(next) => {
+              setState(next);
+              setPageNo(1);
+            }}
+            options={[
+              { value: "", label: "All" },
+              { value: "active", label: "Active" },
+              { value: "disabled", label: "Disabled" },
+            ]}
+          />
+        }
         toolbarActions={
           canCreate ? (
             <Button
@@ -183,7 +211,7 @@ export function UserTable({
               }}
             >
               <Plus className="size-4" aria-hidden />
-              Ажилтан нэмэх
+              Add staff
             </Button>
           ) : null
         }
@@ -208,15 +236,15 @@ export function UserTable({
           setSearch(value);
           setPageNo(1);
         }}
-        searchPlaceholder="Нэрээр хайх..."
+        searchPlaceholder="Search by name..."
         loading={loading}
         error={error}
         onRetry={() => void load()}
-        emptyTitle="Ажилтан алга"
+        emptyTitle="No staff"
         emptyDescription={
           canCreate
-            ? "“Ажилтан нэмэх” товчоор системд нэвтрэх эрхтэй ажилтнаа бүртгэнэ үү."
-            : "Одоогоор бүртгэгдсэн ажилтан байхгүй байна."
+            ? "Use “Add staff” to register someone who can sign in to the system."
+            : "No staff have been registered yet."
         }
         getRowId={(row) => row.id}
       />
@@ -236,8 +264,8 @@ export function UserTable({
         open={Boolean(removing)}
         onClose={() => setRemoving(null)}
         onConfirm={handleDelete}
-        title="Ажилтан устгах"
-        description={`“${removing?.name}” ажилтныг устгах уу? Тэрээр дахин нэвтэрч чадахгүй болно.`}
+        title="Delete staff member"
+        description={`Delete the staff member “${removing?.name}”? They will no longer be able to sign in.`}
       />
     </>
   );

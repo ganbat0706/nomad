@@ -9,7 +9,7 @@ import type { ProductFormValues } from "@/app/(dashboard)/products/product-schem
 import { LOCALE_LABELS, PRODUCT_LOCALES } from "@/app/(dashboard)/products/types";
 
 /**
- * Орчуулга — backend зөвхөн mn, en хоёр хэлийг хүлээн авна. Нэр нь хоосон
+ * Translations — backend зөвхөн mn, en хоёр хэлийг хүлээн авна. Name нь хоосон
  * хэлийг хадгалахдаа огт илгээхгүй (= тухайн хэлний орчуулга устана).
  */
 export function ProductTranslationsSection({
@@ -24,8 +24,8 @@ export function ProductTranslationsSection({
 
   return (
     <FormSection
-      title="Орчуулга"
-      description="Дор хаяж нэг хэлээр нэр бөглөнө. Нэр нь хоосон хэл хадгалагдахгүй."
+      title="Translations"
+      description="Fill in the name in at least one language. Languages left empty are not saved."
     >
       <div className="grid gap-5 lg:grid-cols-2">
         {PRODUCT_LOCALES.map((locale, index) => (
@@ -33,7 +33,7 @@ export function ProductTranslationsSection({
             <p className="t-label">{LOCALE_LABELS[locale]}</p>
 
             <FormField
-              label="Нэр"
+              label="Name"
               htmlFor={`name-${locale}`}
               error={errors.translations?.[index]?.name?.message}
             >
@@ -46,7 +46,7 @@ export function ProductTranslationsSection({
             </FormField>
 
             <FormField
-              label="Дэлгэрэнгүй тайлбар"
+              label="Description"
               htmlFor={`description-${locale}`}
               error={errors.translations?.[index]?.description?.message}
             >
@@ -59,10 +59,10 @@ export function ProductTranslationsSection({
             </FormField>
 
             <FormField
-              label="Арчилгааны заавар"
+              label="Care instructions"
               htmlFor={`careInfo-${locale}`}
               error={errors.translations?.[index]?.careInfo?.message}
-              hint="Угаалга, арчилгааны товч заавар."
+              hint="Short washing and care instructions."
             >
               <Textarea
                 id={`careInfo-${locale}`}

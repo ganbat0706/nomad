@@ -3,7 +3,7 @@ import { WarehouseView } from "@/components/inventory/warehouse-view";
 import { requireSession } from "@/lib/auth";
 import { hasPermission } from "@/lib/permissions";
 
-export const metadata = { title: "Агуулахууд" };
+export const metadata = { title: "Warehouses" };
 
 /** Агуулахын CRUD. Эрх: warehouse.list|create|update|delete. */
 export default async function WarehousesPage() {
@@ -12,8 +12,8 @@ export default async function WarehousesPage() {
   if (!hasPermission(permissions, "warehouse.list")) {
     return (
       <PermissionDenied
-        title="Агуулах"
-        description="Агуулахын жагсаалт харах эрх танд олгогдоогүй байна. Системийн админд хандана уу."
+        title="Warehouses"
+        description="You do not have permission to view warehouses. Contact your system administrator."
       />
     );
   }

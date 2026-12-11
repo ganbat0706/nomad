@@ -1,12 +1,12 @@
 import { StaffView } from "@/components/staff/staff-view";
 import { requireSession } from "@/lib/auth";
 
-export const metadata = { title: "Ажилтан · NOMAD админ" };
+export const metadata = { title: "Staff · REDLINE Admin" };
 
 /**
- * Ажилтан — ажилтны бүртгэл ба дүр/эрхийн удирдлага. Гарчиг ба табыг
+ * Staff — ажилтны бүртгэл ба дүр/эрхийн удирдлага. Title ба табыг
  * `StaffView` нэгтгэж харуулна (табын дагуу тайлбар солигддоггүй).
- * Эрх: `user.list|create|update|delete`, `role.list|update|delete`.
+ * Permissions: `user.list|create|update|delete`, `role.list|update|delete`.
  */
 export default async function StaffPage() {
   const session = await requireSession();

@@ -3,7 +3,7 @@ import { InventoryView } from "@/components/inventory/inventory-view";
 import { requireSession } from "@/lib/auth";
 import { hasPermission } from "@/lib/permissions";
 
-export const metadata = { title: "Агуулах" };
+export const metadata = { title: "Warehouse" };
 
 /** Үлдэгдлийн хуудас. Эрх: inventory.list (тохируулга: inventory.update). */
 export default async function InventoryPage() {
@@ -12,8 +12,8 @@ export default async function InventoryPage() {
   if (!hasPermission(permissions, "inventory.list")) {
     return (
       <PermissionDenied
-        title="Агуулах"
-        description="Агуулахын үлдэгдэл харах эрх танд олгогдоогүй байна. Системийн админд хандана уу."
+        title="Warehouses"
+        description="You do not have permission to view inventory. Contact your system administrator."
       />
     );
   }

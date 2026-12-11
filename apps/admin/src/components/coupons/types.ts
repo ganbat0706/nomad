@@ -33,9 +33,9 @@ export type CouponInput = {
 };
 
 export const COUPON_TYPES: { value: CouponType; label: string }[] = [
-  { value: "percent", label: "Хувь" },
-  { value: "fixed", label: "Тогтмол дүн" },
-  { value: "free_shipping", label: "Үнэгүй хүргэлт" },
+  { value: "percent", label: "Percent" },
+  { value: "fixed", label: "Fixed amount" },
+  { value: "free_shipping", label: "Free shipping" },
 ];
 
 export function couponTypeLabel(type: CouponType | string): string {

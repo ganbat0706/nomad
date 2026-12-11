@@ -7,7 +7,7 @@ import { orderStatusFill, orderStatusLabel } from "./status-meta";
 import type { DashboardStatusCount } from "./types";
 
 /**
- * Захиалгын төлөвийн задаргаа — нэг хэвтээ стак зурвас, доор нь төлөв
+ * Order status breakdown — нэг хэвтээ стак зурвас, доор нь төлөв
  * бүрийн тоо, нийтээс эзлэх хувь.
  */
 export function StatusBreakdown({ items }: { items: DashboardStatusCount[] }) {
@@ -16,15 +16,15 @@ export function StatusBreakdown({ items }: { items: DashboardStatusCount[] }) {
 
   return (
     <DashboardSection
-      title="Захиалгын төлөв"
-      meta={total > 0 ? `Нийт ${formatNumber(total)}` : undefined}
+      title="Order status"
+      meta={total > 0 ? `${formatNumber(total)} total` : undefined}
       href="/orders"
     >
       {total === 0 ? (
         <EmptyState
           icon={ReceiptText}
-          title="Захиалга хараахан алга"
-          description="Эхний захиалга ирмэгц төлөв бүрийн задаргаа энд харагдана."
+          title="No orders yet"
+          description="Once the first order arrives, the breakdown by status appears here."
           className="py-10"
         />
       ) : (
@@ -32,7 +32,7 @@ export function StatusBreakdown({ items }: { items: DashboardStatusCount[] }) {
           <div
             className="flex h-2 w-full overflow-hidden rounded-full bg-canvas"
             role="img"
-            aria-label={`Захиалгын төлөвийн задаргаа: ${rows
+            aria-label={`Order status breakdown: ${rows
               .map((item) => `${orderStatusLabel(item.status)} ${item.count}`)
               .join(", ")}`}
           >

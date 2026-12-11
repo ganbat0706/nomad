@@ -13,7 +13,7 @@ import {
 } from "@/app/(dashboard)/orders/_lib/order-query";
 
 export const metadata = {
-  title: "Захиалга · NOMAD админ",
+  title: "Orders · REDLINE Admin",
 };
 
 /** Захиалгын жагсаалт. Эрх: `order.list`. Шүүлт URL-д хадгалагдана. */
@@ -27,8 +27,8 @@ export default async function OrdersPage({
   if (!hasPermission(session.permissions, "order.list")) {
     return (
       <PermissionDenied
-        title="Захиалга"
-        description="Захиалгын жагсаалт үзэх эрх танд олгогдоогүй байна. Системийн админд хандана уу."
+        title="Orders"
+        description="You do not have permission to view orders. Contact your system administrator."
       />
     );
   }
@@ -54,8 +54,8 @@ export default async function OrdersPage({
   return (
     <>
       <PageHeader
-        title="Захиалга"
-        description="Дэлгүүрт өгөгдсөн захиалгуудыг төлөвөөр нь хянана."
+        title="Orders"
+        description="Track orders placed in the store by status."
       />
       <OrderList query={query} rows={rows} count={count} error={error} />
     </>

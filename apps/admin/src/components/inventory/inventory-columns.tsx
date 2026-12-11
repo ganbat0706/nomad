@@ -12,7 +12,7 @@ import type { AdminColumnDef } from "@/lib/table";
 import { productImage, productName, resolveProduct, variantLabel, type Catalog } from "./catalog";
 import type { InventoryRow } from "./types";
 
-/** Боломжит үлдэгдлийн сэрэмжлүүлэх түвшин. */
+/** Available үлдэгдлийн сэрэмжлүүлэх түвшин. */
 export const LOW_STOCK_THRESHOLD = 5;
 
 function availableTone(available: number): string {
@@ -22,8 +22,8 @@ function availableTone(available: number): string {
 }
 
 export function availableHint(available: number): string | null {
-  if (available <= 0) return "Дууссан";
-  if (available <= LOW_STOCK_THRESHOLD) return "Дуусаж байна";
+  if (available <= 0) return "Out of stock";
+  if (available <= LOW_STOCK_THRESHOLD) return "Running low";
   return null;
 }
 
@@ -62,7 +62,7 @@ export function inventoryColumns({
   const columns: AdminColumnDef<InventoryRow>[] = [
     {
       id: "product",
-      header: "Бараа",
+      header: "Product",
       cell: ({ row }) => <ProductCell row={row.original} catalog={catalog} />,
     },
     {
@@ -76,7 +76,7 @@ export function inventoryColumns({
     },
     {
       id: "option",
-      header: "Сонголт",
+      header: "Option",
       cell: ({ row }) => {
         const variant =
           catalog.variantById.get(row.original.variantId) ?? row.original.variant ?? null;
@@ -85,21 +85,21 @@ export function inventoryColumns({
     },
     {
       id: "warehouse",
-      header: "Агуулах",
+      header: "Warehouse",
       cell: ({ row }) => (
         <span className="text-ink-soft">{row.original.warehouse?.name ?? "—"}</span>
       ),
     },
     {
       id: "quantity",
-      header: "Нийт",
+      header: "Total",
       cell: ({ row }) => (
         <span className="tabular-nums">{formatNumber(row.original.quantity)}</span>
       ),
     },
     {
       id: "reservedQuantity",
-      header: "Барьсан",
+      header: "Reserved",
       cell: ({ row }) => (
         <span className="tabular-nums text-muted">
           {formatNumber(row.original.reservedQuantity)}
@@ -108,7 +108,7 @@ export function inventoryColumns({
     },
     {
       id: "availableQuantity",
-      header: "Боломжит",
+      header: "Available",
       cell: ({ row }) => {
         const available = row.original.availableQuantity;
         const hint = availableHint(available);
@@ -127,7 +127,7 @@ export function inventoryColumns({
   if (canAdjust) {
     columns.push({
       id: "actions",
-      header: "Үйлдэл",
+      header: "Actions",
       cell: ({ row }) => (
         <Button
           variant="secondary"
@@ -135,7 +135,7 @@ export function inventoryColumns({
           type="button"
           onClick={() => onAdjust(row.original)}
         >
-          Тохируулах
+          Adjust
         </Button>
       ),
     });

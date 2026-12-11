@@ -5,11 +5,11 @@
 
 export type ProductStatus = "draft" | "active" | "archived";
 
-/** Статусын сонголт — `StatusBadge` өөрөө монгол нэрийг мэднэ. */
+/** Төлөвийн сонголт — `StatusBadge` өөрөө монгол нэрийг мэднэ. */
 export const PRODUCT_STATUS_OPTIONS: { value: ProductStatus; label: string }[] = [
-  { value: "draft", label: "Ноорог" },
-  { value: "active", label: "Идэвхтэй" },
-  { value: "archived", label: "Архивласан" },
+  { value: "draft", label: "Draft" },
+  { value: "active", label: "Active" },
+  { value: "archived", label: "Archived" },
 ];
 
 /** Backend зөвхөн энэ хоёр хэлийг зөвшөөрнө (`cleanTranslations`). */
@@ -17,7 +17,7 @@ export const PRODUCT_LOCALES = ["mn", "en"] as const;
 export type ProductLocale = (typeof PRODUCT_LOCALES)[number];
 
 export const LOCALE_LABELS: Record<ProductLocale, string> = {
-  mn: "Монгол",
+  mn: "Mongolian",
   en: "English",
 };
 

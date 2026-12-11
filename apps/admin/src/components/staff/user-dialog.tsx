@@ -22,15 +22,15 @@ const schema = z.object({
   username: z
     .string()
     .trim()
-    .min(1, "Нэвтрэх нэрийг оруулна уу")
-    .regex(/^[a-zA-Z0-9._-]+$/, "Нэвтрэх нэр зөвхөн латин үсэг, тоо, цэг агуулна"),
-  name: z.string().trim().min(1, "Нэрийг оруулна уу"),
-  initials: z.string().trim().max(5, "Товчлол 5 тэмдэгтээс хэтрэхгүй"),
+    .min(1, "Enter a username")
+    .regex(/^[a-zA-Z0-9._-]+$/, "The username may only contain letters, numbers and dots"),
+  name: z.string().trim().min(1, "Enter a name"),
+  initials: z.string().trim().max(5, "Initials cannot exceed 5 characters"),
   password: z
     .string()
     .refine(
       (value) => value === "" || value.length >= MIN_PASSWORD_LENGTH,
-      `Нууц үг дор хаяж ${MIN_PASSWORD_LENGTH} тэмдэгт байна`,
+      `The password must be at least ${MIN_PASSWORD_LENGTH} characters`,
     ),
   active: z.boolean(),
   roles: z.array(z.string()),
@@ -60,7 +60,7 @@ function valuesOf(user: StaffUser | null): UserValues {
 }
 
 /**
- * Ажилтан нэмэх/засах цонх. Нууц үгийг хэзээ ч буцааж харуулахгүй —
+ * Add staff/засах цонх. Passwordийг хэзээ ч буцааж харуулахгүй —
  * засахад хоосон орхивол backend дээр хуучин нууц үг хэвээр үлдэнэ.
  */
 export function UserDialog({
@@ -95,7 +95,7 @@ export function UserDialog({
 
   async function onSubmit(values: UserValues) {
     if (!user && !values.password) {
-      setError("password", { message: "Шинэ ажилтанд нууц үг заавал оруулна" });
+      setError("password", { message: "A password is required for a new staff member" });
       return;
     }
     try {
@@ -113,16 +113,16 @@ export function UserDialog({
     <Dialog
       open={open}
       onClose={onClose}
-      title={user ? "Ажилтан засах" : "Ажилтан нэмэх"}
-      description="Ажилтан сонгосон бүх дүрийнхээ эрхийг нэгтгэж авна."
+      title={user ? "Edit staff member" : "Add staff"}
+      description="A staff member receives the combined permissions of every role selected."
       className="max-w-2xl"
       footer={
         <>
           <Button variant="secondary" type="button" onClick={onClose} disabled={isSubmitting}>
-            Болих
+            Cancel
           </Button>
           <Button type="submit" form={formId} loading={isSubmitting}>
-            Хадгалах
+            Save
           </Button>
         </>
       }
@@ -134,7 +134,7 @@ export function UserDialog({
         noValidate
       >
         <FormField
-          label="Нэвтрэх нэр"
+          label="Username"
           htmlFor="staffUsername"
           error={errors.username?.message}
           required
@@ -147,15 +147,15 @@ export function UserDialog({
           />
         </FormField>
 
-        <FormField label="Нэр" htmlFor="staffName" error={errors.name?.message} required>
+        <FormField label="Name" htmlFor="staffName" error={errors.name?.message} required>
           <Input id="staffName" invalid={Boolean(errors.name)} {...register("name")} />
         </FormField>
 
         <FormField
-          label="Товчлол"
+          label="Initials"
           htmlFor="staffInitials"
           error={errors.initials?.message}
-          hint="Дээд мөрөнд харагдах 2 үсэг, жишээ: БГ"
+          hint="Two letters shown in the top bar, e.g. BG"
         >
           <Input
             id="staffInitials"
@@ -166,10 +166,10 @@ export function UserDialog({
         </FormField>
 
         <FormField
-          label="Нууц үг"
+          label="Password"
           htmlFor="staffPassword"
           error={errors.password?.message}
-          hint={user ? "Хоосон орхивол хуучин нууц үг хэвээр үлдэнэ" : "Дор хаяж 8 тэмдэгт"}
+          hint={user ? "Leave empty to keep the current password" : "At least 8 characters"}
           required={!user}
         >
           <div className="relative">
@@ -184,7 +184,7 @@ export function UserDialog({
             <button
               type="button"
               onClick={() => setShowPassword((value) => !value)}
-              aria-label={showPassword ? "Нууц үгийг нуух" : "Нууц үгийг харуулах"}
+              aria-label={showPassword ? "Hide password" : "Show password"}
               className="absolute right-2 top-1/2 -translate-y-1/2 rounded-md p-1.5 text-muted hover:text-ink"
             >
               {showPassword ? (
@@ -197,10 +197,10 @@ export function UserDialog({
         </FormField>
 
         <fieldset className="space-y-2 sm:col-span-2">
-          <legend className="text-xs font-medium text-ink-soft">Дүр</legend>
+          <legend className="text-xs font-medium text-ink-soft">Role</legend>
           {roles.length === 0 ? (
             <p className="text-xs text-muted">
-              Дүр бүртгэгдээгүй байна. “Дүр” табаас эхлээд дүр үүсгэнэ үү.
+              No roles yet. Create one from the “Roles” tab first.
             </p>
           ) : (
             <div className="grid gap-2 sm:grid-cols-2">
@@ -225,7 +225,7 @@ export function UserDialog({
 
         <label className="flex items-center gap-2 text-sm text-ink sm:col-span-2">
           <input type="checkbox" className="size-4 accent-[var(--color-ink)]" {...register("active")} />
-          Идэвхтэй (системд нэвтэрч чадна)
+          Active (can sign in)
         </label>
       </form>
     </Dialog>

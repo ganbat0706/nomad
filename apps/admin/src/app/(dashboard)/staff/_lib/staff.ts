@@ -24,7 +24,7 @@ export type Role = {
   key: string;
   label: string;
   nameZh: string;
-  /** Системийн үндсэн дүр — backend засах ч, устгах ч зөвшөөрөхгүй. */
+  /** Systemийн үндсэн дүр — backend засах ч, устгах ч зөвшөөрөхгүй. */
   builtin: boolean;
   /** Эрхийн түлхүүрүүд. */
   permissions: string[];
@@ -47,13 +47,13 @@ export type PermissionGroup = {
 
 /** `POST /core/permission/list`-ээс ирэх бүлгийн монгол нэрс. */
 const GROUP_LABELS: Record<string, string> = {
-  dashboard: "Хяналтын самбар",
-  catalog: "Каталог",
-  inventory: "Агуулах",
-  sales: "Худалдаа",
-  marketing: "Маркетинг",
-  content: "Контент",
-  settings: "Тохиргоо",
+  dashboard: "Dashboard",
+  catalog: "Catalog",
+  inventory: "Warehouse",
+  sales: "Commerce",
+  marketing: "Marketing",
+  content: "Content",
+  settings: "Setting",
 };
 
 export function permissionGroupLabel(group: string): string {

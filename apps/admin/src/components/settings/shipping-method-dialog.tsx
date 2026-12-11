@@ -17,27 +17,27 @@ const schema = z.object({
   code: z
     .string()
     .trim()
-    .min(1, "Кодыг оруулна уу")
-    .max(50, "Код 50 тэмдэгтээс хэтрэхгүй")
-    .regex(/^[a-z0-9_-]+$/, "Код зөвхөн латин жижиг үсэг, тоо, зураас агуулна"),
-  name: z.string().trim().min(1, "Нэрийг оруулна уу").max(200, "Нэр 200 тэмдэгтээс хэтрэхгүй"),
+    .min(1, "Enter a code")
+    .max(50, "Code cannot exceed 50 characters")
+    .regex(/^[a-z0-9_-]+$/, "The code may only contain lowercase letters, numbers and hyphens"),
+  name: z.string().trim().min(1, "Enter a name").max(200, "Name cannot exceed 200 characters"),
   description: z.string().trim(),
   price: z
-    .number({ message: "Үнийг тоогоор оруулна уу" })
-    .int("Үнэ бүхэл тоо байна")
-    .min(0, "Үнэ сөрөг байж болохгүй"),
+    .number({ message: "Enter the price as a number" })
+    .int("The price must be a whole number")
+    .min(0, "The price cannot be negative"),
   freeAbove: z
-    .number({ message: "Босгыг тоогоор оруулна уу" })
-    .int("Босго бүхэл тоо байна")
-    .min(0, "Босго сөрөг байж болохгүй"),
+    .number({ message: "Enter the threshold as a number" })
+    .int("The threshold must be a whole number")
+    .min(0, "The threshold cannot be negative"),
   estimatedDays: z
-    .number({ message: "Хоногийг тоогоор оруулна уу" })
-    .int("Хоног бүхэл тоо байна")
-    .min(0, "Хоног сөрөг байж болохгүй"),
+    .number({ message: "Enter the number of days" })
+    .int("Days must be a whole number")
+    .min(0, "Days cannot be negative"),
   sortOrder: z
-    .number({ message: "Эрэмбийг тоогоор оруулна уу" })
-    .int("Эрэмбэ бүхэл тоо байна")
-    .min(0, "Эрэмбэ сөрөг байж болохгүй"),
+    .number({ message: "Enter the sort order as a number" })
+    .int("The sort order must be a whole number")
+    .min(0, "The sort order cannot be negative"),
   isDisabled: z.boolean(),
 });
 
@@ -68,7 +68,7 @@ function valuesOf(method: ShippingMethod | null): ShippingValues {
   };
 }
 
-/** Хүргэлтийн арга нэмэх/засах цонх. Нэмэх, устгах аль аль нь `shippingMethod.update` эрхээр явна. */
+/** Add shipping method/засах цонх. Нэмэх, устгах аль аль нь `shippingMethod.update` эрхээр явна. */
 export function ShippingMethodDialog({
   open,
   method,
@@ -108,16 +108,16 @@ export function ShippingMethodDialog({
     <Dialog
       open={open}
       onClose={onClose}
-      title={method ? "Хүргэлтийн арга засах" : "Хүргэлтийн арга нэмэх"}
-      description="Үнэ төгрөгөөр, бүхэл тоогоор бичнэ."
+      title={method ? "Edit shipping method" : "Add shipping method"}
+      description="Prices are whole tugriks."
       className="max-w-2xl"
       footer={
         <>
           <Button variant="secondary" type="button" onClick={onClose} disabled={isSubmitting}>
-            Болих
+            Cancel
           </Button>
           <Button type="submit" form={formId} loading={isSubmitting}>
-            Хадгалах
+            Save
           </Button>
         </>
       }
@@ -129,20 +129,20 @@ export function ShippingMethodDialog({
         noValidate
       >
         <FormField
-          label="Код"
+          label="Code"
           htmlFor="shippingCode"
           error={errors.code?.message}
-          hint="Жишээ: standard, express"
+          hint="Example: standard, express"
           required
         >
           <Input id="shippingCode" invalid={Boolean(errors.code)} {...register("code")} />
         </FormField>
 
-        <FormField label="Нэр" htmlFor="shippingName" error={errors.name?.message} required>
+        <FormField label="Name" htmlFor="shippingName" error={errors.name?.message} required>
           <Input id="shippingName" invalid={Boolean(errors.name)} {...register("name")} />
         </FormField>
 
-        <FormField label="Үнэ (₮)" htmlFor="shippingPrice" error={errors.price?.message}>
+        <FormField label="Price (₮)" htmlFor="shippingPrice" error={errors.price?.message}>
           <Input
             id="shippingPrice"
             type="number"
@@ -153,10 +153,10 @@ export function ShippingMethodDialog({
         </FormField>
 
         <FormField
-          label="Үнэгүй болох дүн (₮)"
+          label="Free shipping over (₮)"
           htmlFor="shippingFreeAbove"
           error={errors.freeAbove?.message}
-          hint="0 бол хэзээ ч үнэгүй болохгүй"
+          hint="0 means shipping is never free"
         >
           <Input
             id="shippingFreeAbove"
@@ -168,7 +168,7 @@ export function ShippingMethodDialog({
         </FormField>
 
         <FormField
-          label="Хүргэх хугацаа (хоног)"
+          label="Delivery time (days)"
           htmlFor="shippingDays"
           error={errors.estimatedDays?.message}
         >
@@ -181,7 +181,7 @@ export function ShippingMethodDialog({
           />
         </FormField>
 
-        <FormField label="Эрэмбэ" htmlFor="shippingSortOrder" error={errors.sortOrder?.message}>
+        <FormField label="Sort order" htmlFor="shippingSortOrder" error={errors.sortOrder?.message}>
           <Input
             id="shippingSortOrder"
             type="number"
@@ -192,7 +192,7 @@ export function ShippingMethodDialog({
         </FormField>
 
         <FormField
-          label="Тайлбар"
+          label="Description"
           htmlFor="shippingDescription"
           error={errors.description?.message}
           className="sm:col-span-2"
@@ -206,7 +206,7 @@ export function ShippingMethodDialog({
             className="size-4 accent-[var(--color-ink)]"
             {...register("isDisabled")}
           />
-          Идэвхгүй болгох (төлбөр төлөх хэсэгт санал болгохгүй)
+          Disabled (not offered at checkout)
         </label>
       </form>
     </Dialog>

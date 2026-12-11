@@ -1,6 +1,6 @@
 import type { LucideIcon } from "lucide-react";
 
-/** Хяналтын самбарын тоон карт — шошго, дүн, нэг мөр тайлбар. */
+/** Dashboardын тоон карт — шошго, дүн, нэг мөр тайлбар. */
 export function StatCard({
   label,
   value,

@@ -8,14 +8,14 @@ import { totalQuantity, type Order } from "@/app/(dashboard)/orders/_lib/order";
 const helper = adminColumnHelper<Order>();
 
 /**
- * Захиалгын жагсаалтын багана. Эрэмбэ, шүүлтийг backend хийдэг тул багана
+ * Захиалгын жагсаалтын багана. Sort order, шүүлтийг backend хийдэг тул багана
  * бүр `display` — `id` нь backend-ийн fieldName (camelCase) -тэй тэнцүү байх
  * ёстой, эс бөгөөс эрэмбэлэх дарцаг буруу талбар руу очно.
  */
 export const orderColumns: AdminColumnDef<Order>[] = [
   helper.display({
     id: "orderNumber",
-    header: "Дугаар",
+    header: "Number",
     cell: ({ row }) => (
       <span className="font-medium text-ink">
         {row.original.orderNumber || "—"}
@@ -24,7 +24,7 @@ export const orderColumns: AdminColumnDef<Order>[] = [
   }),
   helper.display({
     id: "createdAt",
-    header: "Огноо",
+    header: "Date",
     cell: ({ row }) => (
       <span className="whitespace-nowrap text-muted">
         {formatDateTime(row.original.createdAt)}
@@ -33,7 +33,7 @@ export const orderColumns: AdminColumnDef<Order>[] = [
   }),
   helper.display({
     id: "customer",
-    header: "Хэрэглэгч",
+    header: "Customer",
     cell: ({ row }) => {
       const order = row.original;
       const name =
@@ -41,7 +41,7 @@ export const orderColumns: AdminColumnDef<Order>[] = [
         order.receiverName.trim() ||
         order.customer?.email ||
         order.customerEmail ||
-        "Зочин";
+        "Guest";
       const phone = order.receiverPhone || order.customer?.phone || "";
       return (
         <div className="min-w-32">
@@ -53,16 +53,16 @@ export const orderColumns: AdminColumnDef<Order>[] = [
   }),
   helper.display({
     id: "itemCount",
-    header: "Бараа",
+    header: "Product",
     cell: ({ row }) => (
       <span className="text-muted">
-        {formatNumber(totalQuantity(row.original.items))} ш
+        {formatNumber(totalQuantity(row.original.items))} pcs
       </span>
     ),
   }),
   helper.display({
     id: "grandTotal",
-    header: "Нийт дүн",
+    header: "Grand total",
     cell: ({ row }) => (
       <span className="whitespace-nowrap font-medium text-ink">
         {formatPrice(row.original.grandTotal)}
@@ -71,12 +71,12 @@ export const orderColumns: AdminColumnDef<Order>[] = [
   }),
   helper.display({
     id: "status",
-    header: "Төлөв",
+    header: "Status",
     cell: ({ row }) => <StatusBadge status={row.original.status} />,
   }),
   helper.display({
     id: "paymentStatus",
-    header: "Төлбөр",
+    header: "Payment",
     cell: ({ row }) => <StatusBadge status={row.original.paymentStatus} />,
   }),
 ];

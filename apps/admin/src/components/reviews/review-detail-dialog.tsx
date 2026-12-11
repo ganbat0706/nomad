@@ -41,7 +41,7 @@ export function ReviewDetailDialog({
         method: "PUT",
         body: { status },
       });
-      toast.success(response.responseMsg || "Төлөв шинэчлэгдлээ");
+      toast.success(response.responseMsg || "Status updated");
       onChanged();
       onClose();
     } catch (error) {
@@ -56,7 +56,7 @@ export function ReviewDetailDialog({
     setPending("delete");
     try {
       const response = await apiDelete("review", review.id);
-      toast.success(response.responseMsg || "Устгалаа");
+      toast.success(response.responseMsg || "Deleted");
       onChanged();
       onClose();
     } catch (error) {
@@ -73,7 +73,7 @@ export function ReviewDetailDialog({
     <Dialog
       open
       onClose={busy ? () => undefined : onClose}
-      title="Сэтгэгдлийн дэлгэрэнгүй"
+      title="Review details"
       className="max-w-xl"
       footer={
         <>
@@ -87,7 +87,7 @@ export function ReviewDetailDialog({
               className="mr-auto"
             >
               <Trash2 className="size-4 text-accent" aria-hidden />
-              Устгах
+              Delete
             </Button>
           ) : null}
           {canUpdate ? (
@@ -100,7 +100,7 @@ export function ReviewDetailDialog({
                 disabled={busy && pending !== "rejected"}
               >
                 <X className="size-4" aria-hidden />
-                Татгалзах
+                Reject
               </Button>
               <Button
                 type="button"
@@ -109,12 +109,12 @@ export function ReviewDetailDialog({
                 disabled={busy && pending !== "approved"}
               >
                 <Check className="size-4" aria-hidden />
-                Зөвшөөрөх
+                Approve
               </Button>
             </>
           ) : (
             <Button variant="secondary" type="button" onClick={onClose}>
-              Хаах
+              Close
             </Button>
           )}
         </>
@@ -129,13 +129,13 @@ export function ReviewDetailDialog({
 
         <dl className="grid gap-x-4 gap-y-2 text-sm sm:grid-cols-2">
           <div>
-            <dt className="text-xs text-muted">Бараа</dt>
+            <dt className="text-xs text-muted">Product</dt>
             <dd className="text-ink">{name}</dd>
           </div>
           <div>
-            <dt className="text-xs text-muted">Хэрэглэгч</dt>
+            <dt className="text-xs text-muted">Customer</dt>
             <dd className="text-ink">
-              {review.customer?.name || review.authorName || "Зочин"}
+              {review.customer?.name || review.authorName || "Guest"}
               {review.customer?.email ? (
                 <span className="block text-xs text-muted">{review.customer.email}</span>
               ) : null}
@@ -144,9 +144,9 @@ export function ReviewDetailDialog({
         </dl>
 
         <div>
-          <p className="t-label mb-1">Сэтгэгдэл</p>
+          <p className="t-label mb-1">Review</p>
           <p className="whitespace-pre-wrap rounded-md border border-line bg-canvas px-3 py-2.5 text-sm text-ink">
-            {review.body.trim() || "Текст оруулаагүй байна."}
+            {review.body.trim() || "No text entered."}
           </p>
         </div>
       </div>

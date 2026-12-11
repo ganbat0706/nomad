@@ -3,7 +3,7 @@ import { PermissionDenied } from "@/components/permission-denied";
 import { requireSession } from "@/lib/auth";
 import { hasPermission } from "@/lib/permissions";
 
-export const metadata = { title: "Хөнгөлөлт" };
+export const metadata = { title: "Discount" };
 
 /** Хөнгөлөлтийн кодууд. Эрх: coupon.list|create|update|delete. */
 export default async function CouponsPage() {
@@ -12,8 +12,8 @@ export default async function CouponsPage() {
   if (!hasPermission(permissions, "coupon.list")) {
     return (
       <PermissionDenied
-        title="Хөнгөлөлт"
-        description="Хөнгөлөлтийн кодууд харах эрх танд олгогдоогүй байна. Системийн админд хандана уу."
+        title="Coupons"
+        description="You do not have permission to view coupons. Contact your system administrator."
       />
     );
   }

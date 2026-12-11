@@ -22,25 +22,25 @@ const schema = z.object({
   slug: z
     .string()
     .trim()
-    .min(1, "Slug-ийг бөглөнө үү")
-    .max(160, "Slug хэт урт байна")
-    .regex(/^[a-z0-9-]+$/, "Slug нь зөвхөн латин жижиг үсэг, тоо, зураас (-) агуулна"),
+    .min(1, "Enter a slug")
+    .max(160, "Slug is too long")
+    .regex(/^[a-z0-9-]+$/, "Slug may only contain lowercase letters, numbers and hyphens"),
   parentId: z.string(),
   sortOrder: z
     .string()
     .trim()
-    .regex(/^\d+$/, "Эрэмбэ нь 0 ба түүнээс дээш бүхэл тоо байна"),
+    .regex(/^\d+$/, "The sort order must be a whole number of 0 or more"),
   isHidden: z.boolean(),
   imageUrl: z
     .string()
     .trim()
     .refine(
       (value) => value === "" || /^(https?:\/\/|\/)/.test(value),
-      "Зургийн хаяг http(s):// эсвэл / тэмдэгтээр эхэлнэ",
+      "The image URL must start with http(s):// or /",
     ),
-  nameMn: z.string().trim().min(1, "Монгол нэрийг бөглөнө үү").max(200, "Нэр хэт урт байна"),
+  nameMn: z.string().trim().min(1, "Enter the Mongolian name").max(200, "Name is too long"),
   descriptionMn: z.string().trim(),
-  nameEn: z.string().trim().max(200, "Нэр хэт урт байна"),
+  nameEn: z.string().trim().max(200, "Name is too long"),
   descriptionEn: z.string().trim(),
 });
 
@@ -75,7 +75,7 @@ function toFormValues(category: Category | null): CategoryFormValues {
 }
 
 /**
- * Ангилал нэмэх/засах модал. mn ба en орчуулгыг нэг дор бөглөнө — нэр нь
+ * Category нэмэх/засах модал. mn ба en орчуулгыг нэг дор бөглөнө — нэр нь
  * хоосон хэлийг backend рүү огт илгээхгүй (backend хоосон нэрийг татгалздаг).
  *
  * Эцэг компонент энэ модалыг зөвхөн нээлттэй үед л render хийдэг тул
@@ -130,10 +130,10 @@ export function CategoryFormDialog({
     try {
       if (category) {
         await apiUpdate<Category>("category", category.id, payload);
-        toast.success("Ангилал шинэчлэгдлээ");
+        toast.success("Category updated");
       } else {
         await apiCreate<Category>("category", payload);
-        toast.success("Ангилал нэмэгдлээ");
+        toast.success("Category added");
       }
       onSaved();
     } catch (caught) {
@@ -147,16 +147,16 @@ export function CategoryFormDialog({
     <Dialog
       open
       onClose={isSubmitting ? () => undefined : onClose}
-      title={category ? "Ангилал засах" : "Шинэ ангилал"}
-      description="Монгол нэр заавал, англи нэр сонголттой. Хоосон орхивол тухайн хэлний орчуулга хадгалагдахгүй."
+      title={category ? "Edit category" : "New category"}
+      description="The Mongolian name is required, English is optional. Languages left empty are not saved."
       className="max-w-2xl"
       footer={
         <>
           <Button variant="secondary" type="button" onClick={onClose} disabled={isSubmitting}>
-            Болих
+            Cancel
           </Button>
           <Button type="submit" form={FORM_ID} loading={isSubmitting}>
-            Хадгалах
+            Save
           </Button>
         </>
       }
@@ -187,9 +187,9 @@ export function CategoryFormDialog({
             />
           </FormField>
 
-          <FormField label="Эцэг ангилал" htmlFor="parentId" error={errors.parentId?.message}>
+          <FormField label="Parent category" htmlFor="parentId" error={errors.parentId?.message}>
             <Select id="parentId" invalid={Boolean(errors.parentId)} {...register("parentId")}>
-              <option value="">Эцэггүй (үндсэн ангилал)</option>
+              <option value="">No parent (top level)</option>
               {parentOptions.map((item) => (
                 <option key={item.id} value={item.id}>
                   {categoryName(item)} ({item.slug})
@@ -199,10 +199,10 @@ export function CategoryFormDialog({
           </FormField>
 
           <FormField
-            label="Эрэмбэ"
+            label="Sort order"
             htmlFor="sortOrder"
             error={errors.sortOrder?.message}
-            hint="Бага тоотой нь эхэнд харагдана"
+            hint="Lower numbers appear first"
             required
           >
             <Input
@@ -214,10 +214,10 @@ export function CategoryFormDialog({
           </FormField>
 
           <FormField
-            label="Зургийн хаяг"
+            label="Image URL"
             htmlFor="imageUrl"
             error={errors.imageUrl?.message}
-            hint="Сонголттой"
+            hint="Optional"
           >
             <Input
               id="imageUrl"
@@ -235,15 +235,15 @@ export function CategoryFormDialog({
             className="size-4 rounded border-line-strong accent-[var(--color-ink)]"
             {...register("isHidden")}
           />
-          Дэлгүүрт харуулахгүй (нуух)
+          Hidden from the store
         </label>
 
         <fieldset className="space-y-3 rounded-md border border-line p-3">
-          <legend className="t-label px-1">Монгол</legend>
-          <FormField label="Нэр" htmlFor="nameMn" error={errors.nameMn?.message} required>
+          <legend className="t-label px-1">Mongolian</legend>
+          <FormField label="Name" htmlFor="nameMn" error={errors.nameMn?.message} required>
             <Input id="nameMn" invalid={Boolean(errors.nameMn)} {...register("nameMn")} />
           </FormField>
-          <FormField label="Тайлбар" htmlFor="descriptionMn" error={errors.descriptionMn?.message}>
+          <FormField label="Description" htmlFor="descriptionMn" error={errors.descriptionMn?.message}>
             <Textarea
               id="descriptionMn"
               className="min-h-16"
@@ -254,11 +254,11 @@ export function CategoryFormDialog({
         </fieldset>
 
         <fieldset className="space-y-3 rounded-md border border-line p-3">
-          <legend className="t-label px-1">Англи</legend>
-          <FormField label="Нэр" htmlFor="nameEn" error={errors.nameEn?.message}>
+          <legend className="t-label px-1">English</legend>
+          <FormField label="Name" htmlFor="nameEn" error={errors.nameEn?.message}>
             <Input id="nameEn" invalid={Boolean(errors.nameEn)} {...register("nameEn")} />
           </FormField>
-          <FormField label="Тайлбар" htmlFor="descriptionEn" error={errors.descriptionEn?.message}>
+          <FormField label="Description" htmlFor="descriptionEn" error={errors.descriptionEn?.message}>
             <Textarea
               id="descriptionEn"
               className="min-h-16"

@@ -12,7 +12,7 @@ import { Button } from "@/components/ui/button";
 import type { Product } from "@/app/(dashboard)/products/types";
 
 /**
- * Хувилбарууд — зөвхөн хадгалагдсан бараан дээр. Мөр бүр мөрөндөө засагдах
+ * Variantууд — зөвхөн хадгалагдсан бараан дээр. Мөр бүр мөрөндөө засагдах
  * ба өөрчлөлт бүрийн дараа хуудсыг сервер талаас дахин уншина.
  */
 export function ProductVariantsSection({
@@ -39,13 +39,13 @@ export function ProductVariantsSection({
 
   return (
     <FormSection
-      title="Хувилбар"
-      description="Худалдан авагчийн сонгодог нэгж. Үнэ нь бараан дээр биш, хувилбар дээр байна."
+      title="Variant"
+      description="What a shopper actually picks. The price lives on the variant, not the product."
       actions={
         canCreate && hasOptions ? (
           <Button type="button" variant="secondary" size="sm" onClick={() => setGenerating(true)}>
             <Sparkles className="size-4" aria-hidden />
-            Хослолоор автоматаар үүсгэх
+            Generate combinations
           </Button>
         ) : null
       }
@@ -53,11 +53,11 @@ export function ProductVariantsSection({
       {variants.length === 0 ? (
         <EmptyState
           icon={Boxes}
-          title="Хувилбар алга"
+          title="No variants"
           description={
             hasOptions
-              ? "“Хослолоор автоматаар үүсгэх” товчоор бүх хослолыг нэг дор үүсгэнэ."
-              : "Эхлээд “Сонголт” хэсэгт Size, Color зэрэг сонголт нэмж хадгална уу."
+              ? "Use “Generate combinations” to create every combination at once."
+              : "First add options such as Size or Color in the “Options” section and save."
           }
         />
       ) : (
@@ -69,19 +69,19 @@ export function ProductVariantsSection({
                   SKU
                 </th>
                 <th scope="col" className="t-label px-3 py-2.5 text-left">
-                  Сонголт
+                  Option
                 </th>
                 <th scope="col" className="t-label px-3 py-2.5 text-left">
-                  Үнэ
+                  Price
                 </th>
                 <th scope="col" className="t-label px-3 py-2.5 text-left">
-                  Хуучин үнэ
+                  Compare-at price
                 </th>
                 <th scope="col" className="t-label px-3 py-2.5 text-center">
-                  Идэвхгүй
+                  Inactive
                 </th>
                 <th scope="col" className="t-label px-3 py-2.5 text-right">
-                  Үйлдэл
+                  Actions
                 </th>
               </tr>
             </thead>

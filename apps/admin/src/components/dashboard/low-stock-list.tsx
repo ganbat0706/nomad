@@ -7,20 +7,20 @@ import { formatNumber } from "@/lib/format";
 import { DashboardSection } from "./dashboard-section";
 import type { DashboardLowStockItem } from "./types";
 
-/** Үлдэгдэл дууссан/дуусах дөхсөн вариантууд. */
+/** Stock дууссан/дуусах дөхсөн вариантууд. */
 export function LowStockList({ items }: { items: DashboardLowStockItem[] }) {
   return (
     <DashboardSection
-      title="Дуусаж буй бараа"
+      title="Low stock"
       meta={items.length > 0 ? `${formatNumber(items.length)} SKU` : undefined}
       href="/inventory"
-      linkLabel="Агуулах"
+      linkLabel="Warehouse"
     >
       {items.length === 0 ? (
         <EmptyState
           icon={PackageCheck}
-          title="Үлдэгдэл хэвийн"
-          description="Одоогоор дуусах дөхсөн бараа алга."
+          title="Stock is healthy"
+          description="Nothing is running low right now."
           className="py-10"
         />
       ) : (
@@ -31,7 +31,7 @@ export function LowStockList({ items }: { items: DashboardLowStockItem[] }) {
               className="flex items-center justify-between gap-3 px-4 py-2 text-sm"
             >
               <span className="min-w-0 flex-1 truncate font-mono text-xs text-ink">
-                {item.sku || "SKU байхгүй"}
+                {item.sku || "No SKU"}
               </span>
               <span
                 className={cn(
@@ -41,7 +41,7 @@ export function LowStockList({ items }: { items: DashboardLowStockItem[] }) {
                     : "border-warning/30 bg-warning-soft text-warning",
                 )}
               >
-                {item.available <= 0 ? "Дууссан" : `${formatNumber(item.available)} ш`}
+                {item.available <= 0 ? "Out of stock" : `${formatNumber(item.available)} pcs`}
               </span>
             </li>
           ))}

@@ -49,7 +49,7 @@ export type ListResult<T> = {
   count: number;
 };
 
-/** core_user. Нууц үгийн hash backend-ээс хэзээ ч ирэхгүй. */
+/** core_user. Passwordийн hash backend-ээс хэзээ ч ирэхгүй. */
 export type AdminUser = {
   id: string;
   username: string;

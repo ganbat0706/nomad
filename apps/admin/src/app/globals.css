@@ -18,12 +18,13 @@
   --color-canvas: #fbefe1;
   --color-surface: #ffffff;
 
-  /* Хар бүрхүүл — зүүн цэс ба дээд мөр. Дэлгүүрийн header-тэй нэг хэл. */
-  --color-rail: #111111;
+  /* Бараан бүрхүүл — зүүн цэс ба дээд мөр. Brandbook-ийн charcoal-той ойр:
+     цэвэр хараас зөөлөн, өдөржин ширтэхэд нүд ядраахгүй. */
+  --color-rail: #262320;
   --color-rail-text: #fbefe1;
-  --color-rail-text-muted: #8d8781;
-  --color-rail-line: #262626;
-  --color-rail-hover: #1c1c1c;
+  --color-rail-text-muted: #a9a199;
+  --color-rail-line: #3b3733;
+  --color-rail-hover: #322e2a;
 
   /* Хүрээ: panel-д `line`, хүснэгтийн мөр хооронд `line-soft` */
   --color-line: #e5dccf;

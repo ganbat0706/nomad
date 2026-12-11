@@ -19,7 +19,7 @@ import { adminTableFeatures, type AdminColumnDef } from "@/lib/table";
 import { usePersistedValue } from "@/lib/use-persisted-value";
 import type { Sort } from "@/lib/types";
 
-const DENSITY_KEY = "nomad-admin:table-density";
+const DENSITY_KEY = "redline-admin:table-density";
 const DENSITY_VALUES = ["compact", "comfortable"] as const;
 
 export type DataTableProps<TData extends RowData> = {
@@ -106,7 +106,7 @@ export function DataTable<TData extends RowData>({
   // Ачаалж байх үед skeleton мөрүүд хүснэгтийн бүтцийг барина.
   const showStates = !loading && (Boolean(error) || rows.length === 0);
   const cellPad = DENSITY_CELL[density];
-  // Тоон багана болон үйлдлийн багана үргэлж баруун талдаа тэгшилнэ.
+  // Qtyн багана болон үйлдлийн багана үргэлж баруун талдаа тэгшилнэ.
   const rightAligned = new Set([...numericFields, "actions"]);
 
   function toggleSort(columnId: string) {
@@ -116,7 +116,9 @@ export function DataTable<TData extends RowData>({
   }
 
   return (
-    <div className="panel overflow-hidden">
+    // Эцэг нь `flex min-h-0 flex-1 flex-col` бол хүснэгт үлдсэн өндрийг дүүргэнэ;
+    // эс бөгөөс агуулгынхаа хэрээр л өндөрсөнө.
+    <div className="panel flex min-h-0 flex-1 flex-col overflow-hidden">
       {filters ? (
         <div
           className={cn(
@@ -140,7 +142,7 @@ export function DataTable<TData extends RowData>({
       {/* Мөр байхгүй үед хүснэгт зурахгүй — эс бөгөөс утсан дээр хоосон
           төлөв хэвтээ гүйлгээний цаана үлддэг. */}
       {showStates ? (
-        <div className="border-b border-line last:border-0">
+        <div className="flex min-h-0 flex-1 items-center justify-center border-b border-line last:border-0">
           {error ? (
             <TableError message={error} onRetry={onRetry} />
           ) : (
@@ -153,7 +155,7 @@ export function DataTable<TData extends RowData>({
           )}
         </div>
       ) : (
-        <div className="max-h-[calc(100vh-16rem)] overflow-auto">
+        <div className="min-h-0 flex-1 overflow-auto">
           <table className="w-full border-collapse">
             {table.getHeaderGroups().map((group) => (
               <DataTableHead

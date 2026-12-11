@@ -58,7 +58,7 @@ export function VariantRow({
 
   async function handleSave() {
     if (values.sku.trim() === "") {
-      toast.error("Хувилбарын SKU заавал бөглөнө");
+      toast.error("The variant SKU is required");
       return;
     }
     setSaving(true);
@@ -73,7 +73,7 @@ export function VariantRow({
         sortOrder: variant.sortOrder,
       };
       const response = await apiUpdate<ProductVariant>("product/variant", variant.id, payload);
-      toast.success(response.responseMsg || "Хувилбар хадгалагдлаа");
+      toast.success(response.responseMsg || "Variant saved");
       onChanged();
     } catch (error) {
       toast.error(errorMessage(error));
@@ -85,7 +85,7 @@ export function VariantRow({
   async function handleDelete() {
     try {
       const response = await apiDelete("product/variant", variant.id);
-      toast.success(response.responseMsg || "Хувилбар устлаа");
+      toast.success(response.responseMsg || "Variant deleted");
       setConfirming(false);
       onChanged();
     } catch (error) {
@@ -133,7 +133,7 @@ export function VariantRow({
           type="number"
           min={0}
           step={1}
-          aria-label="Үнэ"
+          aria-label="Price"
           value={Number.isFinite(values.price) ? values.price : 0}
           disabled={!canUpdate}
           onChange={(event) => setValues({ ...values, price: event.target.valueAsNumber })}
@@ -145,7 +145,7 @@ export function VariantRow({
           type="number"
           min={0}
           step={1}
-          aria-label="Хуучин үнэ"
+          aria-label="Compare-at price"
           value={Number.isFinite(values.compareAtPrice) ? values.compareAtPrice : 0}
           disabled={!canUpdate}
           onChange={(event) =>
@@ -157,7 +157,7 @@ export function VariantRow({
         <input
           type="checkbox"
           className="size-4 rounded border-line-strong accent-ink"
-          aria-label="Идэвхгүй болгох"
+          aria-label="Disable"
           checked={values.isDisabled}
           disabled={!canUpdate}
           onChange={(event) => setValues({ ...values, isDisabled: event.target.checked })}
@@ -175,7 +175,7 @@ export function VariantRow({
               onClick={handleSave}
             >
               <Save className="size-3.5" aria-hidden />
-              Хадгалах
+              Save
             </Button>
           ) : null}
           {canDelete ? (
@@ -183,7 +183,7 @@ export function VariantRow({
               type="button"
               variant="ghost"
               size="icon"
-              aria-label={`${variant.sku} хувилбарыг устгах`}
+              aria-label={`Delete variant ${variant.sku}`}
               onClick={() => setConfirming(true)}
             >
               <Trash className="size-4 text-accent" aria-hidden />
@@ -195,8 +195,8 @@ export function VariantRow({
           open={confirming}
           onClose={() => setConfirming(false)}
           onConfirm={handleDelete}
-          title="Хувилбар устгах уу?"
-          description={`"${variant.sku}" хувилбарыг устгана. Захиалгад орсон бол устахгүй — оронд нь идэвхгүй болгоно уу.`}
+          title="Delete this variant?"
+          description={`This deletes the variant “${variant.sku}”. Variants already in an order cannot be deleted — disable it instead.`}
         />
       </td>
     </tr>

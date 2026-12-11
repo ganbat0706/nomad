@@ -5,9 +5,9 @@ import { hasPermission } from "./permissions";
 import type { AuthResult, Session } from "./types";
 
 /** Токен — зөвхөн сервер уншина (httpOnly), localStorage ашиглахгүй. */
-export const TOKEN_COOKIE = "nomad_admin_token";
-/** Хэрэглэгч + эрхийн жагсаалт. Мөн httpOnly — UI-г сервер талд бэлдэнэ. */
-export const SESSION_COOKIE = "nomad_admin_session";
+export const TOKEN_COOKIE = "redline_admin_token";
+/** Customer + эрхийн жагсаалт. Мөн httpOnly — UI-г сервер талд бэлдэнэ. */
+export const SESSION_COOKIE = "redline_admin_session";
 
 const DEFAULT_MAX_AGE_SECONDS = 8 * 60 * 60;
 
@@ -25,7 +25,7 @@ export async function getSession(): Promise<Session | null> {
   return parseSession(raw);
 }
 
-/** Хуудас хамгаалах: нэвтрээгүй бол /login руу шилжүүлнэ. */
+/** Page хамгаалах: нэвтрээгүй бол /login руу шилжүүлнэ. */
 export async function requireSession(): Promise<Session> {
   const session = await getSession();
   if (!session) redirect("/login");

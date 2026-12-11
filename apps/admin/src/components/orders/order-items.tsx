@@ -4,22 +4,22 @@ import { formatPrice } from "@/lib/format";
 import type { Order, OrderItem } from "@/app/(dashboard)/orders/_lib/order";
 
 /**
- * Захиалгын барааны мөрүүд. Нэр, сонголт, зураг нь захиалга өгөх үеийн
+ * Order itemsны мөрүүд. Name, сонголт, зураг нь захиалга өгөх үеийн
  * хувилбар (snapshot) тул бараа нь өөрчлөгдсөн ч энд хэвээрээ харагдана.
  */
 export function OrderItems({ order }: { order: Order }) {
   const items = order.items ?? [];
 
   return (
-    <section className="panel overflow-hidden" aria-label="Захиалгын бараа">
+    <section className="panel overflow-hidden" aria-label="Order items">
       <h2 className="border-b border-line px-4 py-3 text-sm font-semibold text-ink">
-        Бараа ({items.length})
+        Product ({items.length})
       </h2>
 
       {items.length === 0 ? (
         <EmptyState
-          title="Барааны мөр алга"
-          description="Энэ захиалгад бүртгэгдсэн бараа олдсонгүй."
+          title="No line items"
+          description="No items are recorded on this order."
         />
       ) : (
         <>
@@ -28,16 +28,16 @@ export function OrderItems({ order }: { order: Order }) {
               <thead>
                 <tr className="border-b border-line bg-canvas/60">
                   <th scope="col" className="t-label px-4 py-2.5 text-left">
-                    Бараа
+                    Product
                   </th>
                   <th scope="col" className="t-label px-3 py-2.5 text-right">
-                    Тоо
+                    Qty
                   </th>
                   <th scope="col" className="t-label px-3 py-2.5 text-right">
-                    Нэгж үнэ
+                    Unit price
                   </th>
                   <th scope="col" className="t-label px-4 py-2.5 text-right">
-                    Дүн
+                    Amount
                   </th>
                 </tr>
               </thead>
@@ -69,7 +69,7 @@ function ItemRow({ item }: { item: OrderItem }) {
                 loading="lazy"
               />
             ) : (
-              <span className="text-[10px] text-muted">Зураггүй</span>
+              <span className="text-[10px] text-muted">No image</span>
             )}
           </span>
           <div className="min-w-0 space-y-0.5">
@@ -84,7 +84,7 @@ function ItemRow({ item }: { item: OrderItem }) {
         </div>
       </td>
       <td className="whitespace-nowrap px-3 py-3 text-right text-ink">
-        {item.quantity} ш
+        {item.quantity} pcs
       </td>
       <td className="whitespace-nowrap px-3 py-3 text-right text-muted">
         {formatPrice(item.unitPrice)}
@@ -100,18 +100,18 @@ function ItemRow({ item }: { item: OrderItem }) {
 function OrderTotals({ order }: { order: Order }) {
   return (
     <dl className="space-y-1.5 border-t border-line px-4 py-3 text-sm">
-      <TotalRow label="Барааны дүн" value={formatPrice(order.subtotal)} />
+      <TotalRow label="Items subtotal" value={formatPrice(order.subtotal)} />
       {order.discountTotal > 0 ? (
         <TotalRow
           label={
-            order.couponCode ? `Хөнгөлөлт (${order.couponCode})` : "Хөнгөлөлт"
+            order.couponCode ? `Discount (${order.couponCode})` : "Discount"
           }
           value={`−${formatPrice(order.discountTotal)}`}
         />
       ) : null}
-      <TotalRow label="Хүргэлт" value={formatPrice(order.shippingTotal)} />
+      <TotalRow label="Shipping" value={formatPrice(order.shippingTotal)} />
       <div className="flex items-center justify-between border-t border-line pt-2">
-        <dt className="font-semibold text-ink">Нийт</dt>
+        <dt className="font-semibold text-ink">Total</dt>
         <dd className="text-base font-semibold text-ink">
           {formatPrice(order.grandTotal)}
         </dd>

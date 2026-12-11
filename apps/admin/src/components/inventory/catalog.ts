@@ -19,7 +19,7 @@ export const EMPTY_CATALOG: Catalog = {
   productById: new Map(),
 };
 
-/** Монгол нэрийг урьтал болгоно, байхгүй бол англи, эцэст нь slug. */
+/** Mongolian нэрийг урьтал болгоно, байхгүй бол англи, эцэст нь slug. */
 export function productName(product: Product | null | undefined): string {
   if (!product) return "—";
   const translations = product.translations ?? [];
@@ -27,7 +27,7 @@ export function productName(product: Product | null | undefined): string {
   return mn?.name ?? translations[0]?.name ?? product.slug;
 }
 
-/** Хувилбарын зураг эхэнд, байхгүй бол барааны эхний зураг. */
+/** Variantын зураг эхэнд, байхгүй бол барааны эхний зураг. */
 export function productImage(
   product: Product | null | undefined,
   variantId?: string,

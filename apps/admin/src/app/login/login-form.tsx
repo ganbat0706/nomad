@@ -21,7 +21,7 @@ const schema = z.object({
 type LoginValues = z.infer<typeof schema>;
 
 /**
- * Нэвтрэлтийн форм. Нууц үг нь /api/session route handler руу л явна —
+ * Нэвтрэлтийн форм. Password нь /api/session route handler руу л явна —
  * тэндээс backend рүү дамжиж, токен httpOnly cookie-д хадгалагдана.
  */
 export function LoginForm({ reason, next }: { reason?: string; next?: string }) {

@@ -12,14 +12,14 @@ import { hasPermission } from "@/lib/permissions";
 
 type TabId = "general" | "shipping";
 
-/** Тохиргооны хуудас — Ерөнхий тохиргоо ба Хүргэлтийн арга. */
+/** Settingны хуудас — General settings ба Shipping method. */
 export function SettingsView({ permissions }: { permissions: string[] }) {
   const tabs: TabItem<TabId>[] = [];
   if (hasPermission(permissions, "setting.list")) {
-    tabs.push({ id: "general", label: "Ерөнхий тохиргоо" });
+    tabs.push({ id: "general", label: "General settings" });
   }
   if (hasPermission(permissions, "shippingMethod.list")) {
-    tabs.push({ id: "shipping", label: "Хүргэлтийн арга" });
+    tabs.push({ id: "shipping", label: "Shipping method" });
   }
 
   const [active, setActive] = useState<TabId>(tabs[0]?.id ?? "general");
@@ -27,12 +27,12 @@ export function SettingsView({ permissions }: { permissions: string[] }) {
   if (tabs.length === 0) {
     return (
       <>
-        <PageHeader title="Тохиргоо" />
+        <PageHeader title="Settings" />
         <div className="panel">
           <EmptyState
             icon={ShieldAlert}
-            title="Харах эрх алга"
-            description="Танд тохиргоо харах эрх олгогдоогүй байна. Админтай холбогдоно уу."
+            title="No access"
+            description="You do not have permission to view settings. Contact your administrator."
           />
         </div>
       </>
@@ -44,10 +44,10 @@ export function SettingsView({ permissions }: { permissions: string[] }) {
   return (
     <>
       <PageHeader
-        title="Тохиргоо"
-        description="Дэлгүүрийн ерөнхий тохиргоо болон хүргэлтийн аргуудыг эндээс удирдана."
+        title="Settings"
+        description="Manage general store settings and shipping methods here."
         tabs={
-          <TabBar items={tabs} value={current} onChange={setActive} label="Тохиргооны хэсэг" />
+          <TabBar items={tabs} value={current} onChange={setActive} label="Settings sections" />
         }
       />
 

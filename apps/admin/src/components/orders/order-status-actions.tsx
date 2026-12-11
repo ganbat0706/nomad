@@ -18,7 +18,7 @@ import {
 } from "@/app/(dashboard)/orders/_lib/order";
 
 /**
- * Төлөв солих, цуцлах. Зөвхөн backend-ийн зөвшөөрдөг дараагийн төлөвүүдийг
+ * Status солих, цуцлах. Зөвхөн backend-ийн зөвшөөрдөг дараагийн төлөвүүдийг
  * товч болгож харуулна — татгалзвал серверийн мессежийг шууд үзүүлнэ.
  * Эрх: `order.update` (төлөв), `order.delete` (цуцлах).
  */
@@ -44,12 +44,12 @@ export function OrderStatusActions({
 
   if (!showForward && !cancellable) {
     return (
-      <section className="panel p-4 print:hidden" aria-label="Захиалгын үйлдэл">
-        <h2 className="text-sm font-semibold text-ink">Үйлдэл</h2>
+      <section className="panel p-4 print:hidden" aria-label="Order actions">
+        <h2 className="text-sm font-semibold text-ink">Actions</h2>
         <p className="mt-2 text-sm text-muted">
           {canUpdate || canDelete
-            ? `"${orderStatusLabel(order.status)}" төлөвөөс цааш шилжих боломжгүй.`
-            : "Захиалгын төлөв солих эрх танд байхгүй."}
+            ? `An order in “${orderStatusLabel(order.status)}” cannot move any further.`
+            : "You do not have permission to change the order status."}
         </p>
       </section>
     );
@@ -62,7 +62,7 @@ export function OrderStatusActions({
         method: "PUT",
         body: { status, note: note.trim() },
       });
-      toast.success(response.responseMsg || "Төлөв шинэчлэгдлээ.");
+      toast.success(response.responseMsg || "Status updated.");
       setNote("");
       router.refresh();
     } catch (cause) {
@@ -78,7 +78,7 @@ export function OrderStatusActions({
       const response = await apiDelete(`order`, order.id, {
         body: { note: note.trim() },
       });
-      toast.success(response.responseMsg || "Захиалга цуцлагдлаа.");
+      toast.success(response.responseMsg || "Order cancelled.");
       setNote("");
       setCancelOpen(false);
       router.refresh();
@@ -90,19 +90,19 @@ export function OrderStatusActions({
   }
 
   return (
-    <section className="panel p-4 print:hidden" aria-label="Захиалгын үйлдэл">
-      <h2 className="text-sm font-semibold text-ink">Төлөв солих</h2>
+    <section className="panel p-4 print:hidden" aria-label="Order actions">
+      <h2 className="text-sm font-semibold text-ink">Change status</h2>
       <p className="mt-1 text-xs text-muted">
-        Одоогийн төлөв: {orderStatusLabel(order.status)}
+        Current status: {orderStatusLabel(order.status)}
       </p>
 
       <div className="mt-3 space-y-1.5">
-        <Label htmlFor="order-status-note">Тэмдэглэл (заавал биш)</Label>
+        <Label htmlFor="order-status-note">Note (optional)</Label>
         <Textarea
           id="order-status-note"
           value={note}
           onChange={(event) => setNote(event.target.value)}
-          placeholder="Төлөв өөрчлөх шалтгаан, хүргэлтийн мэдээлэл..."
+          placeholder="Reason for the change, delivery details..."
           className="min-h-20 text-sm"
           disabled={pending !== null}
         />
@@ -119,7 +119,7 @@ export function OrderStatusActions({
                 disabled={pending !== null}
                 onClick={() => changeStatus(status)}
               >
-                {orderStatusLabel(status)} болгох
+                Mark as {orderStatusLabel(status)}
               </Button>
             ))
           : null}
@@ -131,7 +131,7 @@ export function OrderStatusActions({
             disabled={pending !== null}
             onClick={() => setCancelOpen(true)}
           >
-            Захиалга цуцлах
+            Cancel order
           </Button>
         ) : null}
       </div>
@@ -140,10 +140,10 @@ export function OrderStatusActions({
         open={cancelOpen}
         onClose={() => setCancelOpen(false)}
         onConfirm={cancelOrder}
-        title="Захиалга цуцлах уу?"
-        description={`${order.orderNumber} захиалгыг цуцлахад барьсан үлдэгдэл суларч, бараа дахин худалдаанд гарна. Энэ үйлдлийг буцаах боломжгүй.`}
-        confirmLabel="Цуцлах"
-        cancelLabel="Болих"
+        title="Cancel this order?"
+        description={`Cancelling order ${order.orderNumber} releases the reserved stock and puts the items back on sale. This cannot be undone.`}
+        confirmLabel="Cancel"
+        cancelLabel="Cancel"
       />
     </section>
   );

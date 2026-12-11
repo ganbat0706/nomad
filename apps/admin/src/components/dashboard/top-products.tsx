@@ -7,7 +7,7 @@ import { DashboardSection } from "./dashboard-section";
 import type { DashboardTopProduct } from "./types";
 
 /**
- * Энэ сард хамгийн их зарагдсан бараа. Хэвтээ зурвас нь хамгийн их
+ * This monthд хамгийн их зарагдсан бараа. Хэвтээ зурвас нь хамгийн их
  * борлуулалттай бараатай харьцуулсан харьцааг харуулна.
  */
 export function TopProducts({ items }: { items: DashboardTopProduct[] }) {
@@ -15,16 +15,16 @@ export function TopProducts({ items }: { items: DashboardTopProduct[] }) {
 
   return (
     <DashboardSection
-      title="Эрэлттэй бараа"
-      meta={items.length > 0 ? "Энэ сар" : undefined}
+      title="Top products"
+      meta={items.length > 0 ? "This month" : undefined}
       href="/products"
-      linkLabel="Бараа"
+      linkLabel="Product"
     >
       {items.length === 0 ? (
         <EmptyState
           icon={ChartColumn}
-          title="Борлуулалт хараахан алга"
-          description="Энэ сард бараа зарагдмагц эрэлтийн эрэмбэ энд гарна."
+          title="No sales yet"
+          description="Once products sell this month, the demand ranking appears here."
           className="py-10"
         />
       ) : (
@@ -34,14 +34,14 @@ export function TopProducts({ items }: { items: DashboardTopProduct[] }) {
               <div className="flex items-baseline justify-between gap-3 text-sm">
                 <span className="min-w-0 flex-1 truncate text-ink">{item.name}</span>
                 <span className="shrink-0 tabular-nums text-ink">
-                  {formatNumber(item.quantity)} ш
+                  {formatNumber(item.quantity)} pcs
                 </span>
               </div>
               <div className="flex items-center gap-3">
                 <span
                   className="h-1.5 flex-1 overflow-hidden rounded-full bg-canvas"
                   role="img"
-                  aria-label={`${item.name}: ${formatNumber(item.quantity)} ширхэг`}
+                  aria-label={`${item.name}: ${formatNumber(item.quantity)} pcs`}
                 >
                   <span
                     className="block h-full rounded-full bg-ink"

@@ -7,7 +7,7 @@ import { cn } from "@/lib/cn";
 import { visibleNavGroups } from "@/lib/nav";
 
 /**
- * Зүүн цэс — логик бүлгүүдэд хуваагдсан. Эрхгүй зүйлсийг нуудаг (disable
+ * Зүүн цэс — логик бүлгүүдэд хуваагдсан. Permissionsгүй зүйлсийг нуудаг (disable
  * хийдэггүй). Хумигдсан горимд зөвхөн дүрс үлдэнэ.
  */
 export function SidebarNav({
@@ -58,7 +58,7 @@ export function SidebarNav({
                         : "text-rail-text-muted hover:bg-rail-hover hover:text-rail-text",
                     )}
                   >
-                    {/* Идэвхтэй зүйлийн зүүн ирмэгийн тэмдэг */}
+                    {/* Active зүйлийн зүүн ирмэгийн тэмдэг */}
                     <span
                       aria-hidden
                       className={cn(

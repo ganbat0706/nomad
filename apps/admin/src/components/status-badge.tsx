@@ -8,7 +8,7 @@ type StatusMeta = { label: string; tone: BadgeTone };
  * Шинэ төлөв нэмэгдвэл зөвхөн энэ хүснэгтийг засна.
  */
 const STATUS_MAP: Record<string, StatusMeta> = {
-  // Захиалга
+  // Order
   pending: { label: "Pending", tone: "warning" },
   confirmed: { label: "Confirmed", tone: "info" },
   packed: { label: "Packed", tone: "info" },
@@ -16,11 +16,11 @@ const STATUS_MAP: Record<string, StatusMeta> = {
   delivered: { label: "Delivered", tone: "success" },
   cancelled: { label: "Cancelled", tone: "danger" },
   refunded: { label: "Refunded", tone: "danger" },
-  // Төлбөр
+  // Payment
   unpaid: { label: "Unpaid", tone: "warning" },
   paid: { label: "Paid", tone: "success" },
   failed: { label: "Failed", tone: "danger" },
-  // Нийтлэг
+  // Totalлэг
   active: { label: "Active", tone: "success" },
   inactive: { label: "Inactive", tone: "neutral" },
   draft: { label: "Draft", tone: "neutral" },

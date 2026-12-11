@@ -4,17 +4,17 @@ import { formatDate, formatNumber, formatPrice } from "@/lib/format";
 import type { Coupon } from "./types";
 
 /**
- * Купоны бодит төлөв. Backend-д ийм багана байхгүй — огноо, ашиглалтын
+ * Couponы бодит төлөв. Backend-д ийм багана байхгүй — огноо, ашиглалтын
  * тооноос энд бодно.
  */
 export type CouponState = "disabled" | "expired" | "exhausted" | "scheduled" | "active";
 
 export const COUPON_STATE_META: Record<CouponState, { label: string; tone: BadgeTone }> = {
-  disabled: { label: "Идэвхгүй", tone: "neutral" },
-  expired: { label: "Хугацаа дууссан", tone: "danger" },
-  exhausted: { label: "Хязгаарт хүрсэн", tone: "warning" },
-  scheduled: { label: "Хүлээгдэж буй", tone: "info" },
-  active: { label: "Идэвхтэй", tone: "success" },
+  disabled: { label: "Inactive", tone: "neutral" },
+  expired: { label: "Expired", tone: "danger" },
+  exhausted: { label: "Limit reached", tone: "warning" },
+  scheduled: { label: "Pending", tone: "info" },
+  active: { label: "Active", tone: "success" },
 };
 
 export function couponState(coupon: Coupon, now: number = Date.now()): CouponState {
@@ -27,7 +27,7 @@ export function couponState(coupon: Coupon, now: number = Date.now()): CouponSta
   return "active";
 }
 
-/** "20%", "20,000₮", "Хүргэлт үнэгүй" */
+/** "20%", "20,000₮", "Free shipping" */
 export function couponValueText(coupon: Coupon): string {
   switch (coupon.type) {
     case "percent":
@@ -35,18 +35,18 @@ export function couponValueText(coupon: Coupon): string {
     case "fixed":
       return formatPrice(coupon.value);
     default:
-      return "Хүргэлт үнэгүй";
+      return "Free shipping";
   }
 }
 
-/** "2026-01-01 → 2026-02-01", "2026-02-01 хүртэл", "Хязгааргүй" */
+/** "2026-01-01 → 2026-02-01", "2026-02-01 хүртэл", "Unlimited" */
 export function couponPeriodText(coupon: Coupon): string {
   const starts = coupon.startsAt ? formatDate(coupon.startsAt) : null;
   const ends = coupon.endsAt ? formatDate(coupon.endsAt) : null;
   if (starts && ends) return `${starts} → ${ends}`;
-  if (starts) return `${starts}-наас`;
-  if (ends) return `${ends} хүртэл`;
-  return "Хязгааргүй";
+  if (starts) return `from ${starts}`;
+  if (ends) return `until ${ends}`;
+  return "Unlimited";
 }
 
 /** "3 / 100" эсвэл "3 / ∞" */

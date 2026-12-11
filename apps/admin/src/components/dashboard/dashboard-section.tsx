@@ -5,7 +5,7 @@ import { ArrowRight } from "lucide-react";
 import { cn } from "@/lib/cn";
 
 /**
- * Самбарын нэг блок — нарийн хүрээтэй, сүүдэргүй карт. Гарчиг, нэмэлт
+ * Самбарын нэг блок — нарийн хүрээтэй, сүүдэргүй карт. Title, нэмэлт
  * тоо, баруун дээд буланд холбоос.
  */
 export function DashboardSection({
@@ -35,7 +35,7 @@ export function DashboardSection({
             href={href}
             className="inline-flex shrink-0 items-center gap-1 rounded-[var(--radius-control)] px-1.5 py-1 text-xs font-medium text-muted transition-colors hover:bg-canvas hover:text-ink"
           >
-            {linkLabel ?? "Бүгдийг харах"}
+            {linkLabel ?? "View all"}
             <ArrowRight className="size-3.5" aria-hidden />
           </Link>
         ) : null}

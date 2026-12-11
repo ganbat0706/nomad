@@ -28,7 +28,7 @@ export function PermissionPicker({
   }
 
   if (groups.length === 0) {
-    return <p className="text-sm text-muted">Эрхийн жагсаалт ачаалагдсангүй.</p>;
+    return <p className="text-sm text-muted">The permission list could not be loaded.</p>;
   }
 
   return (
@@ -53,7 +53,7 @@ export function PermissionPicker({
                   type="button"
                   onClick={() => toggleGroup(group, !all)}
                 >
-                  {all ? "Бүгдийг цуцлах" : "Бүгдийг сонгох"}
+                  {all ? "Clear all" : "Select all"}
                 </Button>
               ) : null}
             </div>

@@ -13,38 +13,38 @@ const HEX_PATTERN = /^#[0-9a-fA-F]{6}$/;
 
 const priceField = (label: string) =>
   z
-    .number({ error: `${label} тоогоор оруулна уу` })
-    .int(`${label} бүхэл тоо байна`)
-    .min(0, `${label} сөрөг байж болохгүй`)
-    .max(999_999_999, `${label} хэт их байна`);
+    .number({ error: `Enter ${label} as a number` })
+    .int(`${label} must be a whole number`)
+    .min(0, `${label} cannot be negative`)
+    .max(999_999_999, `${label} is too large`);
 
 const translationSchema = z.object({
   locale: z.enum(PRODUCT_LOCALES),
-  name: z.string().trim().max(300, "Нэр 300 тэмдэгтээс урт байж болохгүй"),
-  description: z.string().max(10_000, "Тайлбар хэт урт байна"),
-  careInfo: z.string().max(10_000, "Арчилгааны заавар хэт урт байна"),
+  name: z.string().trim().max(300, "Name cannot be longer than 300 characters"),
+  description: z.string().max(10_000, "The description is too long"),
+  careInfo: z.string().max(10_000, "Care instructions are too long"),
 });
 
 const imageSchema = z.object({
   id: z.string(),
   variantId: z.string().nullable(),
-  url: z.string().trim().min(1, "Зургийн хаягийг оруулна уу"),
-  alt: z.string().trim().max(300, "Тайлбар 300 тэмдэгтээс урт байж болохгүй"),
+  url: z.string().trim().min(1, "Enter the image URL"),
+  alt: z.string().trim().max(300, "The description cannot be longer than 300 characters"),
 });
 
 const optionValueSchema = z.object({
   id: z.string(),
-  value: z.string().trim().min(1, "Утгыг бөглөнө үү"),
+  value: z.string().trim().min(1, "Enter a value"),
   hex: z
     .string()
     .trim()
-    .refine((value) => value === "" || HEX_PATTERN.test(value), "Өнгийг #RRGGBB хэлбэрээр бичнэ үү"),
+    .refine((value) => value === "" || HEX_PATTERN.test(value), "Enter the colour as #RRGGBB"),
 });
 
 const optionSchema = z.object({
   id: z.string(),
-  name: z.string().trim().min(1, "Сонголтын нэрийг бөглөнө үү"),
-  values: z.array(optionValueSchema).min(1, "Дор хаяж нэг утга нэмнэ үү"),
+  name: z.string().trim().min(1, "Enter an option name"),
+  values: z.array(optionValueSchema).min(1, "Add at least one value"),
 });
 
 export const productFormSchema = z
@@ -52,14 +52,14 @@ export const productFormSchema = z
     slug: z
       .string()
       .trim()
-      .min(1, "Slug-ийг заавал бөглөнө үү")
-      .max(160, "Slug 160 тэмдэгтээс урт байж болохгүй")
-      .regex(SLUG_PATTERN, "Slug нь зөвхөн латин жижиг үсэг, тоо, зураас (-) агуулна"),
+      .min(1, "Slug is required")
+      .max(160, "Slug cannot be longer than 160 characters")
+      .regex(SLUG_PATTERN, "Slug may only contain lowercase letters, numbers and hyphens"),
     categoryId: z.string(),
-    brand: z.string().trim().max(120, "Брэнд 120 тэмдэгтээс урт байж болохгүй"),
+    brand: z.string().trim().max(120, "Brand cannot be longer than 120 characters"),
     status: z.enum(["draft", "active", "archived"]),
-    basePrice: priceField("Эхлэх үнийг"),
-    compareAtPrice: priceField("Хуучин үнийг"),
+    basePrice: priceField("Starting price"),
+    compareAtPrice: priceField("Compare-at price"),
     isFeatured: z.boolean(),
     translations: z.array(translationSchema),
     images: z.array(imageSchema),
@@ -71,7 +71,7 @@ export const productFormSchema = z
       ctx.addIssue({
         code: "custom",
         path: ["translations", 0, "name"],
-        message: "Барааны нэрийг дор хаяж нэг хэлээр бөглөнө үү",
+        message: "Enter the product name in at least one language",
       });
     }
     const names = new Set<string>();
@@ -81,7 +81,7 @@ export const productFormSchema = z
         ctx.addIssue({
           code: "custom",
           path: ["options", index, "name"],
-          message: "Ижил нэртэй сонголт давхардсан байна",
+          message: "Two options share the same name",
         });
       }
       names.add(key);
@@ -111,7 +111,7 @@ export function emptyProductValues(): ProductFormValues {
   };
 }
 
-/** Байгаа барааг формын утга болгоно. Орчуулга үргэлж mn, en хоёр мөртэй. */
+/** Байгаа барааг формын утга болгоно. Translations үргэлж mn, en хоёр мөртэй. */
 export function productToFormValues(product: Product): ProductFormValues {
   const translations = PRODUCT_LOCALES.map((locale) => {
     const found = product.translations?.find((item) => item.locale === locale);
@@ -152,8 +152,8 @@ export function productToFormValues(product: Product): ProductFormValues {
 
 /**
  * ⚠️ `PUT /core/product/:id` нь БҮТЭН объектыг хүлээн авдаг: энэ body-д
- * ороогүй орчуулга, зураг, сонголт backend дээр УСТГАГДАНА. Тиймээс форм
- * үргэлж бүх мөрийг (өөрчлөгдөөгүйг нь ч) дамжуулна. Нэр нь хоосон
+ * ороогүй орчуулга, зураг, сонголт backend дээр УСТГАГДАНА. Yesээс форм
+ * үргэлж бүх мөрийг (өөрчлөгдөөгүйг нь ч) дамжуулна. Name нь хоосон
  * орчуулгыг зориудаар хасна — тэр хэлийг устгана гэсэн үг.
  */
 export function toProductPayload(values: ProductFormValues): ProductPayload {

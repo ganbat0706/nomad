@@ -18,7 +18,7 @@ import { hasPermission } from "@/lib/permissions";
 export const dynamic = "force-dynamic";
 
 /**
- * Хяналтын самбар. `GET /core/dashboard` (эрх `dashboard.list`) нэг
+ * Dashboard. `GET /core/dashboard` (эрх `dashboard.list`) нэг
  * дуудалтаар өнөөдөр/энэ сарын дүн, төлөвийн задаргаа, сүүлийн захиалга,
  * дуусаж буй бараа, эрэлттэй барааг буцаана. Алдаа гарвал самбар унахгүй —
  * мэдэгдэл дээр гарч, блокууд хоосон төлөвөөрөө харагдана.
@@ -47,7 +47,7 @@ export default async function DashboardPage() {
     <>
       <PageHeader
         title={`Welcome, ${session.user.name}`}
-        description="Today\u2019s and this month\u2019s sales and orders at a glance."
+        description="Today’s and this month’s sales and orders at a glance."
       />
 
       {error ? <DashboardAlert message={error} /> : null}

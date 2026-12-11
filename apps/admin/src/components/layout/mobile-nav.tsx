@@ -11,7 +11,7 @@ const FOCUSABLE =
   'a[href], button:not([disabled]), input, select, textarea, [tabindex]:not([tabindex="-1"])';
 
 /**
- * Утасны гулсан цэс. Нээлттэй үед Escape хаана, Tab нь зөвхөн цэс дотор
+ * Phoneны гулсан цэс. Нээлттэй үед Escape хаана, Tab нь зөвхөн цэс дотор
  * эргэлдэнэ, хаагдахад фокус гамбургер товч руу буцна.
  */
 export function MobileNav({
@@ -32,7 +32,7 @@ export function MobileNav({
     restoreRef.current = document.activeElement as HTMLElement | null;
 
     const panel = panelRef.current;
-    // Хаах товч дээр фокус эхэлнэ — Esc мэдэхгүй хүн ч гараараа хаана.
+    // Close товч дээр фокус эхэлнэ — Esc мэдэхгүй хүн ч гараараа хаана.
     closeRef.current?.focus();
 
     function onKeyDown(event: KeyboardEvent) {

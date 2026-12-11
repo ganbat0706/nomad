@@ -29,11 +29,11 @@ export default async function OrderDetailPage({
 
   if (!hasPermission(session.permissions, "order.list")) {
     return (
-      <DetailShell title="Захиалга">
+      <DetailShell title="Orders">
         <EmptyState
           icon={ShieldAlert}
-          title="Энэ хуудсыг үзэх эрх байхгүй"
-          description="Захиалга үзэх эрхийг системийн админаас аваарай."
+          title="No permission to view this page"
+          description="Ask your system administrator for permission to view orders."
         />
       </DetailShell>
     );
@@ -45,9 +45,9 @@ export default async function OrderDetailPage({
     order = response.data;
   } catch (cause) {
     return (
-      <DetailShell title="Захиалга">
+      <DetailShell title="Orders">
         <EmptyState
-          title="Захиалга олдсонгүй"
+          title="Order not found"
           description={errorMessage(cause)}
         />
       </DetailShell>
@@ -61,13 +61,13 @@ export default async function OrderDetailPage({
   return (
     <>
       <PageHeader
-        title={`Захиалга ${order.orderNumber}`}
-        description={`Үүссэн: ${formatDateTime(order.createdAt)}`}
+        title={`Order ${order.orderNumber}`}
+        description={`Created: ${formatDateTime(order.createdAt)}`}
         actions={
           <div className="flex items-center gap-2 print:hidden">
             <ButtonLink href="/orders" variant="secondary" size="sm">
               <ArrowLeft className="size-3.5" aria-hidden />
-              Жагсаалт
+              Back to list
             </ButtonLink>
             <OrderPrintButton />
           </div>
@@ -111,7 +111,7 @@ function DetailShell({
         actions={
           <ButtonLink href="/orders" variant="secondary" size="sm">
             <ArrowLeft className="size-3.5" aria-hidden />
-            Жагсаалт
+            Back to list
           </ButtonLink>
         }
       />

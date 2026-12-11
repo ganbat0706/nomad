@@ -23,14 +23,14 @@ export type NavItem = {
   permission: string | null;
 };
 
-/** Цэсний бүлэг. `label: null` = гарчиггүй дээд блок (Хяналтын самбар). */
+/** Цэсний бүлэг. `label: null` = гарчиггүй дээд блок (Dashboard). */
 export type NavGroup = {
   label: string | null;
   items: NavItem[];
 };
 
 /**
- * Зүүн цэс бүлгээр. Түлхүүр бүр backend-ийн permission-той яг ижил нэртэй
+ * Зүүн цэс бүлгээр. Key бүр backend-ийн permission-той яг ижил нэртэй
  * байх ёстой (`<entity>.list`). Шинэ цэс нэмэхдээ backend дээр seed
  * хийгдсэн эсэхийг шалга.
  */
@@ -76,7 +76,7 @@ export const NAV_GROUPS: NavGroup[] = [
 /** Бүх цэсний хавтгай жагсаалт — идэвхтэй зүйл хайх, breadcrumb-д ашиглана. */
 export const NAV_ITEMS: NavItem[] = NAV_GROUPS.flatMap((group) => group.items);
 
-/** Эрхгүй цэсийг нуудаг (disable биш) — энэ төслийн горим. */
+/** Permissionsгүй цэсийг нуудаг (disable биш) — энэ төслийн горим. */
 export function visibleNavItems(permissions: string[]): NavItem[] {
   return NAV_ITEMS.filter((item) => hasPermission(permissions, item.permission));
 }
@@ -89,7 +89,7 @@ export function visibleNavGroups(permissions: string[]): NavGroup[] {
   })).filter((group) => group.items.length > 0);
 }
 
-/** Идэвхтэй цэсийг олох — дэд зам (/products/123) ч эх цэсээ тодруулна. */
+/** Active цэсийг олох — дэд зам (/products/123) ч эх цэсээ тодруулна. */
 export function activeNavItem(pathname: string): NavItem | undefined {
   const matches = NAV_ITEMS.filter(
     (item) => pathname === item.href || (item.href !== "/" && pathname.startsWith(`${item.href}/`)),

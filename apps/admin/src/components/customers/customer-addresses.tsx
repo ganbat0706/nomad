@@ -2,21 +2,21 @@ import { Badge } from "@/components/ui/badge";
 import { addressLine } from "@/app/(dashboard)/orders/_lib/order";
 import type { CustomerAddress } from "@/app/(dashboard)/customers/_lib/customer";
 
-/** Хэрэглэгчийн хадгалсан хаягууд. Захиалга нь хаягийн хуулбарыг авдаг. */
+/** Хэрэглэгчийн хадгалсан хаягууд. Order нь хаягийн хуулбарыг авдаг. */
 export function CustomerAddresses({
   addresses,
 }: {
   addresses: CustomerAddress[];
 }) {
   return (
-    <section className="panel p-4" aria-label="Хаягууд">
+    <section className="panel p-4" aria-label="Addresses">
       <h2 className="text-sm font-semibold text-ink">
-        Хаяг ({addresses.length})
+        Address ({addresses.length})
       </h2>
 
       {addresses.length === 0 ? (
         <p className="mt-2 text-sm text-muted">
-          Хэрэглэгч хаяг хадгалаагүй байна.
+          This customer has not saved an address.
         </p>
       ) : (
         <ul className="mt-3 space-y-2">
@@ -26,7 +26,7 @@ export function CustomerAddresses({
                 <p className="text-sm font-medium text-ink">
                   {address.receiverName || "—"}
                 </p>
-                {address.isDefault ? <Badge tone="info">Үндсэн</Badge> : null}
+                {address.isDefault ? <Badge tone="info">Default</Badge> : null}
               </div>
               {address.phone ? (
                 <p className="text-xs text-muted">{address.phone}</p>

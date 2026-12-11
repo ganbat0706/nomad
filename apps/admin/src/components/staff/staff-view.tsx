@@ -13,7 +13,7 @@ import { ShieldAlert } from "lucide-react";
 type Tab = "users" | "roles";
 
 /**
- * Ажилтан ба дүрийн хоёр таб. Эрхгүй таб огт харагдахгүй — хоосон дэлгэц
+ * Staff ба дүрийн хоёр таб. Permissionsгүй таб огт харагдахгүй — хоосон дэлгэц
  * харуулахаас илүү ойлгомжтой.
  */
 export function StaffView({
@@ -28,19 +28,19 @@ export function StaffView({
   const [tab, setTab] = useState<Tab>(canSeeUsers ? "users" : "roles");
 
   const visible: TabItem<Tab>[] = [
-    ...(canSeeUsers ? [{ id: "users" as const, label: "Ажилтан" }] : []),
-    ...(canSeeRoles ? [{ id: "roles" as const, label: "Дүр ба эрх" }] : []),
+    ...(canSeeUsers ? [{ id: "users" as const, label: "Staff" }] : []),
+    ...(canSeeRoles ? [{ id: "roles" as const, label: "Roles & permissions" }] : []),
   ];
 
   if (visible.length === 0) {
     return (
       <>
-        <PageHeader title="Ажилтан" />
+        <PageHeader title="Staff" />
         <div className="panel">
           <EmptyState
             icon={ShieldAlert}
-            title="Хандах эрх алга"
-            description="Ажилтан болон дүрийн мэдээлэл харах эрх танд олгогдоогүй байна. Системийн админд хандана уу."
+            title="No access"
+            description="You do not have permission to view staff and roles. Contact your system administrator."
           />
         </div>
       </>
@@ -52,10 +52,10 @@ export function StaffView({
   return (
     <>
       <PageHeader
-        title="Ажилтан"
-        description="Системд нэвтрэх ажилтнууд болон тэдний эрхийг эндээс удирдана."
+        title="Staff"
+        description="Manage the staff who can sign in and what they are allowed to do."
         tabs={
-          <TabBar items={visible} value={current} onChange={setTab} label="Ажилтны хэсэг" />
+          <TabBar items={visible} value={current} onChange={setTab} label="Staff sections" />
         }
       />
 

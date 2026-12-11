@@ -20,14 +20,14 @@ const schema = z.object({
   code: z
     .string()
     .trim()
-    .min(1, "Агуулахын код заавал бөглөнө")
-    .max(50, "Код 50 тэмдэгтээс хэтрэхгүй"),
+    .min(1, "Warehouse code is required")
+    .max(50, "Code cannot exceed 50 characters"),
   name: z
     .string()
     .trim()
-    .min(1, "Агуулахын нэр заавал бөглөнө")
-    .max(200, "Нэр 200 тэмдэгтээс хэтрэхгүй"),
-  address: z.string().max(500, "Хаяг 500 тэмдэгтээс хэтрэхгүй"),
+    .min(1, "Warehouse name is required")
+    .max(200, "Name cannot exceed 200 characters"),
+  address: z.string().max(500, "The address cannot exceed 500 characters"),
   isDefault: z.boolean(),
 });
 
@@ -77,7 +77,7 @@ export function WarehouseFormDialog({
       const response = warehouse
         ? await apiUpdate<Warehouse>("warehouse", warehouse.id, body)
         : await apiCreate<Warehouse>("warehouse", body);
-      toast.success(response.responseMsg || "Хадгаллаа");
+      toast.success(response.responseMsg || "Saved");
       onSaved();
       onClose();
     } catch (error) {
@@ -89,21 +89,21 @@ export function WarehouseFormDialog({
     <Dialog
       open={open}
       onClose={onClose}
-      title={warehouse ? "Агуулах засах" : "Шинэ агуулах"}
-      description="Код нь давхардахгүй байх ёстой бөгөөд автоматаар том үсэг болно."
+      title={warehouse ? "Edit warehouse" : "New warehouse"}
+      description="The code must be unique and is upper-cased automatically."
       footer={
         <>
           <Button variant="secondary" type="button" onClick={onClose} disabled={isSubmitting}>
-            Болих
+            Cancel
           </Button>
           <Button type="submit" form={FORM_ID} loading={isSubmitting}>
-            Хадгалах
+            Save
           </Button>
         </>
       }
     >
       <form id={FORM_ID} onSubmit={handleSubmit(onSubmit)} className="space-y-4" noValidate>
-        <FormField label="Код" htmlFor="warehouse-code" error={errors.code?.message} required>
+        <FormField label="Code" htmlFor="warehouse-code" error={errors.code?.message} required>
           <Input
             id="warehouse-code"
             autoFocus
@@ -117,7 +117,7 @@ export function WarehouseFormDialog({
           />
         </FormField>
 
-        <FormField label="Нэр" htmlFor="warehouse-name" error={errors.name?.message} required>
+        <FormField label="Name" htmlFor="warehouse-name" error={errors.name?.message} required>
           <Input
             id="warehouse-name"
             autoComplete="off"
@@ -126,7 +126,7 @@ export function WarehouseFormDialog({
           />
         </FormField>
 
-        <FormField label="Хаяг" htmlFor="warehouse-address" error={errors.address?.message}>
+        <FormField label="Address" htmlFor="warehouse-address" error={errors.address?.message}>
           <Textarea
             id="warehouse-address"
             invalid={Boolean(errors.address)}
@@ -142,10 +142,10 @@ export function WarehouseFormDialog({
             {...register("isDefault")}
           />
           <span className="space-y-0.5">
-            <span className="block text-sm font-medium text-ink">Анхдагч агуулах</span>
+            <span className="block text-sm font-medium text-ink">Default warehouse</span>
             <span className="block text-xs text-muted">
-              Дэлгүүр энэ агуулахаас борлуулна. Нэг л агуулах анхдагч байх тул өмнөх нь
-              автоматаар болино.
+              The store sells from this warehouse. Only one can be the default, so the
+              previous one is cleared automatically.
             </span>
           </span>
         </label>

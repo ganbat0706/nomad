@@ -1,5 +1,5 @@
 /**
- * Агуулах, үлдэгдлийн төрлүүд — backend-ийн `core.warehouse.go`,
+ * Warehouse, үлдэгдлийн төрлүүд — backend-ийн `core.warehouse.go`,
  * `core.inventory.go`, `core.product.variant.go` моделиудтай 1:1 таарна.
  */
 
@@ -78,10 +78,10 @@ export type InventoryRow = {
 export type AdjustReason = "purchase" | "adjust" | "return" | "cancel";
 
 export const ADJUST_REASONS: { value: AdjustReason; label: string }[] = [
-  { value: "purchase", label: "Худалдан авалт" },
-  { value: "adjust", label: "Тохируулга" },
-  { value: "return", label: "Буцаалт" },
-  { value: "cancel", label: "Цуцлалт" },
+  { value: "purchase", label: "Purchases" },
+  { value: "adjust", label: "Adjustment" },
+  { value: "return", label: "Refund" },
+  { value: "cancel", label: "Cancellation" },
 ];
 
 /** POST /core/inventory/adjust-ийн body. */

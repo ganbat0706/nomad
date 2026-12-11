@@ -8,7 +8,7 @@ import { RedlineWordmark } from "@/components/brand/redline-wordmark";
 import { SidebarNav } from "@/components/layout/sidebar-nav";
 import { cn } from "@/lib/cn";
 
-/** Брэндийн тэмдэг — хумигдсан үед зөвхөн шугам+од. */
+/** Brandийн тэмдэг — хумигдсан үед зөвхөн шугам+од. */
 export function Brand({
   collapsed = false,
   className,

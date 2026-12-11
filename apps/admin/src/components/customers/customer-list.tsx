@@ -52,10 +52,10 @@ export function CustomerList({
       toolbarActions={
         <>
           <label className="flex items-center gap-1.5 text-xs text-muted">
-            <span className="hidden sm:inline">Талбар</span>
+            <span className="hidden sm:inline">Field</span>
             <Select
               id="customer-search-field"
-              aria-label="Хайх талбар"
+              aria-label="Search field"
               className="h-8 w-32 text-xs"
               value={query.searchField}
               disabled={pending}
@@ -74,10 +74,10 @@ export function CustomerList({
             </Select>
           </label>
           <label className="flex items-center gap-1.5 text-xs text-muted">
-            <span className="hidden sm:inline">Төлөв</span>
+            <span className="hidden sm:inline">Status</span>
             <Select
               id="customer-status"
-              aria-label="Төлөвөөр шүүх"
+              aria-label="Filter by status"
               className="h-8 w-32 text-xs"
               value={query.status}
               disabled={pending}
@@ -88,9 +88,9 @@ export function CustomerList({
                 })
               }
             >
-              <option value="all">Бүгд</option>
-              <option value="active">Идэвхтэй</option>
-              <option value="disabled">Хаагдсан</option>
+              <option value="all">All</option>
+              <option value="active">Active</option>
+              <option value="disabled">Disabled</option>
             </Select>
           </label>
         </>
@@ -112,11 +112,11 @@ export function CustomerList({
       loading={pending}
       error={error}
       onRetry={() => startTransition(() => router.refresh())}
-      emptyTitle={filtered ? "Хайлтад тохирох хэрэглэгч алга" : "Хэрэглэгч алга"}
+      emptyTitle={filtered ? "No customers match your search" : "No customers"}
       emptyDescription={
         filtered
-          ? "Хайлтын талбар, утгаа өөрчилж үзнэ үү."
-          : "Дэлгүүрт хэрэглэгч бүртгүүлэхэд энд харагдана."
+          ? "Try a different search field or term."
+          : "Shoppers who register in the store appear here."
       }
       emptyIcon={Users}
       getRowId={(row) => row.id}

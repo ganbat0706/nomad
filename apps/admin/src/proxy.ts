@@ -1,6 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 
-const TOKEN_COOKIE = "nomad_admin_token";
+const TOKEN_COOKIE = "redline_admin_token";
 
 /**
  * Нэвтрээгүй хэрэглэгчийг /login руу, нэвтэрсэн хэрэглэгчийг /login-оос

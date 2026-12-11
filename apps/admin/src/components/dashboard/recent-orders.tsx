@@ -22,43 +22,43 @@ export function RecentOrders({
 }) {
   return (
     <DashboardSection
-      title="Сүүлийн захиалгууд"
-      meta={orders.length > 0 ? `${orders.length} мөр` : undefined}
+      title="Recent orders"
+      meta={orders.length > 0 ? `${orders.length} rows` : undefined}
       href="/orders"
       className={className}
     >
       {orders.length === 0 ? (
         <EmptyState
           icon={ShoppingCart}
-          title="Захиалга хараахан алга"
-          description="Дэлгүүрт захиалга өгөгдмөгц энд шууд харагдана. Эхлээд барааныхаа үлдэгдэл, үнийг шалгаарай."
+          title="No orders yet"
+          description="Orders appear here as soon as they are placed. Check your stock and prices first."
           className="py-10"
           action={
             <ButtonLink href="/products" variant="secondary" size="sm">
-              Бараа руу очих
+              Open product
             </ButtonLink>
           }
         />
       ) : (
         <div className="overflow-x-auto">
           <table className="w-full border-collapse">
-            <caption className="sr-only">Сүүлд ирсэн захиалгуудын жагсаалт</caption>
+            <caption className="sr-only">List of the most recent orders</caption>
             <thead>
               <tr className="border-b border-line">
                 <th scope="col" className="t-label px-4 py-2.5 text-left">
-                  Дугаар
+                  Number
                 </th>
                 <th scope="col" className="t-label hidden px-4 py-2.5 text-left sm:table-cell">
-                  Огноо
+                  Date
                 </th>
                 <th scope="col" className="t-label px-4 py-2.5 text-left">
-                  Төлөв
+                  Status
                 </th>
                 <th scope="col" className="t-label hidden px-4 py-2.5 text-left md:table-cell">
-                  Төлбөр
+                  Payment
                 </th>
                 <th scope="col" className="t-label px-4 py-2.5 text-right">
-                  Дүн
+                  Amount
                 </th>
               </tr>
             </thead>

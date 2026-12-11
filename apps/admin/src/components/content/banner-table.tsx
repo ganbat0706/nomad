@@ -86,30 +86,30 @@ export function BannerTable({ permissions }: { permissions: string[] }) {
     const helper = adminColumnHelper<Banner>();
     return helper.columns([
       helper.accessor("placement", {
-        header: "Байрлал",
+        header: "Placement",
         cell: (info) => <Badge tone="info">{bannerPlacementLabel(info.getValue())}</Badge>,
       }),
       helper.display({
         id: "image",
-        header: "Зураг",
+        header: "Image",
         cell: ({ row }) => <RowImage banner={row.original} />,
       }),
       helper.accessor("linkUrl", {
-        header: "Холбоос",
+        header: "Link",
         cell: (info) => (
           <span className="block max-w-56 truncate text-xs text-muted">
             {info.getValue() || "—"}
           </span>
         ),
       }),
-      helper.accessor("sortOrder", { header: "Эрэмбэ" }),
+      helper.accessor("sortOrder", { header: "Sort order" }),
       helper.display({
         id: "period",
-        header: "Хугацаа",
+        header: "Period",
         cell: ({ row }) => <RowPeriod banner={row.original} />,
       }),
       helper.accessor("isHidden", {
-        header: "Төлөв",
+        header: "Status",
         cell: (info) => <StatusBadge status={!info.getValue()} />,
       }),
       helper.display({
@@ -122,7 +122,7 @@ export function BannerTable({ permissions }: { permissions: string[] }) {
                 variant="ghost"
                 size="icon"
                 type="button"
-                aria-label="Засах"
+                aria-label="Edit"
                 onClick={() => {
                   setEditing(row.original);
                   setDialogOpen(true);
@@ -136,7 +136,7 @@ export function BannerTable({ permissions }: { permissions: string[] }) {
                 variant="ghost"
                 size="icon"
                 type="button"
-                aria-label="Устгах"
+                aria-label="Delete"
                 onClick={() => setRemoving(row.original)}
               >
                 <Trash2 className="size-4 text-accent" aria-hidden />
@@ -162,7 +162,7 @@ export function BannerTable({ permissions }: { permissions: string[] }) {
               }}
             >
               <Plus className="size-4" aria-hidden />
-              Баннер нэмэх
+              Add banner
             </Button>
           ) : null
         }
@@ -188,15 +188,15 @@ export function BannerTable({ permissions }: { permissions: string[] }) {
           setSearch(value);
           setPageNo(1);
         }}
-        searchPlaceholder="Гарчгаар хайх..."
+        searchPlaceholder="Search by title..."
         loading={loading}
         error={error}
         onRetry={() => void load()}
-        emptyTitle="Баннер алга"
+        emptyTitle="No banners"
         emptyDescription={
           canCreate
-            ? "“Баннер нэмэх” товчоор дэлгүүрийн нүүрэнд гарах эхний баннераа үүсгэнэ үү."
-            : "Одоогоор бүртгэгдсэн баннер байхгүй байна."
+            ? "Use “Add banner” to create the first banner for the storefront home page."
+            : "No banners have been created yet."
         }
         getRowId={(row) => row.id}
       />
@@ -215,8 +215,8 @@ export function BannerTable({ permissions }: { permissions: string[] }) {
         open={Boolean(removing)}
         onClose={() => setRemoving(null)}
         onConfirm={handleDelete}
-        title="Баннер устгах"
-        description={`“${removing?.title || removing?.placement}” баннерыг устгах уу? Үйлдлийг буцаах боломжгүй.`}
+        title="Delete banner"
+        description={`Delete the banner “${removing?.title || removing?.placement}”? This cannot be undone.`}
       />
     </>
   );
@@ -226,7 +226,7 @@ function RowImage({ banner }: { banner: Banner }) {
   return (
     <div className="flex items-center gap-2">
       {banner.imageUrl ? (
-        // Зураг гадны домэйноос ирдэг тул энгийн <img> ашиглав.
+        // Image гадны домэйноос ирдэг тул энгийн <img> ашиглав.
         // eslint-disable-next-line @next/next/no-img-element
         <img
           src={banner.imageUrl}
@@ -251,10 +251,10 @@ function RowPeriod({ banner }: { banner: Banner }) {
       <p className="whitespace-nowrap text-xs text-muted">
         {banner.startsAt || banner.endsAt
           ? `${formatDate(banner.startsAt)} — ${formatDate(banner.endsAt)}`
-          : "Хугацаагүй"}
+          : "No end date"}
       </p>
-      {expired ? <Badge tone="danger">Хугацаа дууссан</Badge> : null}
-      {!expired && pending ? <Badge tone="warning">Хүлээгдэж буй</Badge> : null}
+      {expired ? <Badge tone="danger">Expired</Badge> : null}
+      {!expired && pending ? <Badge tone="warning">Pending</Badge> : null}
     </div>
   );
 }

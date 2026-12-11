@@ -7,7 +7,7 @@ import type { AdminColumnDef } from "@/lib/table";
 import { RatingStars } from "./rating-stars";
 import type { ProductNameRow, Review } from "./types";
 
-/** Монгол нэрийг урьтал болгоно, байхгүй бол англи, эцэст нь slug. */
+/** Mongolian нэрийг урьтал болгоно, байхгүй бол англи, эцэст нь slug. */
 export function productDisplayName(
   product: ProductNameRow | null | undefined,
   fallbackSlug?: string,
@@ -32,7 +32,7 @@ export function reviewColumns({
   return [
     {
       id: "product",
-      header: "Бараа",
+      header: "Product",
       cell: ({ row }) => (
         <span className="block max-w-48 truncate font-medium text-ink">
           {productDisplayName(
@@ -44,35 +44,35 @@ export function reviewColumns({
     },
     {
       id: "author",
-      header: "Хэрэглэгч",
+      header: "Customer",
       cell: ({ row }) => (
         <span className="block max-w-40 truncate text-ink-soft">
-          {row.original.customer?.name || row.original.authorName || "Зочин"}
+          {row.original.customer?.name || row.original.authorName || "Guest"}
         </span>
       ),
     },
     {
       id: "rating",
-      header: "Үнэлгээ",
+      header: "Rating",
       cell: ({ row }) => <RatingStars rating={row.original.rating} />,
     },
     {
       id: "body",
-      header: "Сэтгэгдэл",
+      header: "Review",
       cell: ({ row }) => (
         <span className="block max-w-xs truncate text-ink-soft">{excerpt(row.original.body)}</span>
       ),
     },
     {
       id: "createdAt",
-      header: "Огноо",
+      header: "Date",
       cell: ({ row }) => (
         <span className="whitespace-nowrap text-ink-soft">{formatDate(row.original.createdAt)}</span>
       ),
     },
     {
       id: "status",
-      header: "Төлөв",
+      header: "Status",
       cell: ({ row }) => <StatusBadge status={row.original.status} />,
     },
   ];

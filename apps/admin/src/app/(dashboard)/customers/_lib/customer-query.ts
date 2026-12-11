@@ -79,9 +79,9 @@ export function hasCustomerFilters(query: CustomerQuery): boolean {
 }
 
 export function customerSearchPlaceholder(field: CustomerSearchField): string {
-  if (field === "name") return "Нэрээр хайх...";
-  if (field === "phone") return "Утсаар хайх...";
-  return "И-мэйлээр хайх...";
+  if (field === "name") return "Search by name...";
+  if (field === "phone") return "Search by phone...";
+  return "Search by email...";
 }
 
 function single(value: string | string[] | undefined): string {

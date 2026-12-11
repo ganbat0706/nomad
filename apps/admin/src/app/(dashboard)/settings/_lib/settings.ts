@@ -1,5 +1,5 @@
 /**
- * Тохиргооны домэйн. Талбарууд backend-ийн `models.CoreSetting`,
+ * Settingны домэйн. Талбарууд backend-ийн `models.CoreSetting`,
  * `models.CoreShippingMethod`-той яг ижил (camelCase).
  * `value` нь jsonb тул текст, тоо, true/false, нийлмэл объект бүгд байж болно.
  */
@@ -32,10 +32,10 @@ export type ShippingMethod = {
 export type SettingValueKind = "text" | "number" | "boolean" | "json";
 
 export const SETTING_VALUE_KINDS: { value: SettingValueKind; label: string }[] = [
-  { value: "text", label: "Текст" },
-  { value: "number", label: "Тоо" },
-  { value: "boolean", label: "Тийм / Үгүй" },
-  { value: "json", label: "Нийлмэл (JSON)" },
+  { value: "text", label: "Text" },
+  { value: "number", label: "Qty" },
+  { value: "boolean", label: "Yes / No" },
+  { value: "json", label: "Structured (JSON)" },
 ];
 
 export function settingValueKind(value: unknown): SettingValueKind {
@@ -52,7 +52,7 @@ export function settingKindLabel(kind: SettingValueKind): string {
 /** Жагсаалтад харуулах богино текст. */
 export function settingValuePreview(value: unknown): string {
   if (value === null || value === undefined) return "—";
-  if (typeof value === "boolean") return value ? "Тийм" : "Үгүй";
+  if (typeof value === "boolean") return value ? "Yes" : "No";
   if (typeof value === "string") return value || "—";
   if (typeof value === "number") return String(value);
   return JSON.stringify(value);
@@ -82,16 +82,16 @@ export function parseSettingValue(kind: SettingValueKind, raw: string): ParsedVa
   if (kind === "boolean") return { ok: true, value: raw === "true" };
   if (kind === "number") {
     const trimmed = raw.trim();
-    if (!trimmed) return { ok: false, message: "Утгыг тоогоор оруулна уу" };
+    if (!trimmed) return { ok: false, message: "Enter the value as a number" };
     const parsed = Number(trimmed);
-    if (Number.isNaN(parsed)) return { ok: false, message: "Утгыг тоогоор оруулна уу" };
+    if (Number.isNaN(parsed)) return { ok: false, message: "Enter the value as a number" };
     return { ok: true, value: parsed };
   }
   const trimmed = raw.trim();
-  if (!trimmed) return { ok: false, message: "JSON утгыг бөглөнө үү" };
+  if (!trimmed) return { ok: false, message: "Enter a JSON value" };
   try {
     return { ok: true, value: JSON.parse(trimmed) as unknown };
   } catch {
-    return { ok: false, message: "JSON бүтэц буруу байна" };
+    return { ok: false, message: "Invalid JSON structure" };
   }
 }

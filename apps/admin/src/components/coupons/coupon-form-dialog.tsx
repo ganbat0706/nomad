@@ -23,34 +23,34 @@ const schema = z
     code: z
       .string()
       .trim()
-      .min(1, "Хөнгөлөлтийн код заавал бөглөнө")
-      .max(50, "Код 50 тэмдэгтээс хэтрэхгүй"),
-    type: z.enum(["percent", "fixed", "free_shipping"], { error: "Төрлөө сонгоно уу" }),
+      .min(1, "The coupon code is required")
+      .max(50, "Code cannot exceed 50 characters"),
+    type: z.enum(["percent", "fixed", "free_shipping"], { error: "Select a type" }),
     value: z
-      .number({ error: "Утгыг тоогоор оруулна уу" })
-      .int("Бүхэл тоо оруулна уу")
-      .min(0, "Утга сөрөг байж болохгүй"),
+      .number({ error: "Enter the value as a number" })
+      .int("Enter a whole number")
+      .min(0, "The value cannot be negative"),
     minSubtotal: z
-      .number({ error: "Доод дүнг тоогоор оруулна уу" })
-      .int("Бүхэл тоо оруулна уу")
-      .min(0, "Доод дүн сөрөг байж болохгүй"),
+      .number({ error: "Enter the minimum subtotal as a number" })
+      .int("Enter a whole number")
+      .min(0, "Minimum subtotal cannot be negative"),
     startsAt: z.string(),
     endsAt: z.string(),
     usageLimit: z
-      .number({ error: "Хязгаарыг тоогоор оруулна уу" })
-      .int("Бүхэл тоо оруулна уу")
-      .min(0, "Хязгаар сөрөг байж болохгүй"),
+      .number({ error: "Enter the limit as a number" })
+      .int("Enter a whole number")
+      .min(0, "The limit cannot be negative"),
     isDisabled: z.boolean(),
   })
   .superRefine((values, ctx) => {
     if (values.type === "percent" && values.value > 100) {
-      ctx.addIssue({ code: "custom", path: ["value"], message: "Хувь 0-100 хооронд байна" });
+      ctx.addIssue({ code: "custom", path: ["value"], message: "The percentage must be between 0 and 100" });
     }
     if (values.startsAt && values.endsAt && values.startsAt > values.endsAt) {
       ctx.addIssue({
         code: "custom",
         path: ["endsAt"],
-        message: "Дуусах огноо эхлэх огнооноос өмнө байж болохгүй",
+        message: "The end date cannot be before the start date",
       });
     }
   });
@@ -124,7 +124,7 @@ export function CouponFormDialog({
       const response = coupon
         ? await apiUpdate<Coupon>("coupon", coupon.id, body)
         : await apiCreate<Coupon>("coupon", body);
-      toast.success(response.responseMsg || "Хадгаллаа");
+      toast.success(response.responseMsg || "Saved");
       onSaved();
       onClose();
     } catch (error) {
@@ -136,16 +136,16 @@ export function CouponFormDialog({
     <Dialog
       open={open}
       onClose={onClose}
-      title={coupon ? "Хөнгөлөлт засах" : "Шинэ хөнгөлөлт"}
+      title={coupon ? "Edit coupon" : "New coupon"}
       className="max-w-2xl"
-      description="Код автоматаар том үсэг болно. Хязгаар 0 бол хязгааргүй гэсэн үг."
+      description="The code is upper-cased automatically. A limit of 0 means unlimited."
       footer={
         <>
           <Button variant="secondary" type="button" onClick={onClose} disabled={isSubmitting}>
-            Болих
+            Cancel
           </Button>
           <Button type="submit" form={FORM_ID} loading={isSubmitting}>
-            Хадгалах
+            Save
           </Button>
         </>
       }
@@ -156,7 +156,7 @@ export function CouponFormDialog({
         className="grid gap-4 sm:grid-cols-2"
         noValidate
       >
-        <FormField label="Код" htmlFor="coupon-code" error={errors.code?.message} required>
+        <FormField label="Code" htmlFor="coupon-code" error={errors.code?.message} required>
           <Input
             id="coupon-code"
             autoFocus
@@ -170,7 +170,7 @@ export function CouponFormDialog({
           />
         </FormField>
 
-        <FormField label="Төрөл" htmlFor="coupon-type" error={errors.type?.message} required>
+        <FormField label="Type" htmlFor="coupon-type" error={errors.type?.message} required>
           <Select id="coupon-type" invalid={Boolean(errors.type)} {...register("type")}>
             {COUPON_TYPES.map((item) => (
               <option key={item.value} value={item.value}>
@@ -182,7 +182,7 @@ export function CouponFormDialog({
 
         {type === "free_shipping" ? null : (
           <FormField
-            label={type === "percent" ? "Хувь (0-100)" : "Хөнгөлөх дүн (₮)"}
+            label={type === "percent" ? "Percent (0–100)" : "Discount amount (₮)"}
             htmlFor="coupon-value"
             error={errors.value?.message}
             required
@@ -201,10 +201,10 @@ export function CouponFormDialog({
         )}
 
         <FormField
-          label="Доод дүн (₮)"
+          label="Minimum subtotal (₮)"
           htmlFor="coupon-min"
           error={errors.minSubtotal?.message}
-          hint="0 бол доод дүнгийн шаардлагагүй."
+          hint="0 means no minimum subtotal."
         >
           <Input
             id="coupon-min"
@@ -217,7 +217,7 @@ export function CouponFormDialog({
           />
         </FormField>
 
-        <FormField label="Эхлэх огноо" htmlFor="coupon-starts" error={errors.startsAt?.message}>
+        <FormField label="Start date" htmlFor="coupon-starts" error={errors.startsAt?.message}>
           <Input
             id="coupon-starts"
             type="date"
@@ -226,7 +226,7 @@ export function CouponFormDialog({
           />
         </FormField>
 
-        <FormField label="Дуусах огноо" htmlFor="coupon-ends" error={errors.endsAt?.message}>
+        <FormField label="End date" htmlFor="coupon-ends" error={errors.endsAt?.message}>
           <Input
             id="coupon-ends"
             type="date"
@@ -236,13 +236,13 @@ export function CouponFormDialog({
         </FormField>
 
         <FormField
-          label="Хэрэглэх хязгаар"
+          label="Usage limit"
           htmlFor="coupon-limit"
           error={errors.usageLimit?.message}
           hint={
             coupon && coupon.usedCount > 0
-              ? `Аль хэдийн ${coupon.usedCount} удаа ашиглагдсан — үүнээс бага хязгаар тавих боломжгүй.`
-              : "0 бол хязгааргүй."
+              ? `Already used ${coupon.usedCount} times — the limit cannot be set lower than that.`
+              : "0 means unlimited."
           }
         >
           <Input
@@ -263,9 +263,9 @@ export function CouponFormDialog({
             {...register("isDisabled")}
           />
           <span className="space-y-0.5">
-            <span className="block text-sm font-medium text-ink">Идэвхгүй</span>
+            <span className="block text-sm font-medium text-ink">Inactive</span>
             <span className="block text-xs text-muted">
-              Тэмдэглэвэл худалдан авагч энэ кодыг ашиглаж чадахгүй.
+              When ticked, shoppers cannot use this code.
             </span>
           </span>
         </label>
@@ -281,7 +281,7 @@ function toDateInput(value: string | null): string {
   return text === "—" ? "" : text;
 }
 
-/** `<input type="date">` → ISO. Дуусах огноог тухайн өдрийн төгсгөлд тавина. */
+/** `<input type="date">` → ISO. End dateг тухайн өдрийн төгсгөлд тавина. */
 function toIso(value: string, endOfDay: boolean): string | null {
   if (!value) return null;
   const date = new Date(`${value}T${endOfDay ? "23:59:59" : "00:00:00"}`);

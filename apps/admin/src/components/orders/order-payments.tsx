@@ -34,9 +34,9 @@ export function OrderPayments({
     try {
       const response = await apiFetch<unknown>(
         `/core/payment/${target.id}/confirm`,
-        { method: "POST", body: { note: "Админаас гараар баталгаажуулав." } },
+        { method: "POST", body: { note: "Confirmed manually by an administrator." } },
       );
-      toast.success(response.responseMsg || "Төлбөр баталгаажлаа.");
+      toast.success(response.responseMsg || "Payment confirmed.");
       setTarget(null);
       router.refresh();
     } catch (cause) {
@@ -45,12 +45,12 @@ export function OrderPayments({
   }
 
   return (
-    <section className="panel p-4" aria-label="Төлбөр">
-      <h2 className="text-sm font-semibold text-ink">Төлбөр</h2>
+    <section className="panel p-4" aria-label="Payment">
+      <h2 className="text-sm font-semibold text-ink">Payment</h2>
 
       {payments.length === 0 ? (
         <p className="mt-2 text-sm text-muted">
-          Энэ захиалгад төлбөрийн бичилт алга.
+          No payments are recorded on this order.
         </p>
       ) : (
         <ul className="mt-3 space-y-3">
@@ -66,8 +66,8 @@ export function OrderPayments({
                   </p>
                   <p className="text-xs text-muted">
                     {payment.paidAt
-                      ? `Төлсөн: ${formatDateTime(payment.paidAt)}`
-                      : `Үүссэн: ${formatDateTime(payment.createdAt)}`}
+                      ? `Paid: ${formatDateTime(payment.paidAt)}`
+                      : `Created: ${formatDateTime(payment.createdAt)}`}
                   </p>
                   {payment.providerInvoiceId ? (
                     <p className="font-mono text-[11px] text-muted">
@@ -91,13 +91,13 @@ export function OrderPayments({
                   className="mt-3 print:hidden"
                   onClick={() => setTarget(payment)}
                 >
-                  Төлбөр баталгаажуулах
+                  Confirm payment
                 </Button>
               ) : null}
               {payment.provider === "qpay" && payment.status === "pending" ? (
                 <p className="mt-2 text-xs text-muted">
-                  QPay төлбөрийг гараар баталгаажуулах боломжгүй — суваг өөрөө
-                  баталгаажуулна.
+                  QPay payments cannot be confirmed by hand — the provider confirms
+                  them itself.
                 </p>
               ) : null}
             </li>
@@ -109,16 +109,16 @@ export function OrderPayments({
         open={target !== null}
         onClose={() => setTarget(null)}
         onConfirm={confirmPayment}
-        title="Төлбөрийг баталгаажуулах уу?"
+        title="Confirm this payment?"
         description={
           target
-            ? `${paymentProviderLabel(target.provider)} сувгийн ${formatPrice(
+            ? `${paymentProviderLabel(target.provider)} channel payment of ${formatPrice(
                 target.amount,
-              )} төлбөрийг төлөгдсөнд тооцно. Захиалга баталгаажиж, барьсан үлдэгдэл бодитоор хасагдана.`
+              )} will be marked as paid. The order is confirmed and the reserved stock is deducted for real.`
             : undefined
         }
-        confirmLabel="Баталгаажуулах"
-        cancelLabel="Болих"
+        confirmLabel="Confirm"
+        cancelLabel="Cancel"
         danger={false}
       />
     </section>

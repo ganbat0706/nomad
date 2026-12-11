@@ -30,7 +30,7 @@ export function categoryColumns({
   return [
     {
       id: "name",
-      header: "Нэр",
+      header: "Name",
       cell: ({ row }) => (
         <div className="min-w-0">
           <span className="block truncate font-medium text-ink">
@@ -53,25 +53,25 @@ export function categoryColumns({
     },
     {
       id: "parent",
-      header: "Эцэг ангилал",
+      header: "Parent category",
       cell: ({ row }) => (
         <span className="text-ink-soft">{parentNameOf(row.original, allCategories)}</span>
       ),
     },
     {
       id: "sortOrder",
-      header: "Эрэмбэ",
+      header: "Sort order",
       cell: ({ row }) => <span className="text-ink">{row.original.sortOrder}</span>,
     },
     {
       id: "isHidden",
-      header: "Төлөв",
+      header: "Status",
       // Өнгө нь бүх хуудсанд нэг эх сурвалжаас (StatusBadge) ирнэ.
       cell: ({ row }) => <StatusBadge status={row.original.isHidden ? "hidden" : "visible"} />,
     },
     {
       id: "actions",
-      header: "Үйлдэл",
+      header: "Actions",
       cell: ({ row }) => (
         <div className="flex items-center justify-end gap-1">
           {canUpdate ? (
@@ -79,7 +79,7 @@ export function categoryColumns({
               variant="ghost"
               size="icon"
               type="button"
-              aria-label={`${categoryName(row.original)} ангиллыг засах`}
+              aria-label={`Edit category ${categoryName(row.original)}`}
               onClick={() => onEdit(row.original)}
             >
               <Pencil className="size-4" aria-hidden />
@@ -90,7 +90,7 @@ export function categoryColumns({
               variant="ghost"
               size="icon"
               type="button"
-              aria-label={`${categoryName(row.original)} ангиллыг устгах`}
+              aria-label={`Delete category ${categoryName(row.original)}`}
               onClick={() => onDelete(row.original)}
               className="text-accent hover:bg-accent-soft hover:text-accent"
             >

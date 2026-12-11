@@ -9,7 +9,7 @@ import { ConfirmDialog } from "@/components/confirm-dialog";
 import { Button } from "@/components/ui/button";
 import { apiDelete, errorMessage } from "@/lib/api";
 
-/** Засах хуудасны "Устгах" товч. Захиалгад орсон бараа устахгүй. */
+/** Edit хуудасны "Delete" товч. Захиалгад орсон бараа устахгүй. */
 export function ProductDeleteButton({
   productId,
   productName,
@@ -23,7 +23,7 @@ export function ProductDeleteButton({
   async function handleDelete() {
     try {
       const response = await apiDelete("product", productId);
-      toast.success(response.responseMsg || "Бараа устлаа");
+      toast.success(response.responseMsg || "Product deleted");
       setOpen(false);
       router.replace("/products");
       router.refresh();
@@ -37,15 +37,15 @@ export function ProductDeleteButton({
     <>
       <Button type="button" variant="secondary" size="sm" onClick={() => setOpen(true)}>
         <Trash className="size-4 text-accent" aria-hidden />
-        Устгах
+        Delete
       </Button>
 
       <ConfirmDialog
         open={open}
         onClose={() => setOpen(false)}
         onConfirm={handleDelete}
-        title="Бараа устгах уу?"
-        description={`"${productName}" барааг хувилбар, зураг, орчуулгын хамт устгана. Захиалгад орсон бол устахгүй — статусыг нь "Архивласан" болгоно уу.`}
+        title="Delete this product?"
+        description={`This deletes “${productName}” along with its variants, images and translations. Products already in an order cannot be deleted — set the status to “Archived” instead.`}
       />
     </>
   );

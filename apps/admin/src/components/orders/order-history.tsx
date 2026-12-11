@@ -4,15 +4,15 @@ import {
   type OrderStatusHistory,
 } from "@/app/(dashboard)/orders/_lib/order";
 
-/** Төлөвийн түүх — хэн, хэзээ, юунаас юу болгосон, тэмдэглэлтэй нь. */
+/** Status history — хэн, хэзээ, юунаас юу болгосон, тэмдэглэлтэй нь. */
 export function OrderHistory({ history }: { history: OrderStatusHistory[] }) {
   return (
-    <section className="panel p-4" aria-label="Төлөвийн түүх">
-      <h2 className="text-sm font-semibold text-ink">Төлөвийн түүх</h2>
+    <section className="panel p-4" aria-label="Status history">
+      <h2 className="text-sm font-semibold text-ink">Status history</h2>
 
       {history.length === 0 ? (
         <p className="mt-3 text-sm text-muted">
-          Төлөв өөрчлөгдөхөд түүх энд бичигдэнэ.
+          Status changes are recorded here.
         </p>
       ) : (
         <ol className="mt-3 space-y-0">
@@ -56,8 +56,8 @@ export function OrderHistory({ history }: { history: OrderStatusHistory[] }) {
 
 /** Backend-ийн actor: ажилтны и-мэйл, "customer" эсвэл "qpay". */
 function actorLabel(actor: string): string {
-  if (actor === "customer") return "Хэрэглэгч";
-  if (actor === "qpay") return "QPay (автомат)";
-  if (actor === "system") return "Систем";
+  if (actor === "customer") return "Customer";
+  if (actor === "qpay") return "QPay (automatic)";
+  if (actor === "system") return "System";
   return actor;
 }

@@ -4,13 +4,13 @@ import { usePathname } from "next/navigation";
 
 import { TabLinks } from "@/components/tabs";
 
-/** Үлдэгдэл ↔ Агуулахын хооронд шилжих таб. Эрхгүй табыг нуудаг. */
+/** Stock ↔ Агуулахын хооронд шилжих таб. Permissionsгүй табыг нуудаг. */
 export function InventoryTabs({ showWarehouses }: { showWarehouses: boolean }) {
   const pathname = usePathname();
   const tabs = [
-    { href: "/inventory", label: "Үлдэгдэл" },
-    ...(showWarehouses ? [{ href: "/inventory/warehouses", label: "Агуулах" }] : []),
+    { href: "/inventory", label: "Stock" },
+    ...(showWarehouses ? [{ href: "/inventory/warehouses", label: "Warehouse" }] : []),
   ];
 
-  return <TabLinks items={tabs} pathname={pathname} label="Агуулахын хэсгүүд" />;
+  return <TabLinks items={tabs} pathname={pathname} label="Warehouse sections" />;
 }

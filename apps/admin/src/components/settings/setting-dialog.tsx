@@ -24,9 +24,9 @@ const schema = z.object({
   key: z
     .string()
     .trim()
-    .min(1, "Түлхүүрийг оруулна уу")
-    .max(100, "Түлхүүр 100 тэмдэгтээс хэтрэхгүй")
-    .regex(/^[a-zA-Z0-9_.-]+$/, "Түлхүүр зөвхөн латин үсэг, тоо, цэг, доогуур зураас агуулна"),
+    .min(1, "Enter a key")
+    .max(100, "The key cannot exceed 100 characters")
+    .regex(/^[a-zA-Z0-9_.-]+$/, "The key may only contain letters, numbers, dots and underscores"),
   description: z.string().trim(),
   kind: z.enum(["text", "number", "boolean", "json"]),
   value: z.string(),
@@ -48,7 +48,7 @@ function valuesOf(setting: Setting | null): SettingValues {
 }
 
 /**
- * Тохиргоо нэмэх/засах цонх. Backend-д create endpoint байхгүй —
+ * Add setting/засах цонх. Backend-д create endpoint байхгүй —
  * `PUT /core/setting/{key}` нь түлхүүр байхгүй бол өөрөө үүсгэнэ.
  */
 export function SettingDialog({
@@ -80,7 +80,7 @@ export function SettingDialog({
 
   const kind = watch("kind");
 
-  // Төрөл сольсон үед хуучин текст шинэ талбарт тохирохгүй үлдэхээс сэргийлнэ.
+  // Type сольсон үед хуучин текст шинэ талбарт тохирохгүй үлдэхээс сэргийлнэ.
   useEffect(() => {
     if (kind !== "boolean") return;
     const current = getValues("value");
@@ -109,30 +109,30 @@ export function SettingDialog({
     <Dialog
       open={open}
       onClose={onClose}
-      title={setting ? "Тохиргоо засах" : "Тохиргоо нэмэх"}
+      title={setting ? "Edit setting" : "Add setting"}
       description={
         setting
-          ? "Түлхүүрийг өөрчлөх боломжгүй — шинэ түлхүүр нэмэхийг хүсвэл шинээр үүсгэнэ үү."
-          : "Шинэ түлхүүр анх хадгалах үедээ үүснэ."
+          ? "The key cannot be changed — create a new setting if you need a different key."
+          : "A new key is created the first time you save."
       }
       className="max-w-xl"
       footer={
         <>
           <Button variant="secondary" type="button" onClick={onClose} disabled={isSubmitting}>
-            Болих
+            Cancel
           </Button>
           <Button type="submit" form={formId} loading={isSubmitting}>
-            Хадгалах
+            Save
           </Button>
         </>
       }
     >
       <form id={formId} onSubmit={handleSubmit(onSubmit)} className="space-y-4" noValidate>
         <FormField
-          label="Түлхүүр"
+          label="Key"
           htmlFor="settingKey"
           error={errors.key?.message}
-          hint="Жишээ: shop.phone, checkout.minTotal"
+          hint="Example: shop.phone, checkout.minTotal"
           required
         >
           <Input
@@ -144,7 +144,7 @@ export function SettingDialog({
           />
         </FormField>
 
-        <FormField label="Утгын төрөл" htmlFor="settingKind" error={errors.kind?.message}>
+        <FormField label="Value type" htmlFor="settingKind" error={errors.kind?.message}>
           <Select id="settingKind" invalid={Boolean(errors.kind)} {...register("kind")}>
             {SETTING_VALUE_KINDS.map((item) => (
               <option key={item.value} value={item.value}>
@@ -154,11 +154,11 @@ export function SettingDialog({
           </Select>
         </FormField>
 
-        <FormField label="Утга" htmlFor="settingValue" error={errors.value?.message} required>
+        <FormField label="Value" htmlFor="settingValue" error={errors.value?.message} required>
           {kind === "boolean" ? (
             <Select id="settingValue" invalid={Boolean(errors.value)} {...register("value")}>
-              <option value="true">Тийм</option>
-              <option value="false">Үгүй</option>
+              <option value="true">Yes</option>
+              <option value="false">No</option>
             </Select>
           ) : kind === "json" ? (
             <Textarea
@@ -180,10 +180,10 @@ export function SettingDialog({
         </FormField>
 
         <FormField
-          label="Тайлбар"
+          label="Description"
           htmlFor="settingDescription"
           error={errors.description?.message}
-          hint="Энэ тохиргоо юунд хэрэглэгддэгийг богинохон бичнэ"
+          hint="Briefly describe what this setting controls"
         >
           <Input id="settingDescription" {...register("description")} />
         </FormField>

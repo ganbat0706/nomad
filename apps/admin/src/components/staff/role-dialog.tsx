@@ -19,9 +19,9 @@ const schema = z.object({
   key: z
     .string()
     .trim()
-    .min(1, "Түлхүүрийг оруулна уу")
-    .regex(/^[a-zA-Z0-9._-]+$/, "Түлхүүр зөвхөн латин үсэг, тоо, цэг агуулна"),
-  label: z.string().trim().min(1, "Дүрийн нэрийг оруулна уу"),
+    .min(1, "Enter a key")
+    .regex(/^[a-zA-Z0-9._-]+$/, "The key may only contain letters, numbers and dots"),
+  label: z.string().trim().min(1, "Enter a role name"),
   permissions: z.array(z.string()),
 });
 
@@ -35,7 +35,7 @@ function valuesOf(role: Role | null): RoleValues {
 }
 
 /**
- * Дүр нэмэх/засах цонх. `builtin` дүрийг backend засахыг зөвшөөрдөггүй тул
+ * Add role/засах цонх. `builtin` дүрийг backend засахыг зөвшөөрдөггүй тул
  * зөвхөн харах горимоор нээнэ.
  */
 export function RoleDialog({
@@ -84,25 +84,25 @@ export function RoleDialog({
     <Dialog
       open={open}
       onClose={onClose}
-      title={role ? (locked ? "Системийн дүр" : "Дүр засах") : "Дүр нэмэх"}
+      title={role ? (locked ? "System role" : "Edit role") : "Add role"}
       description={
         locked
-          ? "Системийн дүр — өөрчлөх боломжгүй. Бүх эрхийг үргэлж агуулна."
-          : "Дүрд олгосон эрхүүд тухайн дүртэй бүх ажилтанд шууд нөлөөлнө."
+          ? "System role — cannot be edited. It always holds every permission."
+          : "Permissions granted to a role apply immediately to every staff member who has it."
       }
       className="max-w-3xl"
       footer={
         locked ? (
           <Button variant="secondary" type="button" onClick={onClose}>
-            Хаах
+            Close
           </Button>
         ) : (
           <>
             <Button variant="secondary" type="button" onClick={onClose} disabled={isSubmitting}>
-              Болих
+              Cancel
             </Button>
             <Button type="submit" form={formId} loading={isSubmitting}>
-              Хадгалах
+              Save
             </Button>
           </>
         )
@@ -112,16 +112,16 @@ export function RoleDialog({
         {locked ? (
           <p className="flex items-center gap-2 rounded-md border border-line-strong bg-canvas px-3 py-2 text-xs text-ink-soft">
             <Lock className="size-3.5" aria-hidden />
-            Системийн дүр — өөрчлөх боломжгүй
+            System role — cannot be edited
           </p>
         ) : null}
 
         <div className="grid gap-4 sm:grid-cols-2">
           <FormField
-            label="Түлхүүр"
+            label="Key"
             htmlFor="roleKey"
             error={errors.key?.message}
-            hint="Жишээ: manager, editor"
+            hint="Example: manager, editor"
             required
           >
             <Input
@@ -133,7 +133,7 @@ export function RoleDialog({
             />
           </FormField>
 
-          <FormField label="Нэр" htmlFor="roleLabel" error={errors.label?.message} required>
+          <FormField label="Name" htmlFor="roleLabel" error={errors.label?.message} required>
             <Input
               id="roleLabel"
               readOnly={locked}
@@ -146,7 +146,7 @@ export function RoleDialog({
 
         <div className="space-y-2">
           <p className="text-xs font-medium text-ink-soft">
-            Эрх <span className="text-muted">({selected.length} сонгосон)</span>
+            Permissions <span className="text-muted">({selected.length} selected)</span>
           </p>
           <PermissionPicker
             groups={groups}

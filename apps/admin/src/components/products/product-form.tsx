@@ -30,11 +30,11 @@ type ProductFormProps = {
 };
 
 /**
- * Барааны форм. Хадгалахад `POST /core/product` эсвэл `PUT /core/product/:id`
+ * Барааны форм. Saveад `POST /core/product` эсвэл `PUT /core/product/:id`
  * дуудна.
  *
  * ⚠️ PUT нь БҮТЭН объектыг авдаг: энэ формын илгээдэг орчуулга, зураг,
- * сонголтын жагсаалтад ороогүй мөрүүд backend дээр УСТГАГДАНА. Тиймээс форм
+ * сонголтын жагсаалтад ороогүй мөрүүд backend дээр УСТГАГДАНА. Yesээс форм
  * нь барааны бүх өгөгдлийг ачаалж, өөрчлөгдөөгүй мөрийг нь ч дахин илгээнэ.
  */
 export function ProductForm({ product, categories, categoryError, canSave }: ProductFormProps) {
@@ -58,14 +58,14 @@ export function ProductForm({ product, categories, categoryError, canSave }: Pro
     try {
       if (product) {
         const response = await apiUpdate<Product>("product", product.id, payload);
-        toast.success(response.responseMsg || "Бараа хадгалагдлаа");
+        toast.success(response.responseMsg || "Product saved");
         reset(productToFormValues(response.data));
         router.refresh();
         return;
       }
       const response = await apiCreate<Product>("product", payload);
-      toast.success(response.responseMsg || "Бараа үүслээ");
-      // Хувилбар нэмэхийн тулд засах хуудас руу шилжинэ.
+      toast.success(response.responseMsg || "Product created");
+      // Variant нэмэхийн тулд засах хуудас руу шилжинэ.
       router.replace(`/products/${response.data.id}`);
       router.refresh();
     } catch (error) {
@@ -100,16 +100,16 @@ export function ProductForm({ product, categories, categoryError, canSave }: Pro
       <div className="panel sticky bottom-0 flex flex-col gap-3 p-3 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-xs text-muted">
           {product
-            ? "Хадгалахад орчуулга, зураг, сонголт бүхэлдээ энэ формын утгаар солигдоно."
-            : "Хадгалсны дараа сонголтын хослолоор хувилбар үүсгэх боломжтой болно."}
+            ? "Saving replaces the translations, images and options entirely with what is in this form."
+            : "Once saved, you can generate variants from the option combinations."}
         </p>
         <div className="flex items-center gap-2">
           <ButtonLink href="/products" variant="secondary" size="sm">
-            Болих
+            Cancel
           </ButtonLink>
           {canSave ? (
             <Button type="submit" size="sm" loading={isSubmitting}>
-              {product ? "Хадгалах" : "Үүсгэх"}
+              {product ? "Save" : "Create"}
             </Button>
           ) : null}
         </div>

@@ -24,8 +24,8 @@ export default async function ProductsPage({ searchParams }: PageProps<"/product
   if (!canList) {
     return (
       <PermissionDenied
-        title="Бараа"
-        description="Барааны жагсаалтыг үзэх эрх танд олгогдоогүй байна. Системийн админд хандана уу."
+        title="Products"
+        description="You do not have permission to view products. Contact your system administrator."
       />
     );
   }
@@ -43,13 +43,13 @@ export default async function ProductsPage({ searchParams }: PageProps<"/product
   return (
     <>
       <PageHeader
-        title="Бараа"
-        description="Дэлгүүрийн каталог — бараа, тэдгээрийн сонголт ба хувилбарууд."
+        title="Products"
+        description="The store catalog — products with their options and variants."
         actions={
           canCreate ? (
             <ButtonLink href="/products/new" size="sm">
               <Plus className="size-4" aria-hidden />
-              Шинэ бараа
+              New product
             </ButtonLink>
           ) : null
         }

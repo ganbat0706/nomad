@@ -21,15 +21,15 @@ import { Select } from "@/components/ui/select";
 import { apiCreate, apiUpdate, errorMessage } from "@/lib/api";
 
 const schema = z.object({
-  placement: z.string().min(1, "Байрлалыг сонгоно уу"),
-  title: z.string().trim().max(200, "Гарчиг 200 тэмдэгтээс хэтрэхгүй"),
-  subtitle: z.string().trim().max(300, "Дэд гарчиг 300 тэмдэгтээс хэтрэхгүй"),
-  imageUrl: z.string().trim().min(1, "Зургийн холбоосыг оруулна уу"),
+  placement: z.string().min(1, "Select a placement"),
+  title: z.string().trim().max(200, "Title cannot exceed 200 characters"),
+  subtitle: z.string().trim().max(300, "Subtitle cannot exceed 300 characters"),
+  imageUrl: z.string().trim().min(1, "Enter the image URL"),
   linkUrl: z.string().trim(),
   sortOrder: z
-    .number({ message: "Эрэмбийг тоогоор оруулна уу" })
-    .int("Эрэмбэ бүхэл тоо байна")
-    .min(0, "Эрэмбэ сөрөг байж болохгүй"),
+    .number({ message: "Enter the sort order as a number" })
+    .int("The sort order must be a whole number")
+    .min(0, "The sort order cannot be negative"),
   isHidden: z.boolean(),
   startsAt: z.string(),
   endsAt: z.string(),
@@ -64,7 +64,7 @@ function valuesOf(banner: Banner | null): BannerValues {
   };
 }
 
-/** Баннер нэмэх/засах цонх. `banner` null бол шинээр нэмнэ. */
+/** Add banner/засах цонх. `banner` null бол шинээр нэмнэ. */
 export function BannerDialog({
   open,
   banner,
@@ -96,7 +96,7 @@ export function BannerDialog({
     const startsAt = toApiDateTime(values.startsAt);
     const endsAt = toApiDateTime(values.endsAt);
     if (startsAt && endsAt && new Date(endsAt) < new Date(startsAt)) {
-      setError("endsAt", { message: "Дуусах хугацаа эхлэхээсээ өмнө байж болохгүй" });
+      setError("endsAt", { message: "The end date cannot be before the start date" });
       return;
     }
 
@@ -116,16 +116,16 @@ export function BannerDialog({
     <Dialog
       open={open}
       onClose={onClose}
-      title={banner ? "Баннер засах" : "Баннер нэмэх"}
-      description="Зургийн холбоосыг оруулахад доор урьдчилан харагдана."
+      title={banner ? "Edit banner" : "Add banner"}
+      description="Enter an image URL to see a preview below."
       className="max-w-2xl"
       footer={
         <>
           <Button variant="secondary" type="button" onClick={onClose} disabled={isSubmitting}>
-            Болих
+            Cancel
           </Button>
           <Button type="submit" form={formId} loading={isSubmitting}>
-            Хадгалах
+            Save
           </Button>
         </>
       }
@@ -136,7 +136,7 @@ export function BannerDialog({
         className="grid gap-4 sm:grid-cols-2"
         noValidate
       >
-        <FormField label="Байрлал" htmlFor="placement" error={errors.placement?.message} required>
+        <FormField label="Placement" htmlFor="placement" error={errors.placement?.message} required>
           <Select id="placement" invalid={Boolean(errors.placement)} {...register("placement")}>
             {BANNER_PLACEMENTS.map((item) => (
               <option key={item.value} value={item.value}>
@@ -147,10 +147,10 @@ export function BannerDialog({
         </FormField>
 
         <FormField
-          label="Эрэмбэ"
+          label="Sort order"
           htmlFor="sortOrder"
           error={errors.sortOrder?.message}
-          hint="Бага тоо нь түрүүлж харагдана"
+          hint="Lower numbers appear first"
         >
           <Input
             id="sortOrder"
@@ -161,16 +161,16 @@ export function BannerDialog({
           />
         </FormField>
 
-        <FormField label="Гарчиг" htmlFor="title" error={errors.title?.message}>
+        <FormField label="Title" htmlFor="title" error={errors.title?.message}>
           <Input id="title" invalid={Boolean(errors.title)} {...register("title")} />
         </FormField>
 
-        <FormField label="Дэд гарчиг" htmlFor="subtitle" error={errors.subtitle?.message}>
+        <FormField label="Subtitle" htmlFor="subtitle" error={errors.subtitle?.message}>
           <Input id="subtitle" invalid={Boolean(errors.subtitle)} {...register("subtitle")} />
         </FormField>
 
         <FormField
-          label="Зургийн холбоос"
+          label="Image URL"
           htmlFor="imageUrl"
           error={errors.imageUrl?.message}
           required
@@ -189,20 +189,20 @@ export function BannerDialog({
         </div>
 
         <FormField
-          label="Дарахад очих холбоос"
+          label="Link opened on click"
           htmlFor="linkUrl"
           error={errors.linkUrl?.message}
-          hint="Жишээ: /products/khuurag"
+          hint="Example: /products/khuurag"
           className="sm:col-span-2"
         >
           <Input id="linkUrl" invalid={Boolean(errors.linkUrl)} {...register("linkUrl")} />
         </FormField>
 
-        <FormField label="Эхлэх хугацаа" htmlFor="startsAt" error={errors.startsAt?.message}>
+        <FormField label="Starts" htmlFor="startsAt" error={errors.startsAt?.message}>
           <Input id="startsAt" type="datetime-local" {...register("startsAt")} />
         </FormField>
 
-        <FormField label="Дуусах хугацаа" htmlFor="endsAt" error={errors.endsAt?.message}>
+        <FormField label="Ends" htmlFor="endsAt" error={errors.endsAt?.message}>
           <Input
             id="endsAt"
             type="datetime-local"
@@ -213,7 +213,7 @@ export function BannerDialog({
 
         <label className="flex items-center gap-2 text-sm text-ink sm:col-span-2">
           <input type="checkbox" className="size-4 accent-[var(--color-ink)]" {...register("isHidden")} />
-          Нуух (дэлгүүр дээр харагдахгүй)
+          Hidden (not shown in the store)
         </label>
       </form>
     </Dialog>
@@ -225,16 +225,16 @@ function BannerPreview({ url }: { url: string }) {
     return (
       <div className="flex h-28 items-center justify-center gap-2 rounded-md border border-dashed border-line-strong text-xs text-muted">
         <ImageOff className="size-4" aria-hidden />
-        Зургийн холбоос оруулаагүй байна
+        No image URL entered
       </div>
     );
   }
   return (
-    // Зураг гадны домэйноос ирдэг тул next/image-ийн тохиргоо шаардахгүй <img> ашиглав.
+    // Image гадны домэйноос ирдэг тул next/image-ийн тохиргоо шаардахгүй <img> ашиглав.
     // eslint-disable-next-line @next/next/no-img-element
     <img
       src={url}
-      alt="Баннерын урьдчилсан харагдац"
+      alt="Banner preview"
       className="h-28 w-full rounded-md border border-line object-cover"
     />
   );

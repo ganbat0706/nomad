@@ -11,7 +11,7 @@ import { Label } from "@/components/ui/label";
 import type { ProductFormValues } from "@/app/(dashboard)/products/product-schema";
 
 /**
- * Зураг — одоогоор зөвхөн URL-ээр нэмнэ (файл upload backend дээр байхгүй).
+ * Image — одоогоор зөвхөн URL-ээр нэмнэ (файл upload backend дээр байхгүй).
  * Дараалал нь мөрийн байрлалаар тодорхойлогдож, хадгалахад sortOrder болно.
  */
 export function ProductImagesSection({ form }: { form: UseFormReturn<ProductFormValues> }) {
@@ -25,8 +25,8 @@ export function ProductImagesSection({ form }: { form: UseFormReturn<ProductForm
 
   return (
     <FormSection
-      title="Зураг"
-      description="Эхний зураг нь жагсаалт болон дэлгүүрийн нүүрэнд харагдана."
+      title="Image"
+      description="The first image is used in listings and on the storefront."
       actions={
         <Button
           type="button"
@@ -35,15 +35,15 @@ export function ProductImagesSection({ form }: { form: UseFormReturn<ProductForm
           onClick={() => append({ id: "", variantId: null, url: "", alt: "" })}
         >
           <Plus className="size-4" aria-hidden />
-          Зураг нэмэх
+          Add image
         </Button>
       }
     >
       {fields.length === 0 ? (
         <EmptyState
           icon={ImageOff}
-          title="Зураг алга"
-          description="“Зураг нэмэх” товчоор зургийн хаяг (URL) оруулна уу."
+          title="No images"
+          description="Use “Add image” to enter an image URL."
         />
       ) : (
         <ul className="space-y-3">
@@ -59,7 +59,7 @@ export function ProductImagesSection({ form }: { form: UseFormReturn<ProductForm
 
                 <div className="grid flex-1 gap-3 sm:grid-cols-2">
                   <div className="space-y-1.5">
-                    <Label htmlFor={`image-url-${field.id}`}>Зургийн хаяг (URL)</Label>
+                    <Label htmlFor={`image-url-${field.id}`}>Image URL (URL)</Label>
                     <Input
                       id={`image-url-${field.id}`}
                       placeholder="https://..."
@@ -76,7 +76,7 @@ export function ProductImagesSection({ form }: { form: UseFormReturn<ProductForm
                   </div>
 
                   <div className="space-y-1.5">
-                    <Label htmlFor={`image-alt-${field.id}`}>Тайлбар (alt)</Label>
+                    <Label htmlFor={`image-alt-${field.id}`}>Description (alt)</Label>
                     <Input
                       id={`image-alt-${field.id}`}
                       autoComplete="off"
@@ -96,7 +96,7 @@ export function ProductImagesSection({ form }: { form: UseFormReturn<ProductForm
                     type="button"
                     variant="ghost"
                     size="icon"
-                    aria-label={`${index + 1}-р зургийг дээш`}
+                    aria-label={`Move image ${index + 1} up`}
                     disabled={index === 0}
                     onClick={() => move(index, index - 1)}
                   >
@@ -106,7 +106,7 @@ export function ProductImagesSection({ form }: { form: UseFormReturn<ProductForm
                     type="button"
                     variant="ghost"
                     size="icon"
-                    aria-label={`${index + 1}-р зургийг доош`}
+                    aria-label={`Move image ${index + 1} down`}
                     disabled={index === fields.length - 1}
                     onClick={() => move(index, index + 1)}
                   >
@@ -116,7 +116,7 @@ export function ProductImagesSection({ form }: { form: UseFormReturn<ProductForm
                     type="button"
                     variant="ghost"
                     size="icon"
-                    aria-label={`${index + 1}-р зургийг хасах`}
+                    aria-label={`Remove image ${index + 1}`}
                     onClick={() => remove(index)}
                   >
                     <Trash className="size-4 text-accent" aria-hidden />

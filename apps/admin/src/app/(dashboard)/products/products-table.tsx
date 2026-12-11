@@ -64,7 +64,7 @@ export function ProductsTable({
     if (!target) return;
     try {
       const response = await apiDelete("product", target.id);
-      toast.success(response.responseMsg || "Бараа устлаа");
+      toast.success(response.responseMsg || "Product deleted");
       setTarget(null);
       startTransition(() => router.refresh());
     } catch (deleteError) {
@@ -77,12 +77,12 @@ export function ProductsTable({
     () => [
       columnHelper.display({
         id: "image",
-        header: "Зураг",
+        header: "Image",
         cell: ({ row }) => <Thumbnail product={row.original} />,
       }),
       columnHelper.display({
         id: "name",
-        header: "Нэр",
+        header: "Name",
         cell: ({ row }) => (
           <span className="block max-w-56 truncate font-medium text-ink">
             {productName(row.original)}
@@ -102,7 +102,7 @@ export function ProductsTable({
       }),
       columnHelper.display({
         id: "category",
-        header: "Ангилал",
+        header: "Category",
         cell: ({ row }) => {
           const id = row.original.categoryId;
           const label = id ? (categoryNames[id] ?? row.original.category?.slug) : null;
@@ -111,19 +111,19 @@ export function ProductsTable({
       }),
       columnHelper.display({
         id: "status",
-        header: "Статус",
+        header: "Status",
         cell: ({ row }) => <StatusBadge status={row.original.status} />,
       }),
       columnHelper.display({
         id: "basePrice",
-        header: "Эхлэх үнэ",
+        header: "Starting price",
         cell: ({ row }) => (
           <span className="tabular-nums">{formatPrice(row.original.basePrice)}</span>
         ),
       }),
       columnHelper.display({
         id: "variants",
-        header: "Хувилбар",
+        header: "Variant",
         cell: ({ row }) => (
           <span className="tabular-nums text-ink-soft">
             {formatNumber(variantCounts[row.original.id] ?? 0)}
@@ -132,7 +132,7 @@ export function ProductsTable({
       }),
       columnHelper.display({
         id: "actions",
-        header: "Үйлдэл",
+        header: "Actions",
         cell: ({ row }) => (
           <div
             className="flex items-center justify-end gap-1"
@@ -143,7 +143,7 @@ export function ProductsTable({
                 href={`/products/${row.original.id}`}
                 variant="ghost"
                 size="icon"
-                aria-label={`${productName(row.original)} — засах`}
+                aria-label={`${productName(row.original)} — edit`}
               >
                 <Pencil className="size-4" aria-hidden />
               </ButtonLink>
@@ -153,7 +153,7 @@ export function ProductsTable({
                 type="button"
                 variant="ghost"
                 size="icon"
-                aria-label={`${productName(row.original)} — устгах`}
+                aria-label={`${productName(row.original)} — delete`}
                 onClick={() => setTarget(row.original)}
               >
                 <Trash className="size-4 text-accent" aria-hidden />
@@ -184,22 +184,22 @@ export function ProductsTable({
         }
         search={params.search}
         onSearchChange={(value) => navigate({ page: "1", q: value })}
-        searchPlaceholder="Slug-аар хайх..."
+        searchPlaceholder="Search by slug..."
         loading={pending}
         error={error}
         onRetry={() => startTransition(() => router.refresh())}
-        emptyTitle={params.search ? "Хайлтад тохирох бараа олдсонгүй" : "Бараа бүртгэгдээгүй"}
+        emptyTitle={params.search ? "No products match your search" : "No products yet"}
         emptyDescription={
           params.search
-            ? "Өөр slug-аар хайж үзэх эсвэл хайлтаа цэвэрлэнэ үү."
-            : "Эхний бараагаа нэмснээр дэлгүүрийн каталог үүснэ."
+            ? "Try a different slug or clear the search."
+            : "Add your first product to start the store catalog."
         }
         emptyIcon={Package}
         emptyAction={
           canCreate && !params.search ? (
             <ButtonLink href="/products/new" size="sm">
               <Plus className="size-4" aria-hidden />
-              Шинэ бараа
+              New product
             </ButtonLink>
           ) : undefined
         }
@@ -211,13 +211,13 @@ export function ProductsTable({
         open={target !== null}
         onClose={() => setTarget(null)}
         onConfirm={handleDelete}
-        title="Бараа устгах уу?"
+        title="Delete this product?"
         description={
           target
-            ? `"${productName(target)}" барааг устгана. Захиалгад орсон бараа устахгүй — тэр тохиолдолд статусыг нь "Архивласан" болгоно уу.`
+            ? `This deletes the product “${productName(target)}”. Products already in an order cannot be deleted — set their status to “Archived” instead.`
             : undefined
         }
-        confirmLabel="Устгах"
+        confirmLabel="Delete"
       />
     </>
   );

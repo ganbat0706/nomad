@@ -10,7 +10,7 @@ export const API_BASE_URL =
  */
 export const PROXY_BASE_PATH = "/api/backend";
 
-/** Хэрэглэгчид шууд үзүүлэх алдаа — текст нь backend-ийн `responseMsg`. */
+/** Customerид шууд үзүүлэх алдаа — текст нь backend-ийн `responseMsg`. */
 export class ApiError extends Error {
   readonly status: number;
   readonly responseMsg: string;
@@ -31,7 +31,7 @@ export type ApiFetchInit = Omit<RequestInit, "body"> & {
   body?: unknown;
   /** Серверийн талаас дуудахад шаардана (cookie-оос уншсан токен). */
   token?: string;
-  /** Анхдагчийг дарж бичих — зөвхөн нэвтрэх зэрэг тусгай тохиолдолд. */
+  /** Defaultийг дарж бичих — зөвхөн нэвтрэх зэрэг тусгай тохиолдолд. */
   baseUrl?: string;
 };
 

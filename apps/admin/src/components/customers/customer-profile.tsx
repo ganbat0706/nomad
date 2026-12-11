@@ -15,7 +15,7 @@ import {
 } from "@/app/(dashboard)/customers/_lib/customer";
 
 /**
- * Хэрэглэгчийн үндсэн мэдээлэл ба "Хаах / Нээх" үйлдэл.
+ * Хэрэглэгчийн үндсэн мэдээлэл ба "Close / Enable" үйлдэл.
  * `PUT /core/customer/:id` — зөвхөн `isDisabled`-ийг илгээнэ, бусад талбарыг
  * хөндөхгүй (backend nil талбарыг хэвээр үлдээнэ). Эрх: `customer.update`.
  */
@@ -37,7 +37,7 @@ export function CustomerProfile({
       });
       toast.success(
         response.responseMsg ||
-          (disabled ? "Хэрэглэгч нээгдлээ." : "Хэрэглэгч хаагдлаа."),
+          (disabled ? "Account enabled." : "Account disabled."),
       );
       setConfirmOpen(false);
       router.refresh();
@@ -47,7 +47,7 @@ export function CustomerProfile({
   }
 
   return (
-    <section className="panel p-4" aria-label="Хэрэглэгчийн мэдээлэл">
+    <section className="panel p-4" aria-label="Customer details">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="space-y-1">
           <h2 className="text-base font-semibold text-ink">
@@ -64,42 +64,42 @@ export function CustomerProfile({
             variant={disabled ? "primary" : "danger"}
             onClick={() => setConfirmOpen(true)}
           >
-            {disabled ? "Данс нээх" : "Данс хаах"}
+            {disabled ? "Enable account" : "Disable account"}
           </Button>
         ) : null}
       </div>
 
       <dl className="mt-4 grid gap-3 border-t border-line pt-4 sm:grid-cols-2">
-        <Row label="И-мэйл" value={customer.email || "—"} />
-        <Row label="Утас" value={customer.phone || "—"} />
-        <Row label="Бүртгүүлсэн" value={formatDateTime(customer.createdAt)} />
+        <Row label="Email" value={customer.email || "—"} />
+        <Row label="Phone" value={customer.phone || "—"} />
+        <Row label="Registered" value={formatDateTime(customer.createdAt)} />
         <Row
-          label="Сүүлд нэвтэрсэн"
+          label="Last sign-in"
           value={customer.lastLoginAt ? formatDateTime(customer.lastLoginAt) : "—"}
         />
         <Row
-          label="И-мэйл баталгаажуулалт"
+          label="Email verification"
           value={
             customer.emailVerifiedAt
               ? formatDateTime(customer.emailVerifiedAt)
-              : "Баталгаажаагүй"
+              : "Unverified"
           }
         />
-        <Row label="Хэл" value={customer.locale === "en" ? "Англи" : "Монгол"} />
+        <Row label="Language" value={customer.locale === "en" ? "English" : "Mongolian"} />
       </dl>
 
       <ConfirmDialog
         open={confirmOpen}
         onClose={() => setConfirmOpen(false)}
         onConfirm={toggleDisabled}
-        title={disabled ? "Дансыг нээх үү?" : "Дансыг хаах уу?"}
+        title={disabled ? "Enable this account?" : "Disable this account?"}
         description={
           disabled
-            ? "Хэрэглэгч дахин нэвтэрч, захиалга өгөх боломжтой болно."
-            : "Хэрэглэгч нэвтэрч чадахгүй болно. Өмнөх захиалгууд нь хэвээр хадгалагдана."
+            ? "The customer will be able to sign in and place orders again."
+            : "The customer will no longer be able to sign in. Their past orders are kept."
         }
-        confirmLabel={disabled ? "Нээх" : "Хаах"}
-        cancelLabel="Болих"
+        confirmLabel={disabled ? "Enable" : "Close"}
+        cancelLabel="Cancel"
         danger={!disabled}
       />
     </section>

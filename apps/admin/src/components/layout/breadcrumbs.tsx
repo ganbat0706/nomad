@@ -7,7 +7,7 @@ import { ChevronRight } from "lucide-react";
 
 import { buildCrumbs } from "@/lib/nav";
 
-/** Одоогийн замаас автоматаар үүсэх зам заагч: Нүүр / Бараа / Шинэ. */
+/** Одоогийн замаас автоматаар үүсэх зам заагч: Нүүр / Product / Шинэ. */
 export function Breadcrumbs() {
   const pathname = usePathname();
   const crumbs = buildCrumbs(pathname);

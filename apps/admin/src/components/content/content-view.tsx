@@ -13,25 +13,25 @@ import { hasPermission } from "@/lib/permissions";
 type TabId = "banners" | "pages";
 
 /**
- * Контентын хуудас — Баннер ба Хуудас хоёр таб. Эрхгүй табыг нуудаг
+ * Contentын хуудас — Banner ба Page хоёр таб. Permissionsгүй табыг нуудаг
  * (идэвхгүй болгодоггүй) — энэ төслийн горим.
  */
 export function ContentView({ permissions }: { permissions: string[] }) {
   const tabs: TabItem<TabId>[] = [];
-  if (hasPermission(permissions, "banner.list")) tabs.push({ id: "banners", label: "Баннер" });
-  if (hasPermission(permissions, "cmsPage.list")) tabs.push({ id: "pages", label: "Хуудас" });
+  if (hasPermission(permissions, "banner.list")) tabs.push({ id: "banners", label: "Banner" });
+  if (hasPermission(permissions, "cmsPage.list")) tabs.push({ id: "pages", label: "Page" });
 
   const [active, setActive] = useState<TabId>(tabs[0]?.id ?? "banners");
 
   if (tabs.length === 0) {
     return (
       <>
-        <PageHeader title="Контент" />
+        <PageHeader title="Content" />
         <div className="panel">
           <EmptyState
             icon={ShieldAlert}
-            title="Харах эрх алга"
-            description="Танд контент удирдах эрх олгогдоогүй байна. Админтай холбогдоно уу."
+            title="No access"
+            description="You do not have permission to manage content. Contact your administrator."
           />
         </div>
       </>
@@ -43,10 +43,10 @@ export function ContentView({ permissions }: { permissions: string[] }) {
   return (
     <>
       <PageHeader
-        title="Контент"
-        description="Нүүр хуудасны баннер болон дэлгүүрийн статик хуудсуудыг эндээс удирдана."
+        title="Content"
+        description="Manage homepage banners and static store pages here."
         tabs={
-          <TabBar items={tabs} value={current} onChange={setActive} label="Контентын хэсэг" />
+          <TabBar items={tabs} value={current} onChange={setActive} label="Content sections" />
         }
       />
 

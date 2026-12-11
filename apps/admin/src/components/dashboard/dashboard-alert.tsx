@@ -1,7 +1,7 @@
 import { TriangleExclamationPoint } from "lucide-react";
 
 /**
- * Самбарын өгөгдөл ирээгүй үеийн мэдэгдэл. Текст нь backend-ийн
+ * Самбарын өгөгдөл ирээгүй үеийн мэдэгдэл. Text нь backend-ийн
  * `responseMsg` — энд англи мессеж зохиохгүй.
  */
 export function DashboardAlert({ message }: { message: string }) {
@@ -14,7 +14,7 @@ export function DashboardAlert({ message }: { message: string }) {
       <div className="space-y-0.5">
         <p className="text-sm font-medium text-accent">{message}</p>
         <p className="text-xs text-ink-soft">
-          Доорх үзүүлэлтүүд хоосон байж болно. Хуудсыг дахин ачаалж үзнэ үү.
+          The figures below may be empty. Try reloading the page.
         </p>
       </div>
     </div>

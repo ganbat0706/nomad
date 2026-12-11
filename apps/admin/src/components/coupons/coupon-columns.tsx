@@ -35,26 +35,26 @@ export function couponColumns({
   const columns: AdminColumnDef<Coupon>[] = [
     {
       id: "code",
-      header: "Код",
+      header: "Code",
       cell: ({ row }) => (
         <span className="font-mono text-sm font-medium text-ink">{row.original.code}</span>
       ),
     },
     {
       id: "type",
-      header: "Төрөл",
+      header: "Type",
       cell: ({ row }) => <span className="text-ink-soft">{couponTypeLabel(row.original.type)}</span>,
     },
     {
       id: "value",
-      header: "Утга",
+      header: "Value",
       cell: ({ row }) => (
         <span className="font-medium tabular-nums text-ink">{couponValueText(row.original)}</span>
       ),
     },
     {
       id: "minSubtotal",
-      header: "Доод дүн",
+      header: "Minimum subtotal",
       cell: ({ row }) => (
         <span className="tabular-nums text-ink-soft">
           {row.original.minSubtotal > 0 ? formatPrice(row.original.minSubtotal) : "—"}
@@ -63,21 +63,21 @@ export function couponColumns({
     },
     {
       id: "endsAt",
-      header: "Хугацаа",
+      header: "Period",
       cell: ({ row }) => (
         <span className="whitespace-nowrap text-ink-soft">{couponPeriodText(row.original)}</span>
       ),
     },
     {
       id: "usedCount",
-      header: "Ашигласан",
+      header: "Used",
       cell: ({ row }) => (
         <span className="tabular-nums text-ink-soft">{couponUsageText(row.original)}</span>
       ),
     },
     {
       id: "state",
-      header: "Төлөв",
+      header: "Status",
       cell: ({ row }) => <CouponStateBadge coupon={row.original} />,
     },
   ];
@@ -85,7 +85,7 @@ export function couponColumns({
   if (canUpdate || canDelete) {
     columns.push({
       id: "actions",
-      header: "Үйлдэл",
+      header: "Actions",
       cell: ({ row }) => (
         <div className="flex items-center gap-1.5">
           {canUpdate ? (
@@ -93,7 +93,7 @@ export function couponColumns({
               variant="secondary"
               size="icon"
               type="button"
-              aria-label={`${row.original.code} кодыг засах`}
+              aria-label={`Edit code ${row.original.code}`}
               onClick={() => onEdit(row.original)}
             >
               <Pencil className="size-4" aria-hidden />
@@ -104,7 +104,7 @@ export function couponColumns({
               variant="secondary"
               size="icon"
               type="button"
-              aria-label={`${row.original.code} кодыг устгах`}
+              aria-label={`Delete code ${row.original.code}`}
               onClick={() => onDelete(row.original)}
             >
               <Trash2 className="size-4 text-accent" aria-hidden />

@@ -28,11 +28,11 @@ export default async function CustomerDetailPage({
 
   if (!hasPermission(session.permissions, "customer.list")) {
     return (
-      <DetailShell title="Хэрэглэгч">
+      <DetailShell title="Customers">
         <EmptyState
           icon={ShieldAlert}
-          title="Энэ хуудсыг үзэх эрх байхгүй"
-          description="Хэрэглэгч үзэх эрхийг системийн админаас аваарай."
+          title="No permission to view this page"
+          description="Ask your system administrator for permission to view customers."
         />
       </DetailShell>
     );
@@ -44,9 +44,9 @@ export default async function CustomerDetailPage({
     customer = response.data;
   } catch (cause) {
     return (
-      <DetailShell title="Хэрэглэгч">
+      <DetailShell title="Customers">
         <EmptyState
-          title="Хэрэглэгч олдсонгүй"
+          title="Customer not found"
           description={errorMessage(cause)}
         />
       </DetailShell>
@@ -65,7 +65,7 @@ export default async function CustomerDetailPage({
         actions={
           <ButtonLink href="/customers" variant="secondary" size="sm">
             <ArrowLeft className="size-3.5" aria-hidden />
-            Жагсаалт
+            Back to list
           </ButtonLink>
         }
       />
@@ -117,7 +117,7 @@ function DetailShell({
         actions={
           <ButtonLink href="/customers" variant="secondary" size="sm">
             <ArrowLeft className="size-3.5" aria-hidden />
-            Жагсаалт
+            Back to list
           </ButtonLink>
         }
       />

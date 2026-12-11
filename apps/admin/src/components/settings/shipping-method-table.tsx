@@ -19,7 +19,7 @@ import type { Sort } from "@/lib/types";
 const DEFAULT_SORT: Sort = { fieldName: "sortOrder", sortType: "asc" };
 
 /**
- * Хүргэлтийн аргууд. Backend-ийн seed-д `shippingMethod.create|delete`
+ * Shippingийн аргууд. Backend-ийн seed-д `shippingMethod.create|delete`
  * эрх байхгүй тул нэмэх, устгах нь `shippingMethod.update`-аар хамгаалагдсан.
  */
 export function ShippingMethodTable({ permissions }: { permissions: string[] }) {
@@ -81,34 +81,34 @@ export function ShippingMethodTable({ permissions }: { permissions: string[] }) 
     const helper = adminColumnHelper<ShippingMethod>();
     return helper.columns([
       helper.accessor("code", {
-        header: "Код",
+        header: "Code",
         cell: (info) => <span className="font-mono text-xs">{info.getValue()}</span>,
       }),
-      helper.accessor("name", { header: "Нэр" }),
+      helper.accessor("name", { header: "Name" }),
       helper.accessor("price", {
-        header: "Үнэ",
+        header: "Price",
         cell: (info) => (
           <span className="whitespace-nowrap">{formatPrice(info.getValue())}</span>
         ),
       }),
       helper.accessor("freeAbove", {
-        header: "Үнэгүй болох дүн",
+        header: "Free shipping over",
         cell: (info) => (
           <span className="whitespace-nowrap text-muted">
-            {info.getValue() > 0 ? formatPrice(info.getValue()) : "Үнэгүй болохгүй"}
+            {info.getValue() > 0 ? formatPrice(info.getValue()) : "Never free"}
           </span>
         ),
       }),
       helper.accessor("estimatedDays", {
-        header: "Хугацаа",
+        header: "Period",
         cell: (info) => (
           <span className="whitespace-nowrap">
-            {info.getValue() > 0 ? `${info.getValue()} хоног` : "Тухайн өдөртөө"}
+            {info.getValue() > 0 ? `${info.getValue()} days` : "Same day"}
           </span>
         ),
       }),
       helper.accessor("isDisabled", {
-        header: "Төлөв",
+        header: "Status",
         cell: (info) => <StatusBadge status={!info.getValue()} />,
       }),
       helper.display({
@@ -122,7 +122,7 @@ export function ShippingMethodTable({ permissions }: { permissions: string[] }) 
                   variant="ghost"
                   size="icon"
                   type="button"
-                  aria-label="Засах"
+                  aria-label="Edit"
                   onClick={() => {
                     setEditing(row.original);
                     setDialogOpen(true);
@@ -134,7 +134,7 @@ export function ShippingMethodTable({ permissions }: { permissions: string[] }) 
                   variant="ghost"
                   size="icon"
                   type="button"
-                  aria-label="Устгах"
+                  aria-label="Delete"
                   onClick={() => setRemoving(row.original)}
                 >
                   <Trash2 className="size-4 text-accent" aria-hidden />
@@ -161,7 +161,7 @@ export function ShippingMethodTable({ permissions }: { permissions: string[] }) 
               }}
             >
               <Plus className="size-4" aria-hidden />
-              Хүргэлтийн арга нэмэх
+              Add shipping method
             </Button>
           ) : null
         }
@@ -187,15 +187,15 @@ export function ShippingMethodTable({ permissions }: { permissions: string[] }) 
           setSearch(value);
           setPageNo(1);
         }}
-        searchPlaceholder="Нэрээр хайх..."
+        searchPlaceholder="Search by name..."
         loading={loading}
         error={error}
         onRetry={() => void load()}
-        emptyTitle="Хүргэлтийн арга алга"
+        emptyTitle="No shipping methods"
         emptyDescription={
           canUpdate
-            ? "“Хүргэлтийн арга нэмэх” товчоор энгийн болон шуурхай хүргэлтээ тохируулна уу."
-            : "Одоогоор бүртгэгдсэн хүргэлтийн арга байхгүй байна."
+            ? "Use “Add shipping method” to set up standard and express delivery."
+            : "No shipping methods have been created yet."
         }
         getRowId={(row) => row.id}
       />
@@ -214,8 +214,8 @@ export function ShippingMethodTable({ permissions }: { permissions: string[] }) 
         open={Boolean(removing)}
         onClose={() => setRemoving(null)}
         onConfirm={handleDelete}
-        title="Хүргэлтийн арга устгах"
-        description={`“${removing?.name}” аргыг устгах уу? Үйлдлийг буцаах боломжгүй.`}
+        title="Delete shipping method"
+        description={`Delete the method “${removing?.name}”? This cannot be undone.`}
       />
     </>
   );

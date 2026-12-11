@@ -11,8 +11,8 @@ import { Label } from "@/components/ui/label";
 import type { ProductFormValues } from "@/app/(dashboard)/products/product-schema";
 
 /**
- * Сонголт (Size, Color...). Хувилбар (variant) эдгээрийн хослолоор үүсдэг.
- * Хувилбарт ашиглагдаж буй утгыг хасах оролдлогыг backend татгалзана.
+ * Option (Size, Color...). Variant (variant) эдгээрийн хослолоор үүсдэг.
+ * Variantт ашиглагдаж буй утгыг хасах оролдлогыг backend татгалзана.
  */
 export function ProductOptionsSection({ form }: { form: UseFormReturn<ProductFormValues> }) {
   const {
@@ -24,8 +24,8 @@ export function ProductOptionsSection({ form }: { form: UseFormReturn<ProductFor
 
   return (
     <FormSection
-      title="Сонголт"
-      description="Жишээ нь “Size” → S, M, L. Хувилбарууд эдгээрийн хослолоор үүснэ."
+      title="Option"
+      description="For example “Size” → S, M, L. Variants are built from their combinations."
       actions={
         <Button
           type="button"
@@ -34,15 +34,15 @@ export function ProductOptionsSection({ form }: { form: UseFormReturn<ProductFor
           onClick={() => append({ id: "", name: "", values: [{ id: "", value: "", hex: "" }] })}
         >
           <Plus className="size-4" aria-hidden />
-          Сонголт нэмэх
+          Add option
         </Button>
       }
     >
       {fields.length === 0 ? (
         <EmptyState
           icon={Layers}
-          title="Сонголт алга"
-          description="Сонголтгүй бараанд хувилбар автоматаар үүсэхгүй."
+          title="No options"
+          description="Variants cannot be generated for a product with no options."
         />
       ) : (
         <ul className="space-y-4">
@@ -50,7 +50,7 @@ export function ProductOptionsSection({ form }: { form: UseFormReturn<ProductFor
             <li key={field.id} className="rounded-md border border-line p-4">
               <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
                 <div className="w-full space-y-1.5 sm:max-w-xs">
-                  <Label htmlFor={`option-name-${field.id}`}>Сонголтын нэр</Label>
+                  <Label htmlFor={`option-name-${field.id}`}>Option name</Label>
                   <Input
                     id={`option-name-${field.id}`}
                     placeholder="Size"
@@ -72,7 +72,7 @@ export function ProductOptionsSection({ form }: { form: UseFormReturn<ProductFor
                   className="text-accent"
                 >
                   <Trash className="size-4" aria-hidden />
-                  Сонголтыг хасах
+                  Remove option
                 </Button>
               </div>
 
@@ -108,7 +108,7 @@ function OptionValues({
   return (
     <div className="mt-4 space-y-2 border-t border-line pt-4">
       <div className="flex items-center justify-between">
-        <p className="t-label">Утгууд</p>
+        <p className="t-label">Values</p>
         <Button
           type="button"
           variant="ghost"
@@ -116,7 +116,7 @@ function OptionValues({
           onClick={() => append({ id: "", value: "", hex: "" })}
         >
           <Plus className="size-4" aria-hidden />
-          Утга нэмэх
+          Add value
         </Button>
       </div>
 
@@ -134,7 +134,7 @@ function OptionValues({
             <li key={field.id} className="flex flex-wrap items-start gap-2">
               <div className="min-w-40 flex-1 space-y-1">
                 <Label className="sr-only" htmlFor={`value-${field.id}`}>
-                  Утга
+                  Value
                 </Label>
                 <Input
                   id={`value-${field.id}`}
@@ -153,7 +153,7 @@ function OptionValues({
 
               <div className="w-40 space-y-1">
                 <Label className="sr-only" htmlFor={`hex-${field.id}`}>
-                  Өнгөний код
+                  Colour code
                 </Label>
                 <div className="flex items-center gap-2">
                   <span
@@ -182,7 +182,7 @@ function OptionValues({
                 type="button"
                 variant="ghost"
                 size="icon"
-                aria-label="Утгыг хасах"
+                aria-label="Remove value"
                 onClick={() => remove(valueIndex)}
               >
                 <Trash className="size-4 text-accent" aria-hidden />

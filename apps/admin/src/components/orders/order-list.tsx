@@ -66,7 +66,7 @@ export function OrderList({
       onSortChange={(sort: Sort) => apply({ sort, pageNo: 1 })}
       search={query.search}
       onSearchChange={(value) => apply({ search: value.trim(), pageNo: 1 })}
-      searchPlaceholder="Захиалгын дугаараар хайх..."
+      searchPlaceholder="Search by order number..."
       numericFields={["itemCount", "grandTotal"]}
       loading={pending}
       error={error}

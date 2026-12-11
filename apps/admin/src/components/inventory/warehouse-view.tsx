@@ -79,7 +79,7 @@ export function WarehouseView({
     if (!removing) return;
     try {
       const response = await apiDelete("warehouse", removing.id);
-      toast.success(response.responseMsg || "Устгалаа");
+      toast.success(response.responseMsg || "Deleted");
       reload();
     } catch (cause) {
       toast.error(errorMessage(cause));
@@ -92,19 +92,19 @@ export function WarehouseView({
     const base: AdminColumnDef<Warehouse>[] = [
       {
         id: "code",
-        header: "Код",
+        header: "Code",
         cell: ({ row }) => (
           <span className="font-mono text-xs text-ink-soft">{row.original.code}</span>
         ),
       },
       {
         id: "name",
-        header: "Нэр",
+        header: "Name",
         cell: ({ row }) => <span className="font-medium text-ink">{row.original.name}</span>,
       },
       {
         id: "address",
-        header: "Хаяг",
+        header: "Address",
         cell: ({ row }) => (
           <span className="block max-w-xs truncate text-ink-soft">
             {row.original.address || "—"}
@@ -113,10 +113,10 @@ export function WarehouseView({
       },
       {
         id: "isDefault",
-        header: "Анхдагч",
+        header: "Default",
         cell: ({ row }) =>
           row.original.isDefault ? (
-            <Badge tone="success">Анхдагч</Badge>
+            <Badge tone="success">Default</Badge>
           ) : (
             <span className="text-muted">—</span>
           ),
@@ -126,7 +126,7 @@ export function WarehouseView({
     if (canUpdate || canDelete) {
       base.push({
         id: "actions",
-        header: "Үйлдэл",
+        header: "Actions",
         cell: ({ row }) => (
           <div className="flex items-center gap-1.5">
             {canUpdate ? (
@@ -134,7 +134,7 @@ export function WarehouseView({
                 variant="secondary"
                 size="icon"
                 type="button"
-                aria-label={`${row.original.name} агуулахыг засах`}
+                aria-label={`Edit warehouse ${row.original.name}`}
                 onClick={() => openForm(row.original)}
               >
                 <Pencil className="size-4" aria-hidden />
@@ -145,7 +145,7 @@ export function WarehouseView({
                 variant="secondary"
                 size="icon"
                 type="button"
-                aria-label={`${row.original.name} агуулахыг устгах`}
+                aria-label={`Delete warehouse ${row.original.name}`}
                 onClick={() => setRemoving(row.original)}
               >
                 <Trash2 className="size-4 text-accent" aria-hidden />
@@ -162,13 +162,13 @@ export function WarehouseView({
   return (
     <>
       <PageHeader
-        title="Агуулах"
-        description="Бараа хадгалагдах байрлалууд. Анхдагч агуулахаас дэлгүүр борлуулна."
+        title="Warehouses"
+        description="Locations where stock is held. The storefront sells from the default warehouse."
         actions={
           canCreate ? (
             <Button type="button" size="sm" onClick={() => openForm(null)}>
               <Plus className="size-4" aria-hidden />
-              Агуулах нэмэх
+              Add warehouse
             </Button>
           ) : null
         }
@@ -194,16 +194,16 @@ export function WarehouseView({
           setSearch(value);
           setPageNo(1);
         }}
-        searchPlaceholder="Агуулахын нэрээр хайх..."
+        searchPlaceholder="Search by warehouse name..."
         loading={loading}
         error={error}
         onRetry={reload}
         getRowId={(row) => row.id}
-        emptyTitle="Агуулах хараахан үүсээгүй"
+        emptyTitle="No warehouses yet"
         emptyDescription={
           canCreate
-            ? "«Агуулах нэмэх» товчоор эхний агуулахаа үүсгэж, нэгийг нь анхдагч болгоно уу."
-            : "Агуулах үүсгэх эрх танд байхгүй байна."
+            ? "Use “Add warehouse” to create your first location and mark one as the default."
+            : "You do not have permission to create warehouses."
         }
       />
 
@@ -218,8 +218,8 @@ export function WarehouseView({
         open={Boolean(removing)}
         onClose={() => setRemoving(null)}
         onConfirm={handleDelete}
-        title="Агуулахыг устгах уу?"
-        description={`«${removing?.name ?? ""}» агуулахыг устгана. Үлдэгдэлтэй агуулахыг систем устгахгүй.`}
+        title="Delete this warehouse?"
+        description={`This deletes the warehouse “${removing?.name ?? ""}”. A warehouse that still holds stock cannot be deleted.`}
       />
     </>
   );

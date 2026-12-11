@@ -19,7 +19,7 @@ import { formatDateTime } from "@/lib/format";
 import { hasPermission } from "@/lib/permissions";
 
 /**
- * Ерөнхий тохиргоо. `value` нь jsonb тул энгийн утгыг (текст, тоо,
+ * General settings. `value` нь jsonb тул энгийн утгыг (текст, тоо,
  * тийм/үгүй) шууд, нийлмэлийг JSON талбараар засна.
  */
 export function GeneralSettings({ permissions }: { permissions: string[] }) {
@@ -35,7 +35,7 @@ export function GeneralSettings({ permissions }: { permissions: string[] }) {
     setLoading(true);
     setError(null);
     try {
-      // pageSize 0 = бүх мөр. Тохиргоо цөөн тул хуудаслахгүй.
+      // pageSize 0 = бүх мөр. Setting цөөн тул хуудаслахгүй.
       const result = await apiList<Setting>("setting", {
         pageNo: 1,
         pageSize: 0,
@@ -59,7 +59,7 @@ export function GeneralSettings({ permissions }: { permissions: string[] }) {
       <div className="panel divide-y divide-line">
         <div className="flex items-center justify-between gap-2 px-3 py-2.5">
           <p className="text-xs text-muted">
-            Түлхүүр бүр дэлгүүрийн нэг тохиргоог хадгална.
+            Each key holds one store setting.
           </p>
           {canUpdate ? (
             <Button
@@ -71,7 +71,7 @@ export function GeneralSettings({ permissions }: { permissions: string[] }) {
               }}
             >
               <Plus className="size-4" aria-hidden />
-              Тохиргоо нэмэх
+              Add setting
             </Button>
           ) : null}
         </div>
@@ -83,11 +83,11 @@ export function GeneralSettings({ permissions }: { permissions: string[] }) {
         ) : rows.length === 0 ? (
           <EmptyState
             icon={SlidersHorizontal}
-            title="Тохиргоо алга"
+            title="No settings"
             description={
               canUpdate
-                ? "“Тохиргоо нэмэх” товчоор дэлгүүрийн нэр, холбоо барих утас зэрэг анхны тохиргоогоо үүсгэнэ үү."
-                : "Одоогоор бүртгэгдсэн тохиргоо байхгүй байна."
+                ? "Use “Add setting” to create your first settings, such as the store name and contact phone."
+                : "No settings have been created yet."
             }
           />
         ) : (
@@ -148,13 +148,13 @@ function SettingRow({
           )}
         </p>
         <p className="text-[11px] text-muted">
-          Шинэчилсэн: {formatDateTime(setting.updatedAt)}
+          Updated: {formatDateTime(setting.updatedAt)}
         </p>
       </div>
       {canUpdate ? (
         <Button variant="secondary" size="sm" type="button" onClick={onEdit}>
           <Pencil className="size-3.5" aria-hidden />
-          Засах
+          Edit
         </Button>
       ) : null}
     </div>

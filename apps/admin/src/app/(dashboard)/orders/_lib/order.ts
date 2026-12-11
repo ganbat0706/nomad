@@ -99,43 +99,43 @@ export type Order = {
   payments?: OrderPayment[];
 };
 
-/** Захиалгын төлөвийн монгол нэрс. */
+/** Order statusийн монгол нэрс. */
 export const ORDER_STATUS_LABELS: Record<OrderStatus, string> = {
-  pending: "Хүлээгдэж буй",
-  confirmed: "Баталгаажсан",
-  packed: "Савласан",
-  shipped: "Хүргэлтэд гарсан",
-  delivered: "Хүргэгдсэн",
-  cancelled: "Цуцлагдсан",
-  refunded: "Буцаасан",
+  pending: "Pending",
+  confirmed: "Confirmed",
+  packed: "Packed",
+  shipped: "Shipped",
+  delivered: "Delivered",
+  cancelled: "Cancelled",
+  refunded: "Refunded",
 };
 
 /** Төлбөрийн төлөвийн монгол нэрс. */
 export const PAYMENT_STATUS_LABELS: Record<OrderPaymentStatus, string> = {
-  unpaid: "Төлөгдөөгүй",
-  pending: "Хүлээгдэж буй",
-  paid: "Төлөгдсөн",
-  failed: "Амжилтгүй",
-  refunded: "Буцаасан",
+  unpaid: "Unpaid",
+  pending: "Pending",
+  paid: "Paid",
+  failed: "Failed",
+  refunded: "Refunded",
 };
 
 /** Төлбөрийн сувгийн монгол нэрс. */
 export const PAYMENT_PROVIDER_LABELS: Record<PaymentProvider, string> = {
   qpay: "QPay",
-  bank_transfer: "Дансаар шилжүүлсэн",
-  cod: "Бэлнээр (хүргэлтээр)",
+  bank_transfer: "Bank transfer",
+  cod: "Cash on delivery",
 };
 
-/** Хүргэлтийн биелэлтийн төлөв. */
+/** Shippingийн биелэлтийн төлөв. */
 export const FULFILLMENT_STATUS_LABELS: Record<string, string> = {
-  unfulfilled: "Бэлтгэгдээгүй",
-  partial: "Хэсэгчлэн бэлтгэсэн",
-  fulfilled: "Бэлтгэгдсэн",
+  unfulfilled: "Unfulfilled",
+  partial: "Partially fulfilled",
+  fulfilled: "Fulfilled",
 };
 
 /** Жагсаалтын дээд талын шүүлтүүрийн таб. `null` = бүгд. */
 export const ORDER_STATUS_TABS: { value: OrderStatus | null; label: string }[] = [
-  { value: null, label: "Бүгд" },
+  { value: null, label: "All" },
   { value: "pending", label: ORDER_STATUS_LABELS.pending },
   { value: "confirmed", label: ORDER_STATUS_LABELS.confirmed },
   { value: "packed", label: ORDER_STATUS_LABELS.packed },
@@ -181,7 +181,7 @@ export function isManuallyConfirmable(payment: OrderPayment): boolean {
   return payment.status === "pending" && payment.provider !== "qpay";
 }
 
-/** Захиалгын барааны ширхэгийн нийт тоо. */
+/** Order itemsны ширхэгийн нийт тоо. */
 export function totalQuantity(items: OrderItem[] | undefined): number {
   return (items ?? []).reduce((sum, item) => sum + item.quantity, 0);
 }

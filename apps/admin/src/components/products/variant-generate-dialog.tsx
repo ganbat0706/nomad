@@ -16,7 +16,7 @@ import type {
 /**
  * `POST /core/product/variant/generate` — сонголтын бүх хослолоор хувилбар
  * үүсгэнэ. Аль хэдийн байгаа хослолыг backend алгасдаг тул дахин дуудаж
- * болно. SKU угтвар хоосон бол барааны slug-ийг ашиглана.
+ * болно. SKU prefix хоосон бол барааны slug-ийг ашиглана.
  */
 export function VariantGenerateDialog({
   open,
@@ -52,8 +52,8 @@ export function VariantGenerateDialog({
       });
       toast.success(
         response.responseMsg
-          ? `${response.responseMsg} (${response.count ?? 0} хувилбар)`
-          : "Хувилбарууд үүслээ",
+          ? `${response.responseMsg} (${response.count ?? 0} variants)`
+          : "Variants created",
       );
       onGenerated();
       onClose();
@@ -68,24 +68,24 @@ export function VariantGenerateDialog({
     <Dialog
       open={open}
       onClose={loading ? () => undefined : onClose}
-      title="Хослолоор хувилбар үүсгэх"
-      description="Сонголтуудын бүх хослолоор (жишээ нь Size × Color) хувилбар үүснэ. Өмнө нь үүссэн хослолууд давхардахгүй."
+      title="Generate variants from combinations"
+      description="A variant is created for every combination of options (e.g. Size × Color). Combinations that already exist are not duplicated."
       footer={
         <>
           <Button type="button" variant="secondary" onClick={onClose} disabled={loading}>
-            Болих
+            Cancel
           </Button>
           <Button type="button" onClick={handleGenerate} loading={loading}>
-            Үүсгэх
+            Create
           </Button>
         </>
       }
     >
       <div className="space-y-4">
         <FormField
-          label="SKU угтвар"
+          label="SKU prefix"
           htmlFor="skuPrefix"
-          hint="Хоосон орхивол барааны slug-ийг томоор ашиглана."
+          hint="Leave empty to use the product slug in upper case."
         >
           <Input
             id="skuPrefix"
@@ -98,9 +98,9 @@ export function VariantGenerateDialog({
         </FormField>
 
         <FormField
-          label="Үндсэн үнэ (₮)"
+          label="Base price (₮)"
           htmlFor="generatePrice"
-          hint="0 орхивол барааны эхлэх үнийг авна."
+          hint="Leave 0 to use the product’s starting price."
         >
           <Input
             id="generatePrice"

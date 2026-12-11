@@ -9,7 +9,7 @@ import { Select } from "@/components/ui/select";
 import type { ProductFormValues } from "@/app/(dashboard)/products/product-schema";
 import { PRODUCT_STATUS_OPTIONS, type CategoryOption } from "@/app/(dashboard)/products/types";
 
-/** Үндсэн мэдээлэл — slug, ангилал, статус, үнэ. */
+/** Basics — slug, ангилал, статус, үнэ. */
 export function ProductBasicsSection({
   form,
   categories,
@@ -26,8 +26,8 @@ export function ProductBasicsSection({
 
   return (
     <FormSection
-      title="Үндсэн мэдээлэл"
-      description="Slug нь дэлгүүрийн хаяганд ашиглагдана — үүсгэсний дараа солихдоо болгоомжтой."
+      title="Basics"
+      description="The slug is used in the storefront URL — change it with care after it is live."
     >
       <div className="grid gap-4 sm:grid-cols-2">
         <FormField
@@ -35,20 +35,20 @@ export function ProductBasicsSection({
           htmlFor="slug"
           required
           error={errors.slug?.message}
-          hint="Жишээ: nomad-heavyweight-hoodie"
+          hint="Example: redline-heavyweight-hoodie"
         >
           <Input
             id="slug"
             autoComplete="off"
             spellCheck={false}
-            placeholder="nomad-heavyweight-hoodie"
+            placeholder="redline-heavyweight-hoodie"
             invalid={Boolean(errors.slug)}
             {...register("slug")}
           />
         </FormField>
 
         <FormField
-          label="Ангилал"
+          label="Category"
           htmlFor="categoryId"
           error={errors.categoryId?.message ?? categoryError ?? undefined}
         >
@@ -57,7 +57,7 @@ export function ProductBasicsSection({
             invalid={Boolean(errors.categoryId)}
             {...register("categoryId")}
           >
-            <option value="">— Сонгоогүй —</option>
+            <option value="">— None —</option>
             {categories.map((category) => (
               <option key={category.id} value={category.id}>
                 {category.label}
@@ -66,7 +66,7 @@ export function ProductBasicsSection({
           </Select>
         </FormField>
 
-        <FormField label="Статус" htmlFor="status" required error={errors.status?.message}>
+        <FormField label="Status" htmlFor="status" required error={errors.status?.message}>
           <Select id="status" invalid={Boolean(errors.status)} {...register("status")}>
             {PRODUCT_STATUS_OPTIONS.map((option) => (
               <option key={option.value} value={option.value}>
@@ -76,16 +76,16 @@ export function ProductBasicsSection({
           </Select>
         </FormField>
 
-        <FormField label="Брэнд" htmlFor="brand" error={errors.brand?.message}>
+        <FormField label="Brand" htmlFor="brand" error={errors.brand?.message}>
           <Input id="brand" autoComplete="off" invalid={Boolean(errors.brand)} {...register("brand")} />
         </FormField>
 
         <FormField
-          label="Эхлэх үнэ (₮)"
+          label="Starting price (₮)"
           htmlFor="basePrice"
           required
           error={errors.basePrice?.message}
-          hint="Жагсаалтад харагдах 'эхлэх' үнэ. Бодит үнэ хувилбар бүр дээр байна."
+          hint="The “from” price shown in listings. The real price lives on each variant."
         >
           <Input
             id="basePrice"
@@ -99,10 +99,10 @@ export function ProductBasicsSection({
         </FormField>
 
         <FormField
-          label="Хуучин үнэ (₮)"
+          label="Compare-at price (₮)"
           htmlFor="compareAtPrice"
           error={errors.compareAtPrice?.message}
-          hint="Хямдралыг харуулахад ашиглана. 0 = хоосон."
+          hint="Used to show a discount. 0 means none."
         >
           <Input
             id="compareAtPrice"
@@ -123,7 +123,7 @@ export function ProductBasicsSection({
           className="size-4 rounded border-line-strong accent-ink"
           {...register("isFeatured")}
         />
-        Онцлох бараа (нүүр хуудсанд харуулна)
+        Featured product (shown on the home page)
       </label>
     </FormSection>
   );

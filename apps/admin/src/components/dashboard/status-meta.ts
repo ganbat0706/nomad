@@ -1,20 +1,20 @@
 import type { BadgeTone } from "@/components/ui/badge";
 
 /**
- * Захиалгын төлөвийн монгол нэр, өнгө. Нэр ба өнгөний логик нь
+ * Order statusийн монгол нэр, өнгө. Name ба өнгөний логик нь
  * `StatusBadge`-тэй ижил — энд нэмж зурвас/цэгийн класс хэрэгтэй тул
  * самбарын дотоод хүснэгт болгон тусад нь барив.
  */
 type StatusMeta = { label: string; tone: BadgeTone };
 
 const ORDER_STATUS: Record<string, StatusMeta> = {
-  pending: { label: "Хүлээгдэж буй", tone: "warning" },
-  confirmed: { label: "Баталгаажсан", tone: "info" },
-  packed: { label: "Савласан", tone: "info" },
-  shipped: { label: "Хүргэлтэд гарсан", tone: "info" },
-  delivered: { label: "Хүргэгдсэн", tone: "success" },
-  cancelled: { label: "Цуцлагдсан", tone: "danger" },
-  refunded: { label: "Буцаасан", tone: "danger" },
+  pending: { label: "Pending", tone: "warning" },
+  confirmed: { label: "Confirmed", tone: "info" },
+  packed: { label: "Packed", tone: "info" },
+  shipped: { label: "Shipped", tone: "info" },
+  delivered: { label: "Delivered", tone: "success" },
+  cancelled: { label: "Cancelled", tone: "danger" },
+  refunded: { label: "Refunded", tone: "danger" },
 };
 
 /** Өнгөний аяыг дүүргэлтийн класс руу буулгана (зурвас, цэг). */

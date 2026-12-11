@@ -35,8 +35,8 @@ export type ProductNameRow = {
 };
 
 export const REVIEW_STATUS_FILTERS: { value: "" | ReviewStatus; label: string }[] = [
-  { value: "", label: "Бүгд" },
-  { value: "pending", label: "Хүлээгдэж буй" },
-  { value: "approved", label: "Зөвшөөрсөн" },
-  { value: "rejected", label: "Татгалзсан" },
+  { value: "", label: "All" },
+  { value: "pending", label: "Pending" },
+  { value: "approved", label: "Approved" },
+  { value: "rejected", label: "Rejected" },
 ];

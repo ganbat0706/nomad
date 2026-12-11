@@ -13,7 +13,7 @@ import {
 } from "@/app/(dashboard)/customers/_lib/customer-query";
 
 export const metadata = {
-  title: "Хэрэглэгч · NOMAD админ",
+  title: "Customers · REDLINE Admin",
 };
 
 /** Хэрэглэгчийн жагсаалт. Эрх: `customer.list`. */
@@ -27,8 +27,8 @@ export default async function CustomersPage({
   if (!hasPermission(session.permissions, "customer.list")) {
     return (
       <PermissionDenied
-        title="Хэрэглэгч"
-        description="Хэрэглэгчийн жагсаалт үзэх эрх танд олгогдоогүй байна. Системийн админд хандана уу."
+        title="Customers"
+        description="You do not have permission to view customers. Contact your system administrator."
       />
     );
   }
@@ -55,8 +55,8 @@ export default async function CustomersPage({
   return (
     <>
       <PageHeader
-        title="Хэрэглэгч"
-        description="Дэлгүүрт бүртгүүлсэн хэрэглэгчид. Хэрэглэгчийг устгахгүй, зөвхөн хаана."
+        title="Customers"
+        description="Shoppers registered in the store. Accounts are never deleted, only disabled."
       />
       <CustomerList query={query} rows={rows} count={count} error={error} />
     </>

@@ -20,16 +20,16 @@ import { ADJUST_REASONS, type InventoryRow, type Warehouse } from "./types";
 const FORM_ID = "inventory-adjust-form";
 
 const schema = z.object({
-  variantId: z.string().min(1, "Барааны хувилбараа сонгоно уу"),
-  warehouseId: z.string().min(1, "Агуулахаа сонгоно уу"),
+  variantId: z.string().min(1, "Select a product variant"),
+  warehouseId: z.string().min(1, "Select a warehouse"),
   delta: z
-    .number({ error: "Өөрчлөх тоогоо оруулна уу" })
-    .int("Бүхэл тоо оруулна уу")
-    .refine((value) => value !== 0, "Өөрчлөлт 0 байж болохгүй"),
+    .number({ error: "Enter the amount to change" })
+    .int("Enter a whole number")
+    .refine((value) => value !== 0, "The change cannot be 0"),
   reason: z.enum(["purchase", "adjust", "return", "cancel"], {
-    error: "Шалтгаанаа сонгоно уу",
+    error: "Select a reason",
   }),
-  note: z.string().max(500, "Тэмдэглэл 500 тэмдэгтээс хэтрэхгүй"),
+  note: z.string().max(500, "The note cannot exceed 500 characters"),
 });
 
 type AdjustValues = z.infer<typeof schema>;
@@ -89,7 +89,7 @@ export function AdjustDialog({
           note: values.note.trim(),
         },
       });
-      toast.success(response.responseMsg || "Үлдэгдэл шинэчлэгдлээ");
+      toast.success(response.responseMsg || "Stock updated");
       onSaved();
       onClose();
     } catch (error) {
@@ -101,15 +101,15 @@ export function AdjustDialog({
     <Dialog
       open={open}
       onClose={onClose}
-      title="Үлдэгдэл тохируулах"
-      description="Нэмэх бол эерэг, хасах бол сөрөг тоо оруулна. Үлдэгдэл сөрөг болохыг систем зөвшөөрөхгүй."
+      title="Adjust stock"
+      description="Enter a positive number to add stock, a negative one to remove it. Stock is never allowed to go below zero."
       footer={
         <>
           <Button variant="secondary" type="button" onClick={onClose} disabled={isSubmitting}>
-            Болих
+            Cancel
           </Button>
           <Button type="submit" form={FORM_ID} loading={isSubmitting}>
-            Хадгалах
+            Save
           </Button>
         </>
       }
@@ -122,16 +122,16 @@ export function AdjustDialog({
               {variant?.sku ?? "—"} · {variantLabel(variant)} · {row.warehouse?.name ?? "—"}
             </p>
             <p className="mt-2 text-xs text-muted">
-              Нийт <span className="font-semibold text-ink">{formatNumber(row.quantity)}</span> ·
-              Барьсан <span className="font-semibold text-ink">{formatNumber(row.reservedQuantity)}</span> ·
-              Боломжит{" "}
+              Total <span className="font-semibold text-ink">{formatNumber(row.quantity)}</span> ·
+              Reserved <span className="font-semibold text-ink">{formatNumber(row.reservedQuantity)}</span> ·
+              Available{" "}
               <span className="font-semibold text-ink">{formatNumber(row.availableQuantity)}</span>
             </p>
           </div>
         ) : (
           <>
             <FormField
-              label="Барааны хувилбар"
+              label="Product variant"
               htmlFor="adjust-variant"
               error={errors.variantId?.message}
               required
@@ -141,7 +141,7 @@ export function AdjustDialog({
                 invalid={Boolean(errors.variantId)}
                 {...register("variantId")}
               >
-                <option value="">— Сонгох —</option>
+                <option value="">— Select —</option>
                 {catalog.variants.map((item) => (
                   <option key={item.id} value={item.id}>
                     {productName(resolveProduct(catalog, item))} · {item.sku}
@@ -151,7 +151,7 @@ export function AdjustDialog({
             </FormField>
 
             <FormField
-              label="Агуулах"
+              label="Warehouse"
               htmlFor="adjust-warehouse"
               error={errors.warehouseId?.message}
               required
@@ -161,7 +161,7 @@ export function AdjustDialog({
                 invalid={Boolean(errors.warehouseId)}
                 {...register("warehouseId")}
               >
-                <option value="">— Сонгох —</option>
+                <option value="">— Select —</option>
                 {warehouses.map((item) => (
                   <option key={item.id} value={item.id}>
                     {item.name} ({item.code})
@@ -173,10 +173,10 @@ export function AdjustDialog({
         )}
 
         <FormField
-          label="Өөрчлөлт (+/−)"
+          label="Change (+/−)"
           htmlFor="adjust-delta"
           error={errors.delta?.message}
-          hint="Жишээ: 10 гэвэл 10 ширхэг нэмнэ, −3 гэвэл 3 ширхэг хасна."
+          hint="Example: 10 adds ten pieces, −3 removes three."
           required
         >
           <Input
@@ -189,7 +189,7 @@ export function AdjustDialog({
           />
         </FormField>
 
-        <FormField label="Шалтгаан" htmlFor="adjust-reason" error={errors.reason?.message} required>
+        <FormField label="Reason" htmlFor="adjust-reason" error={errors.reason?.message} required>
           <Select id="adjust-reason" invalid={Boolean(errors.reason)} {...register("reason")}>
             {ADJUST_REASONS.map((item) => (
               <option key={item.value} value={item.value}>
@@ -199,7 +199,7 @@ export function AdjustDialog({
           </Select>
         </FormField>
 
-        <FormField label="Тэмдэглэл" htmlFor="adjust-note" error={errors.note?.message}>
+        <FormField label="Note" htmlFor="adjust-note" error={errors.note?.message}>
           <Textarea id="adjust-note" invalid={Boolean(errors.note)} {...register("note")} />
         </FormField>
       </form>

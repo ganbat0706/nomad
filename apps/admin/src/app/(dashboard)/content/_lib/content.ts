@@ -1,7 +1,7 @@
 /**
- * Контентын домэйн. Талбарууд backend-ийн `models.CoreBanner`,
+ * Contentын домэйн. Талбарууд backend-ийн `models.CoreBanner`,
  * `models.CoreCmsPage`, `models.CoreCmsPageTranslation`-тай яг ижил
- * (camelCase). Баннер нь `isHidden`-оор нуугддаг, устгалт нь зөөлөн.
+ * (camelCase). Banner нь `isHidden`-оор нуугддаг, устгалт нь зөөлөн.
  */
 
 export type Banner = {
@@ -42,23 +42,23 @@ export type CmsPage = {
 
 /** Backend дээр `placement` нь чөлөөт мөр — дэлгүүрийн танидаг утгууд нь эдгээр. */
 export const BANNER_PLACEMENTS = [
-  { value: "home_hero", label: "Нүүр — үндсэн" },
-  { value: "home_strip", label: "Нүүр — туузан" },
-  { value: "category_top", label: "Ангиллын дээд" },
+  { value: "home_hero", label: "Home — main" },
+  { value: "home_strip", label: "Home — strip" },
+  { value: "category_top", label: "Parent category" },
 ] as const;
 
 export function bannerPlacementLabel(placement: string): string {
   return BANNER_PLACEMENTS.find((item) => item.value === placement)?.label ?? placement;
 }
 
-/** Хугацаа нь өнгөрсөн баннерыг жагсаалт дээр тэмдэглэнэ. */
+/** Period нь өнгөрсөн баннерыг жагсаалт дээр тэмдэглэнэ. */
 export function isBannerExpired(banner: Banner, now: number = Date.now()): boolean {
   if (!banner.endsAt) return false;
   const ends = new Date(banner.endsAt).getTime();
   return !Number.isNaN(ends) && ends < now;
 }
 
-/** Эхлэх хугацаа нь ирээдүйд байгаа баннер хараахан гараагүй гэсэн үг. */
+/** Starts нь ирээдүйд байгаа баннер хараахан гараагүй гэсэн үг. */
 export function isBannerPending(banner: Banner, now: number = Date.now()): boolean {
   if (!banner.startsAt) return false;
   const starts = new Date(banner.startsAt).getTime();
@@ -66,8 +66,8 @@ export function isBannerPending(banner: Banner, now: number = Date.now()): boole
 }
 
 export const CMS_LOCALES: { value: CmsLocale; label: string }[] = [
-  { value: "mn", label: "Монгол" },
-  { value: "en", label: "Англи" },
+  { value: "mn", label: "Mongolian" },
+  { value: "en", label: "English" },
 ];
 
 export function translationOf(

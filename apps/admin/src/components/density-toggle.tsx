@@ -6,7 +6,7 @@ import type { Density } from "@/components/data-table-states";
 import { cn } from "@/lib/cn";
 
 /**
- * Нягт / тав тухтай хоёр горим. Хуудаслалтын мөрөнд «Мөр 20»-ийн хажууд
+ * Нягт / тав тухтай хоёр горим. Pageлалтын мөрөнд «Мөр 20»-ийн хажууд
  * суудаг — хоёул «хэдэн мөр харагдах вэ» гэдэг нэг асуултын хариу.
  */
 export function DensityToggle({

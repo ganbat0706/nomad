@@ -6,7 +6,7 @@ import { hasPermission } from "@/lib/permissions";
 
 import { loadCategoryOptions } from "../products-query";
 
-/** Шинэ бараа. Хувилбарыг үүсгэсний дараа засах хуудсан дээр нэмнэ. */
+/** New product. Variantыг үүсгэсний дараа засах хуудсан дээр нэмнэ. */
 export default async function NewProductPage() {
   const session = await requireSession();
   const canCreate = hasPermission(session.permissions, "product.create");
@@ -14,8 +14,8 @@ export default async function NewProductPage() {
   if (!canCreate) {
     return (
       <PermissionDenied
-        title="Шинэ бараа"
-        description="Бараа үүсгэх эрх танд олгогдоогүй байна. Системийн админд хандана уу."
+        title="New product"
+        description="You do not have permission to create products. Contact your system administrator."
       />
     );
   }
@@ -25,8 +25,8 @@ export default async function NewProductPage() {
   return (
     <>
       <PageHeader
-        title="Шинэ бараа"
-        description="Үндсэн мэдээлэл, орчуулга, зураг, сонголтыг бөглөнө үү."
+        title="New product"
+        description="Fill in the basics, translations, images and options."
       />
       <ProductForm
         product={null}

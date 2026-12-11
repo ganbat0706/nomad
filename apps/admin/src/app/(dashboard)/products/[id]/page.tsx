@@ -24,12 +24,12 @@ export default async function EditProductPage({ params }: PageProps<"/products/[
   if (!canList) {
     return (
       <>
-        <PageHeader title="Бараа" />
+        <PageHeader title="Products" />
         <div className="panel">
           <EmptyState
             icon={ShieldX}
-            title="Эрх хүрэхгүй байна"
-            description="Барааны мэдээллийг үзэх эрх танд олгогдоогүй байна."
+            title="Not permitted"
+            description="You do not have permission to view this product."
           />
         </div>
       </>
@@ -46,18 +46,18 @@ export default async function EditProductPage({ params }: PageProps<"/products/[
     return (
       <>
         <PageHeader
-          title="Бараа"
+          title="Products"
           actions={
             <ButtonLink href="/products" variant="secondary" size="sm">
-              Жагсаалт руу
+              Back to list
             </ButtonLink>
           }
         />
         <div className="panel">
           <EmptyState
             icon={CircleExclamationPoint}
-            title="Бараа олдсонгүй"
-            description={error ?? "Энэ бараа устсан эсвэл хаяг буруу байна."}
+            title="Product not found"
+            description={error ?? "This product has been deleted or the URL is wrong."}
           />
         </div>
       </>

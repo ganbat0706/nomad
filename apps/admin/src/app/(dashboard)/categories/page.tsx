@@ -16,8 +16,8 @@ export default async function CategoriesPage() {
   if (!hasPermission(session.permissions, "category.list")) {
     return (
       <PermissionDenied
-        title="Ангилал"
-        description="Ангиллын мэдээлэл харах эрх танд олгогдоогүй байна. Системийн админд хандана уу."
+        title="Categories"
+        description="You do not have permission to view categories. Contact your system administrator."
       />
     );
   }

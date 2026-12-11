@@ -29,14 +29,14 @@ const schema = z.object({
   slug: z
     .string()
     .trim()
-    .min(1, "Слаг заавал бөглөнө")
-    .regex(/^[a-z0-9-]+$/, "Слаг зөвхөн латин жижиг үсэг, тоо, зураасаас бүрдэнэ"),
+    .min(1, "The slug is required")
+    .regex(/^[a-z0-9-]+$/, "The slug may only contain lowercase letters, numbers and hyphens"),
   isPublished: z.boolean(),
   sortOrder: z
-    .number({ message: "Эрэмбийг тоогоор оруулна уу" })
-    .int("Эрэмбэ бүхэл тоо байна")
-    .min(0, "Эрэмбэ сөрөг байж болохгүй"),
-  mn: localeSchema.extend({ title: z.string().trim().min(1, "Монгол гарчиг заавал бөглөнө") }),
+    .number({ message: "Enter the sort order as a number" })
+    .int("The sort order must be a whole number")
+    .min(0, "The sort order cannot be negative"),
+  mn: localeSchema.extend({ title: z.string().trim().min(1, "The Mongolian title is required") }),
   en: localeSchema,
 });
 
@@ -72,7 +72,7 @@ function valuesOf(page: CmsPage | null): PageValues {
 }
 
 /**
- * Хуудас нэмэх/засах цонх. PUT нь бүтэн объект тул ороогүй орчуулга
+ * Add page/засах цонх. PUT нь бүтэн объект тул ороогүй орчуулга
  * устдаг — иймд хоёр хэлийг хоёуланг нь үргэлж илгээнэ (англи гарчиг
  * хоосон бол тэр хэлийг огт илгээхгүй).
  */
@@ -130,16 +130,16 @@ export function CmsPageDialog({
     <Dialog
       open={open}
       onClose={onClose}
-      title={page ? "Хуудас засах" : "Хуудас нэмэх"}
-      description="Агуулгыг энгийн текст эсвэл markdown хэлбэрээр бичнэ."
+      title={page ? "Edit page" : "Add page"}
+      description="Write the body as plain text or markdown."
       className="max-w-3xl"
       footer={
         <>
           <Button variant="secondary" type="button" onClick={onClose} disabled={isSubmitting}>
-            Болих
+            Cancel
           </Button>
           <Button type="submit" form={formId} loading={isSubmitting}>
-            Хадгалах
+            Save
           </Button>
         </>
       }
@@ -147,16 +147,16 @@ export function CmsPageDialog({
       <form id={formId} onSubmit={handleSubmit(onSubmit)} className="space-y-4" noValidate>
         <div className="grid gap-4 sm:grid-cols-2">
           <FormField
-            label="Слаг (slug)"
+            label="Slug"
             htmlFor="slug"
             error={errors.slug?.message}
-            hint="Хаягт харагдана: /pages/about"
+            hint="Appears in the URL: /pages/about"
             required
           >
             <Input id="slug" invalid={Boolean(errors.slug)} {...register("slug")} />
           </FormField>
 
-          <FormField label="Эрэмбэ" htmlFor="pageSortOrder" error={errors.sortOrder?.message}>
+          <FormField label="Sort order" htmlFor="pageSortOrder" error={errors.sortOrder?.message}>
             <Input
               id="pageSortOrder"
               type="number"
@@ -173,10 +173,10 @@ export function CmsPageDialog({
             className="size-4 accent-[var(--color-ink)]"
             {...register("isPublished")}
           />
-          Нийтлэх (дэлгүүр дээр харагдана)
+          Published (visible in the store)
         </label>
 
-        <div className="flex gap-1 border-b border-line" role="tablist" aria-label="Агуулгын хэл">
+        <div className="flex gap-1 border-b border-line" role="tablist" aria-label="Content language">
           {CMS_LOCALES.map((item) => (
             <button
               key={item.value}
@@ -206,7 +206,7 @@ export function CmsPageDialog({
 
         {locale === "en" ? (
           <p className="text-xs text-muted">
-            Англи гарчиг хоосон бол англи хувилбар хадгалагдахгүй.
+            If the English title is empty, the English version is not saved.
           </p>
         ) : null}
       </form>
@@ -226,7 +226,7 @@ function LocaleFields({
   return (
     <div className="space-y-4">
       <FormField
-        label="Гарчиг"
+        label="Title"
         htmlFor={`${locale}-title`}
         error={titleError}
         required={locale === "mn"}
@@ -238,14 +238,14 @@ function LocaleFields({
         />
       </FormField>
 
-      <FormField label="Агуулга" htmlFor={`${locale}-body`}>
+      <FormField label="Content" htmlFor={`${locale}-body`}>
         <Textarea id={`${locale}-body`} className="min-h-56" {...register(`${locale}.body`)} />
       </FormField>
 
       <FormField
-        label="Хайлтын тайлбар"
+        label="Search description"
         htmlFor={`${locale}-meta`}
-        hint="Google-д харагдах богино тайлбар"
+        hint="Short description shown in search results"
       >
         <Input id={`${locale}-meta`} {...register(`${locale}.metaDescription`)} />
       </FormField>

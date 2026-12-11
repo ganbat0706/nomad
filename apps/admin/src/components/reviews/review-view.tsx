@@ -85,22 +85,22 @@ export function ReviewView({
   return (
     <>
       <PageHeader
-        title="Сэтгэгдэл"
-        description="Худалдан авагчдын бичсэн сэтгэгдлийг хянаж, дэлгүүрт харуулах эсэхийг шийднэ."
+        title="Reviews"
+        description="Moderate shopper reviews and decide whether they appear in the store."
         actions={
           pendingCount > 0 ? (
             <Badge tone="warning">
-              {formatNumber(pendingCount)} сэтгэгдэл хүлээгдэж байна
+              {formatNumber(pendingCount)} reviews pending
             </Badge>
           ) : (
-            <Badge tone="success">Хүлээгдэж буй сэтгэгдэл алга</Badge>
+            <Badge tone="success">No pending reviews</Badge>
           )
         }
       />
 
       <DataTable
         filters={
-          <div className="flex flex-wrap gap-1.5" role="group" aria-label="Төлөвөөр шүүх">
+          <div className="flex flex-wrap gap-1.5" role="group" aria-label="Filter by status">
             {REVIEW_STATUS_FILTERS.map((item) => {
               const active = status === item.value;
               return (
@@ -141,11 +141,11 @@ export function ReviewView({
         onRetry={reload}
         getRowId={(row) => row.id}
         onRowClick={(row) => setSelected(row)}
-        emptyTitle={status ? "Энэ төлөвт сэтгэгдэл алга" : "Сэтгэгдэл хараахан ирээгүй байна"}
+        emptyTitle={status ? "No reviews in this status" : "No reviews yet"}
         emptyDescription={
           status
-            ? "Өөр төлөв сонгож үзнэ үү."
-            : "Худалдан авагч дэлгүүрт сэтгэгдэл бичмэгц энд хүлээгдэж буй төлөвтэй харагдана."
+            ? "Try a different status."
+            : "As soon as a shopper writes a review it appears here as pending."
         }
         emptyIcon={MessageSquareText}
       />

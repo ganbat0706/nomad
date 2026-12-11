@@ -34,7 +34,7 @@ export function parseOrderQuery(params: SearchParamsInput): OrderQuery {
   };
 }
 
-/** Анхдагч утгыг URL-д бичихгүй — хаяг цэвэрхэн байна. */
+/** Default утгыг URL-д бичихгүй — хаяг цэвэрхэн байна. */
 export function orderQueryToSearch(query: OrderQuery): string {
   const params = new URLSearchParams();
   if (query.status) params.set("status", query.status);
@@ -90,17 +90,17 @@ export function hasOrderFilters(query: OrderQuery): boolean {
 }
 
 export function orderEmptyTitle(query: OrderQuery): string {
-  if (!hasOrderFilters(query)) return "Захиалга алга";
+  if (!hasOrderFilters(query)) return "No orders";
   if (query.status && !query.search && !query.dateFrom && !query.dateTo) {
-    return `"${ORDER_STATUS_LABELS[query.status]}" төлөвтэй захиалга алга`;
+    return `No orders with status “${ORDER_STATUS_LABELS[query.status]}”`;
   }
-  return "Шүүлтэд тохирох захиалга олдсонгүй";
+  return "No orders match your filters";
 }
 
 export function orderEmptyDescription(query: OrderQuery): string {
   return hasOrderFilters(query)
-    ? "Төлөв, хугацаа, хайлтын утгаа өөрчилж үзнэ үү."
-    : "Дэлгүүрт захиалга өгөгдөхөд энд харагдана.";
+    ? "Try a different status, date range or search term."
+    : "Orders placed in the store appear here.";
 }
 
 function single(value: string | string[] | undefined): string {

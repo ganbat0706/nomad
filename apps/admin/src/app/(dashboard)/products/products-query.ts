@@ -63,7 +63,7 @@ async function loadVariantCounts(rows: Product[]): Promise<Record<string, number
     }
     return counts;
   } catch {
-    // Тоо гарахгүй нь жагсаалтыг бүтэн унагаах шалтгаан биш — "—" харагдана.
+    // Qty гарахгүй нь жагсаалтыг бүтэн унагаах шалтгаан биш — "—" харагдана.
     return {};
   }
 }

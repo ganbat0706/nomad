@@ -56,7 +56,7 @@ export function InventoryView({
   const warehouses = result?.warehouses ?? [];
 
   // Барааны нэр, зураг нь өөр хүснэгтэд байдаг тул каталогийг нэг л удаа
-  // ачаална. Эрх дутсан (product.list) бол хүснэгт SKU-гаараа ажиллана.
+  // ачаална. Permissions дутсан (product.list) бол хүснэгт SKU-гаараа ажиллана.
   useEffect(() => {
     let cancelled = false;
     fetchCatalog()
@@ -117,17 +117,17 @@ export function InventoryView({
   return (
     <>
       <PageHeader
-        title="Агуулах"
+        title="Warehouses"
         description={
           noWarehouse
-            ? "Үлдэгдэл бүртгэхийн тулд эхлээд агуулах үүсгэнэ."
-            : `Энэ хуудсанд ${lowStock} мөрийн боломжит үлдэгдэл ${LOW_STOCK_THRESHOLD}-аас бага байна.`
+            ? "Create a warehouse before recording stock."
+            : `${lowStock} rows on this page have less than ${LOW_STOCK_THRESHOLD} available.`
         }
         actions={
           canAdjust && warehouses.length > 0 ? (
             <Button type="button" size="sm" onClick={() => openAdjust(null)}>
               <PackagePlus className="size-4" aria-hidden />
-              Үлдэгдэл нэмэх
+              Add stock
             </Button>
           ) : null
         }
@@ -138,12 +138,12 @@ export function InventoryView({
         <div className="panel">
           <EmptyState
             icon={WarehouseIcon}
-            title="Агуулах хараахан үүсээгүй"
-            description="Бараа хаана хадгалагдахыг заахгүйгээр үлдэгдэл бүртгэх боломжгүй. Эхний агуулахаа үүсгэнэ үү."
+            title="No warehouses yet"
+            description="Stock cannot be recorded without saying where it is held. Create your first warehouse."
             action={
               canViewWarehouses ? (
                 <ButtonLink href="/inventory/warehouses" size="sm">
-                  Агуулах нэмэх
+                  Add warehouse
                 </ButtonLink>
               ) : undefined
             }
@@ -154,10 +154,10 @@ export function InventoryView({
           toolbarActions={
             warehouses.length > 1 ? (
               <label className="flex items-center gap-1.5 text-xs text-muted">
-                <span className="hidden sm:inline">Агуулах</span>
+                <span className="hidden sm:inline">Warehouse</span>
                 <Select
                   id="inventory-warehouse-filter"
-                  aria-label="Агуулахаар шүүх"
+                  aria-label="Filter by warehouse"
                   className="h-8 w-44 text-xs"
                   value={warehouseId}
                   onChange={(event) => {
@@ -165,7 +165,7 @@ export function InventoryView({
                     setPageNo(1);
                   }}
                 >
-                  <option value="">Бүх агуулах</option>
+                  <option value="">All warehouses</option>
                   {warehouses.map((item) => (
                     <option key={item.id} value={item.id}>
                       {item.name} ({item.code})
@@ -193,11 +193,11 @@ export function InventoryView({
           error={error}
           onRetry={reload}
           getRowId={(row) => row.id}
-          emptyTitle="Үлдэгдэл бүртгэгдээгүй байна"
+          emptyTitle="No stock recorded yet"
           emptyDescription={
             canAdjust
-              ? "«Үлдэгдэл нэмэх» товчоор хувилбар сонгож эхний орлогыг бүртгэнэ үү."
-              : "Үлдэгдэл бүртгэх эрх танд байхгүй байна."
+              ? "Use “Add stock” to pick a variant and record your first intake."
+              : "You do not have permission to record stock."
           }
         />
       )}

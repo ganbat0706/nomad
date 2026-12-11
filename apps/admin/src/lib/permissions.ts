@@ -9,7 +9,7 @@ export function permissionKey(entity: string, action: PermissionAction): string 
 }
 
 /**
- * Түлхүүр байгаа эсэх. `*` эрхтэй хэрэглэгч (owner) бүхнийг харна.
+ * Key байгаа эсэх. `*` эрхтэй хэрэглэгч (owner) бүхнийг харна.
  * Эцсийн шалгалт backend дээр хийгддэг — энэ нь зөвхөн UI-г нуух зориулалттай.
  */
 export function hasPermission(permissions: string[], key?: string | null): boolean {

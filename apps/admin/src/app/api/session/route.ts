@@ -11,7 +11,7 @@ const loginSchema = z.object({
 });
 
 /**
- * Нэвтрэлт. Нууц үгийг backend рүү энэ сервер дамжуулж, буцаж ирсэн токеныг
+ * Нэвтрэлт. Passwordийг backend рүү энэ сервер дамжуулж, буцаж ирсэн токеныг
  * httpOnly cookie-д хадгална — браузерын JS токенд хүрэхгүй (XSS хамгаалалт).
  */
 export async function POST(request: Request): Promise<NextResponse<ApiResponse<unknown>>> {
