@@ -8,6 +8,7 @@ import { toast } from "sonner";
 import { ConfirmDialog } from "@/components/confirm-dialog";
 import { DataTable } from "@/components/data-table";
 import { StatusBadge } from "@/components/status-badge";
+import { FilterChips } from "@/components/filter-chips";
 import { Button, ButtonLink } from "@/components/ui/button";
 import { apiDelete, errorMessage } from "@/lib/api";
 import { formatNumber, formatPrice } from "@/lib/format";
@@ -47,16 +48,20 @@ export function ProductsTable({
   const [pending, startTransition] = useTransition();
   const [target, setTarget] = useState<Product | null>(null);
 
-  function navigate(next: Partial<Record<"page" | "size" | "q" | "sort" | "dir", string>>) {
+  function navigate(
+    next: Partial<Record<"page" | "size" | "q" | "sort" | "dir" | "status", string>>,
+  ) {
     const query = new URLSearchParams({
       page: String(params.pageNo),
       size: String(params.pageSize),
       sort: params.sort.fieldName,
       dir: params.sort.sortType,
       ...(params.search ? { q: params.search } : {}),
+      ...(params.status ? { status: params.status } : {}),
       ...next,
     });
     if (!query.get("q")) query.delete("q");
+    if (!query.get("status")) query.delete("status");
     startTransition(() => router.push(`/products?${query.toString()}`));
   }
 
@@ -169,6 +174,19 @@ export function ProductsTable({
   return (
     <>
       <DataTable
+        filters={
+          <FilterChips
+            label="Filter by status"
+            value={params.status}
+            onChange={(status) => navigate({ status, page: "1" })}
+            options={[
+              { value: "", label: "All" },
+              { value: "active", label: "Active" },
+              { value: "draft", label: "Draft" },
+              { value: "archived", label: "Archived" },
+            ]}
+          />
+        }
         columns={columns}
         rows={rows}
         count={count}

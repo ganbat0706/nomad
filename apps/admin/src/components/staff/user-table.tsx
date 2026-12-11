@@ -62,9 +62,9 @@ export function UserTable({
           ...(state
             ? [
                 {
-                  fieldName: "isDisabled",
+                  fieldName: "active",
                   operation: "=" as const,
-                  value: state === "disabled" ? "true" : "false",
+                  value: state === "active" ? "true" : "false",
                 },
               ]
             : []),

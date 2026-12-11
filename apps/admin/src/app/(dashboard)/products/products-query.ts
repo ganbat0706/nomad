@@ -26,9 +26,14 @@ export type ProductListData = {
 export async function loadProductList(params: ProductListParams): Promise<ProductListData> {
   try {
     const { rows, count } = await serverList<Product>("product", {
-      filter: params.search
-        ? [{ fieldName: "slug", operation: "like", value: params.search }]
-        : [],
+      filter: [
+        ...(params.search
+          ? [{ fieldName: "slug", operation: "like" as const, value: params.search }]
+          : []),
+        ...(params.status
+          ? [{ fieldName: "status", operation: "=" as const, value: params.status }]
+          : []),
+      ],
       pageNo: params.pageNo,
       pageSize: params.pageSize,
       sort: params.sort,
