@@ -1,9 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { Product } from "@/lib/types";
-import { discountPercent, formatPrice, sizeLabel } from "@/lib/format";
+import { discountPercent, formatPrice } from "@/lib/format";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/cn";
+import { CardQuickAdd } from "./card-quick-add";
+import { CardWishButton } from "./card-wish-button";
 
 const IMAGE_SIZES = "(min-width: 1280px) 25vw, (min-width: 768px) 33vw, 50vw";
 /** Үүнээс олон өнгөтэй бол үлдсэнийг "+N" гэж нугална — карт тайван үлдэнэ */
@@ -13,6 +15,10 @@ const MAX_DOTS = 4;
  * Каталогийн нэг барааны хайрцаг.
  * Нүүр хуудас болон ангилалын жагсаалт хоёулаа үүнийг ашиглана — өөрчлөлт
  * хоёр газарт нэгэн зэрэг тусна. Props гэрээ (product, priority, className) тогтмол.
+ *
+ * Бүтэц: гадна талд `<article>`, холбоос нь зурган дээрх давхарга. Зүрх ба
+ * түргэн нэмэх товчнууд холбоосын ДОТОР байж болохгүй (HTML зөрчил, дарахад
+ * хуудас солигдоно) тул тэднээс дээр `z-10`-д сууна.
  */
 export function ProductCard({
   product,
@@ -28,11 +34,10 @@ export function ProductCard({
   // Хоёр дахь зураг байхгүй бол ижил зургийг дахин ачаалахгүй
   const hoverImage = product.images[1];
   const soldOut = product.variants.every((v) => v.stock === 0);
-  const showSizes = !soldOut && product.sizes.length > 1;
 
   return (
-    <Link href={`/products/${product.slug}`} className={cn("group block", className)}>
-      <div className="relative aspect-[3/4] overflow-hidden bg-line/40">
+    <article className={cn("group relative", className)}>
+      <div className="relative aspect-[3/4] overflow-hidden bg-blush">
         <Image
           src={product.images[0]}
           alt={product.name}
@@ -57,57 +62,52 @@ export function ProductCard({
         {/* Дууссан бараа — зургийг бүдгэрүүлж жагсаалтад ялгаатай харуулна */}
         {soldOut && <div aria-hidden className="absolute inset-0 bg-ivory/45" />}
 
-        <div className="absolute left-3 top-3 flex flex-col items-start gap-1.5">
+        {/* Картын үндсэн холбоос — товчнуудын доор */}
+        <Link href={`/products/${product.slug}`} className="absolute inset-0 z-0">
+          <span className="sr-only">{product.name}</span>
+        </Link>
+
+        <div className="pointer-events-none absolute left-3 top-3 z-10 flex flex-col items-start gap-1.5">
           {soldOut ? (
             <Badge tone="muted">Sold out</Badge>
           ) : (
             <>
               {product.isNew && <Badge>New</Badge>}
-              {discount !== null && <Badge tone="red">-{discount}%</Badge>}
+              {discount !== null && <Badge tone="ink">-{discount}%</Badge>}
             </>
           )}
         </div>
 
-        {/* Desktop hover: байгаа хэмжээнүүд — JS-гүй, зөвхөн мэдээллийн зорилготой */}
-        {showSizes && (
-          <div
-            aria-hidden
-            className="pointer-events-none absolute inset-x-0 bottom-0 hidden translate-y-full items-center justify-center gap-3 bg-ivory/90 px-3 py-3 backdrop-blur-sm transition-transform duration-500 ease-[var(--ease-out-soft)] group-hover:translate-y-0 group-focus-visible:translate-y-0 lg:flex"
-          >
-            {product.sizes.map((s) => {
-              const available = product.variants.some((v) => v.size === s && v.stock > 0);
-              return (
-                <span
-                  key={s}
-                  className={cn("eyebrow", !available && "text-muted line-through")}
-                >
-                  {sizeLabel(s)}
-                </span>
-              );
-            })}
-          </div>
-        )}
+        <CardWishButton productId={product.id} productName={product.name} />
+        {!soldOut && <CardQuickAdd product={product} />}
       </div>
 
       <div className="mt-3 flex flex-col gap-1">
-        <h3 className="line-clamp-2 text-sm font-medium leading-snug transition-colors duration-300 group-hover:text-charcoal">
-          {product.name}
+        <h3 className="line-clamp-2 text-[15px] font-semibold leading-snug">
+          <Link
+            href={`/products/${product.slug}`}
+            className="transition-colors duration-300 hover:text-red"
+          >
+            {product.name}
+          </Link>
         </h3>
         <p className="truncate text-xs text-muted">{product.subtitle}</p>
 
         <div className="mt-0.5 flex items-center justify-between gap-3">
-          <p className="text-sm tabular-nums">
-            <span className={cn(discount !== null && "font-medium text-red")}>
+          <p className="text-sm font-bold tabular-nums">
+            <span className={cn(discount !== null && "text-red")}>
               {formatPrice(product.price)}
             </span>
             {discount !== null && product.compareAtPrice && (
-              <s className="ml-1.5 text-xs text-muted">{formatPrice(product.compareAtPrice)}</s>
+              <s className="ml-1.5 text-xs font-normal text-muted">
+                {formatPrice(product.compareAtPrice)}
+              </s>
             )}
           </p>
           <ColorDots product={product} />
         </div>
       </div>
-    </Link>
+    </article>
   );
 }
 
@@ -126,7 +126,7 @@ function ColorDots({ product }: { product: Product }) {
       {visible.map((color) => (
         <span
           key={color.value}
-          className="size-2.5 rounded-full ring-1 ring-inset ring-ink/15"
+          className="size-2.5 rounded-full ring-1 ring-inset ring-line-strong"
           style={{ backgroundColor: color.hex }}
         />
       ))}
