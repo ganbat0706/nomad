@@ -1,4 +1,4 @@
-# apps/web — NOMAD storefront
+# apps/web — REDLINE storefront
 
 Next.js storefront (худалдан авагчийн тал). Одоогоор **mock өгөгдөлтэй** (`src/lib/catalog.ts`);
 Go backend холбогдоход lib доторх функцүүдийн *дотор тал* л fetch болж солигдоно —
@@ -10,7 +10,7 @@ Go backend холбогдоход lib доторх функцүүдийн *до�
 
 Next.js 16.5 (App Router, **`cacheComponents: true`**), React 19.3, TypeScript strict, Tailwind CSS v4
 (`@theme` токен `src/app/globals.css`), `motion` (`motion/react`), `lucide-react`, `embla-carousel-react`.
-Turbopack. Фонт: Unbounded (`font-display`), Inter (`font-sans`) — `next/font/google`.
+Turbopack. Фонт: Montserrat 800 (`font-display`, Pliant-ийн орлуулагч), Inter (`font-sans`) — `next/font/google`.
 
 ## Командууд
 
@@ -28,27 +28,33 @@ npm run build          # олон агент зэрэг ажиллаж байв�
 ```
 src/
 ├── app/                    маршрутууд (бүгд оршин байна — шинээр нэмэхдээ асуу)
-│   ├── layout.tsx          фонт, metadata, CartProvider, Header/Footer/CartDrawer
-│   ├── globals.css         дизайн токен (@theme), .container-page, .eyebrow
+│   ├── layout.tsx          фонт, metadata, ToastProvider/CartProvider, Loader/Header/Footer/CartDrawer
+│   ├── globals.css         дизайн токен (@theme), .container-page, .h, .eyebrow, .kick, loader/beam
 │   ├── page.tsx            нүүр
 │   ├── collections/[slug]  ангиллын жагсаалт (searchParams шүүлтүүр, Suspense)
 │   ├── products/[slug]     барааны дэлгэрэнгүй (generateStaticParams, JSON-LD)
 │   ├── cart, checkout, checkout/success, search
 │   └── about, contact, stores, tracking, faq, shipping-returns
 ├── components/
-│   ├── ui/                 Button, ButtonLink, Badge — примитив
+│   ├── ui/                 Button, ButtonLink, Badge, ToastProvider — примитив
+│   ├── brand/              RedlineMark, RedlineWordmark, RedlinePattern + вектор өгөгдөл
+│   ├── wishlist/           useWishlist (localStorage, provider-гүй)
 │   ├── layout/             header, mega-menu, mobile-menu, footer, search-overlay
 │   ├── product/            product-card (ХУВААЛЦСАН), gallery, variant-selector, add-to-cart ...
 │   ├── cart/               cart-provider (useCart), drawer, line-item, totals
 │   ├── collection/         filter-panel, results, sort, search
 │   ├── checkout/           форм хэсгүүд, validation.ts
-│   ├── home/               hero, product-rail, lookbook ...
+│   ├── home/               hero-slider, red-line, product-rail, category-tiles,
+│   │                       brand-duo, store-list, newsletter, light-beams
 │   └── content/            статик хуудсуудын блокууд (page-hero, accordion, info-table)
 └── lib/
     ├── types.ts            Product, Variant, CartLine, Category, SizeValue — backend-тэй тохирсон
     ├── catalog.ts          mock өгөгдөл + getProducts/getProductBySlug/findVariant ...
     ├── format.ts           formatPrice, discountPercent, sizeLabel
     ├── site.ts             брэндийн нэр, утас, хаяг, freeShippingAbove
+    ├── navigation.ts       цэсний бүтэц (header, mobile, footer нэг эх сурвалж)
+    ├── stores.ts           дэлгүүрийн жагсаалт (нүүр + /stores)
+    ├── beam-geometry.ts    scroll-ын гэрлийн шугамын цэвэр функцууд
     └── cn.ts               clsx + tailwind-merge
 ```
 
@@ -69,7 +75,7 @@ import { useCart } from "@/components/cart/cart-provider"; // зөвхөн "use 
 
 `useCart()` → `lines, itemCount, subtotal, shipping, total, freeShippingRemaining, isOpen, isHydrating,
 addLine, removeLine, setQuantity, clear, openCart, closeCart`. `addLine` сагсыг автоматаар нээнэ,
-`maxQuantity`-аас хэтрүүлэхгүй. Сагс localStorage (`nomad.cart.v1`) дээр хадгалагдана.
+`maxQuantity`-аас хэтрүүлэхгүй. Сагс localStorage (`redline.cart.v1`) дээр хадгалагдана.
 
 Үлдэгдэл үргэлж **variant түвшинд**: `findVariant(product, color, size)?.stock`. Бараа түвшний
 `price`/`compareAtPrice` нь жагсаалтад зориулсан "эхлэх үнэ"; худалдаанд variant-ын үнийг ашигла.
@@ -90,8 +96,9 @@ addLine, removeLine, setQuantity, clear, openCart, closeCart`. `addLine` саг�
 - **Хэрэглэгчид харагдах текст бүгд АНГЛИАР.** `lang="en"`. Кодын тайлбар монголоор байж болно.
 - Зураг үргэлж `next/image` + `fill` + зөв `sizes`; барааны зураг `aspect-[3/4]`. Дэлгэцэнд эхэлж
   харагдах зурагт `priority`. Зөвшөөрөгдсөн домэйн `next.config.ts` → `images.remotePatterns`.
-- Өнгийг **зөвхөн токеноор** (`bg-bone`, `text-ink`, `text-muted`, `border-line`, `bg-accent`) — hex бичихгүй.
-  `accent` зөвхөн хямдрал/анхааруулга/CTA өргөлтөд.
+- Өнгийг **зөвхөн токеноор** (`bg-ivory`, `text-ink`, `bg-red`, `bg-blush`, `bg-charcoal`,
+  `text-muted`, `border-line`) — hex бичихгүй. Улааныг хомсоор: шугам, од, шошго, hover.
+- Градиент, сүүдэр, 3D байхгүй. Товч бүр pill, хамгийн багадаа 44px.
 - Хөдөлгөөн: 400–700ms, `ease-[var(--ease-out-soft)]`. `prefers-reduced-motion` globals.css-д шийдэгдсэн.
 - Хажуугийн зай: `.container-page` л ашиглана. Хэсэг хоорондын зай `py-20 md:py-28`.
 - Хүртээмж: товч бүр нэртэй (`aria-label` эсвэл текст), зураг бүр `alt`, toggle-д `aria-pressed`,

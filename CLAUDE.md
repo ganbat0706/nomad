@@ -1,14 +1,16 @@
-# NOMAD ecommerce — монорепо
+# REDLINE ecommerce — монорепо
 
-Монголын streetwear брэндийн онлайн дэлгүүр. **Бодит худалдаанд орох систем, demo биш.**
-Лавлах сайт: nude-project.com. Бүрэн архитектурын шийдвэр:
+Монголын streetwear брэнд **REDLINE** (слоган: Cross the line.) -ийн онлайн дэлгүүр.
+**Бодит худалдаанд орох систем, demo биш.** Архитектур:
 `docs/superpowers/specs/2026-12-09-ecommerce-platform-design.md`.
+Брэндийн систем: `redline-web-brand-guide.md` ба
+`docs/superpowers/specs/2026-12-11-redline-rebrand-design.md`.
 
 ## Бүтэц
 
 ```
 ecommerce/
-├── apps/web/        Next.js storefront (худалдан авагч) — бэлэн, mock өгөгдөлтэй → apps/web/AGENTS.md
+├── apps/web/        Next.js storefront (худалдан авагч) — REDLINE дизайн, mock өгөгдөлтэй → apps/web/AGENTS.md
 ├── apps/admin/      Next.js админ (ажилтан) — хараахан эхлээгүй
 ├── backend/         Go workspace (Fiber + GORM + Postgres, api-shop / api-admin) — хараахан эхлээгүй
 ├── packages/        OpenAPI-гаас үүсгэсэн TS api-client (хожим)

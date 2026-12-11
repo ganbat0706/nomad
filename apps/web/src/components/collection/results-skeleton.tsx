@@ -46,7 +46,7 @@ export function ProductGridSkeleton({ count = 8 }: { count?: number }) {
 }
 
 /** FilterPanel-ийн мөр хэлбэрийн сонголтын skeleton (тэмдэг + шошго) */
-function RowBones({ count, label }: { count: number; label: string }) {
+function RowShimmer({ count, label }: { count: number; label: string }) {
   return (
     <div className="border-t border-line py-6 first:border-t-0 first:pt-0">
       <Shimmer className={cn("mb-4 h-3", label)} />
@@ -67,7 +67,7 @@ export function CollectionResultsSkeleton() {
   return (
     <div className="lg:grid lg:grid-cols-[13rem_1fr] lg:gap-12 xl:grid-cols-[15rem_1fr] xl:gap-16">
       <aside className="hidden lg:block" aria-hidden>
-        <RowBones count={6} label="w-10" />
+        <RowShimmer count={6} label="w-10" />
         <div className="border-t border-line py-6">
           <Shimmer className="mb-4 h-3 w-14" />
           <div className="flex flex-wrap gap-2">
@@ -76,7 +76,7 @@ export function CollectionResultsSkeleton() {
             ))}
           </div>
         </div>
-        <RowBones count={4} label="w-8" />
+        <RowShimmer count={4} label="w-8" />
       </aside>
 
       <div>

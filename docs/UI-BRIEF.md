@@ -1,4 +1,4 @@
-# NOMAD storefront — UI brief
+# REDLINE storefront — UI brief
 
 Бүх UI агент энэ файлыг уншина. Энд байгаа дүрмүүд нь хуудсууд хоорондоо нэг
 стильтэй байхыг баталгаажуулна.
@@ -6,7 +6,8 @@
 ## Төсөл
 
 `/Users/bajuu/Documents/ganbat/ecommerce/apps/web` — Монголын streetwear брэндийн
-онлайн дэлгүүрийн нүүр тал (storefront). Лавлах сайт: nude-project.com.
+онлайн дэлгүүрийн нүүр тал (storefront). Брэнд: **REDLINE · Cross the line.**
+Брэндийн гарын авлага: `../redline-web-brand-guide.md`, mockup: `../redline-homepage (2).html`.
 Одоохондоо **тестийн өгөгдөлтэй** ажиллана; backend API дараа холбогдоно.
 
 **Stack:** Next.js 16.5 (App Router, Cache Components асаалттай), React 19.3,
@@ -15,36 +16,39 @@ TypeScript, Tailwind CSS v4, `motion` (framer-motion), `lucide-react`,
 
 ## Дизайн чиглэл
 
-Орчин үеийн editorial streetwear. Урлагийн галерей шиг тайван, зураг нь
-баатар нь. Shopify-ийн загварчилсан загвар биш — брэндийн өөрийн гэсэн
-дүр төрхтэй байх.
+REDLINE brandbook V1. Хавтгай, цэвэр, их хоосон зайтай. **Градиент, сүүдэр,
+3D хэрэглэхгүй** — цорын ганц үл хамаарах зүйл нь hero зургийн дээрх текст
+уншигдах scrim. Өнгөний харьцаа: ivory 60% · ink 25% · red 10% · blush 5%.
 
 - **Зай:** өгөөмөр. Хэсэг хоорондын босоо зай 80–140px (`py-20 md:py-28`).
-- **Typography:** гарчигт `font-display` (Unbounded) — том, зоригтой,
-  `tracking-tight`. Биед `font-sans` (Inter). Жижиг шошгонд `.eyebrow` класс
-  (11px, том үсэг, 0.14em зай).
+- **Typography:** гарчигт `.h` класс (`font-display` = Pliant → Montserrat 800,
+  ТОМ ҮСЭГ, line-height 1.02). Биед `font-sans` (Inter) 16px/1.55.
+  Жижиг шошгонд `.eyebrow` (13px, том үсэг, 0.14em), хэсгийн толгойд `.kick`
+  (мөн адил, гэхдээ өмнө нь 24×4px улаан зураастай).
 - **Зураг:** үргэлж `next/image`, `fill` + зөв `sizes`. Барааны зураг 3/4
   харьцаатай, editorial зураг 4/5 эсвэл 16/9.
 - **Хөдөлгөөн:** нарийн, хурдан биш. 400–700ms, `ease-[var(--ease-out-soft)]`.
   Scroll дээр гарч ирэх (fade+rise) эффект хэрэглэж болно, гэхдээ хэтрүүлэхгүй.
 - **Хүрээ:** 1px `border-line`. Сүүдэр бараг ашиглахгүй — хавтгай, цэвэр.
-- **Булан:** ихэвчлэн шулуун (`rounded-none`). Зөвхөн жижиг элементэд бага зэрэг.
+- **Булан:** товч, chip, badge бүгд **pill** (`rounded-full`), хамгийн багадаа
+  44px өндөр. Зураг, хавтан шулуун булантай.
 - **Mobile-first.** Монголд урсгалын 80%+ нь утас. Утсан дээр төгс харагдана.
 
 ## Өнгө (Tailwind токен — hex бичихгүй)
 
 | Токен | Хэрэглээ |
 |---|---|
-| `bg-bone` `#F6F3EE` | хуудасны үндсэн дэвсгэр |
-| `bg-paper` `#FFFFFF` | карт, хажуугийн цонх |
-| `text-ink` `#0D0D0D` | үндсэн текст |
-| `text-ink-soft` | hover төлөв |
-| `text-muted` `#7A756C` | хоёрдогч текст |
+| `bg-ivory` `#FBEFE1` | хуудасны үндсэн дэвсгэр (60%) |
+| `bg-ink` `#111111` | header, хар хэсэг, үндсэн текст (25%) |
+| `bg-red` `#B60110` | шугам, од, шошго, товчны hover, зарлалын мөр (10%) |
+| `bg-blush` `#F2D3CC` | ангиллын хавтан, барааны дэвсгэр, Members (5%) |
+| `bg-charcoal` `#323232` | хар дээрх тэмдгийн хээ, hero дэвсгэр |
+| `text-muted` `#5A524C` | хоёрдогч текст |
 | `border-line` / `border-line-strong` | хүрээ |
-| `bg-accent` `#D9452C` | зөвхөн хямдрал, анхааруулга, CTA өргөлт |
 | `text-success` | амжилттай төлөв |
 
-Accent өнгийг хомсоор. Сайтын 95% нь хар-цагаан-цөцгий.
+**Улаан дэвсгэр дээр зөвхөн ivory/цагаан текст.** Улааныг хомсоор —
+шугам, од, шошго, фокусын тойрог, hover-т л.
 
 ## Бэлэн байгаа зүйлс — дахин бичихгүй
 
@@ -59,8 +63,21 @@ import { site } from "@/lib/site";                      // брэндийн нэ
 import { Button, ButtonLink } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { ProductCard } from "@/components/product/product-card";
-import { useCart } from "@/components/cart/cart-provider";  // зөвхөн "use client" дотор
+import { useCart } from "@/components/cart/cart-provider";      // зөвхөн "use client"
+import { useWishlist } from "@/components/wishlist/use-wishlist";  // зөвхөн "use client"
+import { useToast } from "@/components/ui/toast";                  // зөвхөн "use client"
+import { MENU, TOP_LINKS, FOOTER_COLUMNS } from "@/lib/navigation";
+import { stores } from "@/lib/stores";
+import { RedlineMark } from "@/components/brand/redline-mark";
+import { RedlineWordmark } from "@/components/brand/redline-wordmark";
+import { RedlinePattern } from "@/components/brand/redline-pattern";
 ```
+
+`Button`/`ButtonLink` хувилбар: `dark` (анхдагч) · `light` (хар дэвсгэр дээр) ·
+`outline` · `ghost`. Хэмжээ: `sm` (44px) · `md` (48px) · `lg` (56px).
+
+`useWishlist()` → `{ ids, count, has(id), toggle(id) }` — localStorage, provider шаардахгүй.
+`useToast()` → `{ show(message) }`.
 
 `.container-page` класс = хуудасны стандарт хажуугийн зай. Бүх хэсэг үүнийг
 ашиглана (өөрийн gutter бодохгүй).
