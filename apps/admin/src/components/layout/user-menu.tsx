@@ -42,7 +42,7 @@ export function UserMenu({ user }: { user: AdminUser }) {
       router.replace("/login");
       router.refresh();
     } catch {
-      toast.error("Гарах үед алдаа гарлаа. Дахин оролдоно уу.");
+      toast.error("Sign out failed. Please try again.");
       setLoading(false);
     }
   }
@@ -57,24 +57,24 @@ export function UserMenu({ user }: { user: AdminUser }) {
         onClick={() => setOpen((value) => !value)}
         aria-expanded={open}
         aria-haspopup="menu"
-        aria-label="Ажилтны цэс"
+        aria-label="Account menu"
         className={cn(
           "flex h-9 items-center gap-2 rounded-[var(--radius-control)] border border-transparent pl-1.5 pr-2",
-          "transition-colors hover:bg-canvas",
-          open && "border-line bg-canvas",
+          "transition-colors hover:bg-rail-hover",
+          open && "border-rail-line bg-rail-hover",
         )}
       >
         <span
           aria-hidden
-          className="flex size-6 items-center justify-center rounded-full bg-ink text-[10px] font-semibold text-surface"
+          className="flex size-6 items-center justify-center rounded-full bg-accent text-[10px] font-semibold text-rail-text"
         >
           {user.initials || user.name.slice(0, 2).toUpperCase()}
         </span>
-        <span className="hidden max-w-32 truncate text-xs font-medium text-ink sm:block">
+        <span className="hidden max-w-32 truncate text-xs font-medium text-rail-text sm:block">
           {user.name}
         </span>
         <ChevronDown
-          className={cn("size-3.5 text-muted transition-transform", open && "rotate-180")}
+          className={cn("size-3.5 text-rail-text-muted transition-transform", open && "rotate-180")}
           aria-hidden
         />
       </button>
@@ -82,8 +82,8 @@ export function UserMenu({ user }: { user: AdminUser }) {
       {open ? (
         <div
           role="menu"
-          aria-label="Ажилтны цэс"
-          className="panel absolute right-0 top-[calc(100%+0.375rem)] z-50 w-56 p-1 shadow-[var(--shadow-pop)]"
+          aria-label="Account menu"
+          className="panel absolute right-0 top-[calc(100%+0.375rem)] z-50 w-56 p-1 text-ink shadow-[var(--shadow-pop)]"
         >
           <div className="border-b border-line px-2.5 py-2">
             <p className="truncate text-sm font-medium text-ink">{user.name}</p>
@@ -110,7 +110,7 @@ export function UserMenu({ user }: { user: AdminUser }) {
             ) : (
               <LogOut className="size-4 shrink-0" aria-hidden />
             )}
-            Системээс гарах
+            Sign out
           </button>
         </div>
       ) : null}

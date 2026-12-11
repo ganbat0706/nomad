@@ -24,14 +24,14 @@ export function SidebarNav({
 
   return (
     <nav
-      aria-label="Үндсэн цэс"
+      aria-label="Main navigation"
       className={cn("flex-1 overflow-y-auto py-3", collapsed ? "px-2" : "px-3")}
     >
       {groups.map((group, index) => (
         <div key={group.label ?? "root"} className={index > 0 ? "mt-4" : undefined}>
           {group.label ? (
             collapsed ? (
-              <div className="mx-2 mb-2 border-t border-line" aria-hidden />
+              <div className="mx-2 mb-2 border-t border-rail-line" aria-hidden />
             ) : (
               <p className="rail-label mb-1 px-2">{group.label}</p>
             )
@@ -54,15 +54,15 @@ export function SidebarNav({
                       "transition-colors duration-150 ease-[var(--ease-out-soft)]",
                       collapsed ? "h-9 justify-center" : "h-9 gap-2.5 px-2",
                       active
-                        ? "bg-canvas font-medium text-ink"
-                        : "text-ink-soft hover:bg-canvas/70 hover:text-ink",
+                        ? "bg-rail-hover font-medium text-rail-text"
+                        : "text-rail-text-muted hover:bg-rail-hover hover:text-rail-text",
                     )}
                   >
                     {/* Идэвхтэй зүйлийн зүүн ирмэгийн тэмдэг */}
                     <span
                       aria-hidden
                       className={cn(
-                        "absolute left-0 top-1/2 h-4 w-0.5 -translate-y-1/2 rounded-full bg-ink transition-opacity",
+                        "absolute left-0 top-1/2 h-4 w-[3px] -translate-y-1/2 rounded-full bg-accent transition-opacity",
                         active ? "opacity-100" : "opacity-0",
                         collapsed && "-left-1",
                       )}
@@ -70,7 +70,7 @@ export function SidebarNav({
                     <Icon
                       className={cn(
                         "size-4 shrink-0",
-                        active ? "text-ink" : "text-muted group-hover:text-ink",
+                        active ? "text-rail-text" : "text-rail-text-muted group-hover:text-rail-text",
                       )}
                       aria-hidden
                     />

@@ -174,13 +174,14 @@
   }
 
   /* Зүүн цэсний бүлгийн гарчиг */
+  /* Хар бүрхүүр дээрх бүлгийн гарчиг */
   .rail-label {
     font-size: 0.6875rem;
     line-height: 1rem;
-    letter-spacing: 0.06em;
+    letter-spacing: 0.12em;
     text-transform: uppercase;
     font-weight: 600;
-    color: var(--color-muted-soft);
+    color: var(--color-rail-text-muted);
   }
 
   /* ----- Интерактив элемент -------------------------------------- */

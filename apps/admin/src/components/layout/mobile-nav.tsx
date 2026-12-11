@@ -81,21 +81,21 @@ export function MobileNav({
         ref={panelRef}
         role="dialog"
         aria-modal={open ? true : undefined}
-        aria-label="Үндсэн цэс"
+        aria-label="Main navigation"
         className={cn(
-          "absolute inset-y-0 left-0 flex w-[17rem] max-w-[85vw] flex-col border-r border-line bg-rail",
+          "absolute inset-y-0 left-0 flex w-[17rem] max-w-[85vw] flex-col border-r border-rail-line bg-rail text-rail-text",
           "shadow-[var(--shadow-pop)] transition-transform duration-200 ease-[var(--ease-out-soft)]",
           open ? "translate-x-0" : "-translate-x-full",
         )}
       >
-        <div className="flex h-[var(--topbar-height)] shrink-0 items-center justify-between border-b border-line pr-2">
+        <div className="flex h-[var(--topbar-height)] shrink-0 items-center justify-between border-b border-rail-line pr-2">
           <Brand />
           <button
             ref={closeRef}
             type="button"
             onClick={onClose}
-            aria-label="Цэс хаах"
-            className="rounded-[var(--radius-control)] p-1.5 text-muted transition-colors hover:bg-canvas hover:text-ink"
+            aria-label="Close menu"
+            className="rounded-[var(--radius-control)] p-1.5 text-rail-text-muted transition-colors hover:bg-rail-hover hover:text-rail-text"
             tabIndex={open ? 0 : -1}
           >
             <X className="size-4" aria-hidden />

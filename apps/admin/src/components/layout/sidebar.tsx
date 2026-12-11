@@ -3,10 +3,12 @@
 import Link from "next/link";
 import { PanelLeftClose, PanelLeftOpen } from "lucide-react";
 
+import { RedlineMark } from "@/components/brand/redline-mark";
+import { RedlineWordmark } from "@/components/brand/redline-wordmark";
 import { SidebarNav } from "@/components/layout/sidebar-nav";
 import { cn } from "@/lib/cn";
 
-/** Тэмдэг — хумигдсан үед зөвхөн эхний үсэг. */
+/** Брэндийн тэмдэг — хумигдсан үед зөвхөн шугам+од. */
 export function Brand({
   collapsed = false,
   className,
@@ -17,20 +19,21 @@ export function Brand({
   return (
     <Link
       href="/"
-      aria-label="NOMAD админ — нүүр"
+      aria-label="REDLINE Admin — home"
       className={cn(
         "flex h-[var(--topbar-height)] shrink-0 items-center",
         collapsed ? "justify-center px-2" : "gap-2 px-3",
         className,
       )}
     >
-      <span className="flex size-6 shrink-0 items-center justify-center rounded-[var(--radius-control)] bg-ink text-[11px] font-bold text-surface">
-        N
-      </span>
-      {collapsed ? null : (
-        <span className="flex min-w-0 items-baseline gap-1.5">
-          <span className="text-sm font-semibold tracking-[0.16em] text-ink">NOMAD</span>
-          <span className="text-[10px] uppercase tracking-wider text-muted-soft">админ</span>
+      {collapsed ? (
+        <RedlineMark className="h-5 w-7 text-accent" />
+      ) : (
+        <span className="flex min-w-0 items-baseline gap-2">
+          <RedlineWordmark className="h-[13px] w-[100px] text-rail-text" label="REDLINE" />
+          <span className="text-[10px] uppercase tracking-wider text-rail-text-muted">
+            Admin
+          </span>
         </span>
       )}
     </Link>
@@ -55,7 +58,7 @@ export function Sidebar({
   return (
     <aside
       className={cn(
-        "sticky top-0 hidden h-screen shrink-0 flex-col border-r border-line bg-rail lg:flex",
+        "sticky top-0 hidden h-screen shrink-0 flex-col border-r border-rail-line bg-rail text-rail-text lg:flex",
         "transition-[width] duration-200 ease-[var(--ease-out-soft)]",
       )}
       style={{
@@ -65,21 +68,21 @@ export function Sidebar({
       <Brand collapsed={collapsed} />
       <SidebarNav permissions={permissions} collapsed={collapsed} />
 
-      <div className={cn("border-t border-line p-2", collapsed && "flex justify-center")}>
+      <div className={cn("border-t border-rail-line p-2", collapsed && "flex justify-center")}>
         <button
           type="button"
           onClick={onToggleCollapsed}
           aria-expanded={!collapsed}
-          aria-label={collapsed ? "Цэсийг дэлгэх" : "Цэсийг хумих"}
-          title={collapsed ? "Цэсийг дэлгэх" : "Цэсийг хумих"}
+          aria-label={collapsed ? "Expand menu" : "Collapse menu"}
+          title={collapsed ? "Expand menu" : "Collapse menu"}
           className={cn(
-            "flex h-8 items-center gap-2 rounded-[var(--radius-control)] text-xs text-muted",
-            "transition-colors hover:bg-canvas hover:text-ink",
+            "flex h-8 items-center gap-2 rounded-[var(--radius-control)] text-xs text-rail-text-muted",
+            "transition-colors hover:bg-rail-hover hover:text-rail-text",
             collapsed ? "w-8 justify-center" : "w-full px-2",
           )}
         >
           <ToggleIcon className="size-4 shrink-0" aria-hidden />
-          {collapsed ? null : <span>Цэсийг хумих</span>}
+          {collapsed ? null : <span>Collapse menu</span>}
         </button>
       </div>
     </aside>

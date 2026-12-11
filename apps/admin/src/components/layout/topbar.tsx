@@ -34,16 +34,16 @@ export function Topbar({
     <header
       className={cn(
         "sticky top-0 z-30 flex h-[var(--topbar-height)] shrink-0 items-center gap-2",
-        "border-b bg-canvas/80 px-3 backdrop-blur-md sm:px-6",
-        "transition-colors duration-200 ease-[var(--ease-out-soft)]",
-        scrolled ? "border-line" : "border-transparent",
+        "border-b border-rail-line bg-rail px-3 text-rail-text sm:px-6",
+        "transition-shadow duration-200 ease-[var(--ease-out-soft)]",
+        scrolled && "shadow-[var(--shadow-panel)]",
       )}
     >
       <button
         type="button"
         onClick={onOpenSidebar}
-        aria-label="Цэс нээх"
-        className="-ml-1 rounded-[var(--radius-control)] p-1.5 text-ink transition-colors hover:bg-canvas lg:hidden"
+        aria-label="Open menu"
+        className="-ml-1 rounded-[var(--radius-control)] p-1.5 text-rail-text transition-colors hover:bg-rail-hover lg:hidden"
       >
         <Menu className="size-5" aria-hidden />
       </button>
