@@ -1,10 +1,12 @@
 import { redirect } from "next/navigation";
 
 import { LoginForm } from "@/app/login/login-form";
+import { RedlinePattern } from "@/components/brand/redline-pattern";
+import { RedlineWordmark } from "@/components/brand/redline-wordmark";
 import { getSession } from "@/lib/auth";
 
 export const metadata = {
-  title: "Нэвтрэх | NOMAD админ",
+  title: "Sign in | REDLINE Admin",
 };
 
 export default async function LoginPage({ searchParams }: PageProps<"/login">) {
@@ -15,29 +17,36 @@ export default async function LoginPage({ searchParams }: PageProps<"/login">) {
   const next = typeof params.next === "string" ? params.next : undefined;
 
   return (
-    <main className="flex min-h-screen items-center justify-center px-4 py-10">
-      <div className="w-full max-w-sm">
-        <div className="mb-6 flex flex-col items-center gap-2 text-center">
-          <span
-            aria-hidden
-            className="flex size-9 items-center justify-center rounded-[var(--radius-panel)] bg-ink text-sm font-bold text-surface"
-          >
-            N
-          </span>
-          <div>
-            <p className="text-base font-semibold tracking-[0.22em] text-ink">NOMAD</p>
-            <p className="mt-0.5 text-xs uppercase tracking-wider text-muted-soft">
-              Удирдлагын систем
-            </p>
-          </div>
-        </div>
+    <main className="grid min-h-dvh md:grid-cols-2">
+      {/* Зүүн тал — брэндийн талбай. Жижиг дэлгэцэнд зай эзлэхгүйн тулд нуугдана. */}
+      <div className="relative hidden flex-col justify-between overflow-hidden bg-rail p-10 text-rail-text md:flex">
+        <RedlinePattern count={12} />
+        <RedlineWordmark
+          className="relative h-5 w-[150px] text-rail-text"
+          label="REDLINE"
+        />
+        <p className="relative font-display text-xs font-extrabold uppercase tracking-[0.3em]">
+          Cross the line.
+        </p>
+      </div>
 
-        <div className="panel p-6">
-          <h1 className="t-title text-ink">Нэвтрэх</h1>
-          <p className="mt-1 text-muted">
-            Ажилтны хэрэглэгчийн нэр, нууц үгээ оруулна уу.
-          </p>
-          <LoginForm reason={reason} next={next} />
+      <div className="flex items-center justify-center bg-canvas px-4 py-10">
+        <div className="w-full max-w-sm">
+          {/* Утсан дээр зүүн талын брэндийн блок байхгүй тул энд тэмдэг гарна */}
+          <RedlineWordmark
+            className="mb-6 h-4 w-[120px] text-ink md:hidden"
+            label="REDLINE"
+          />
+
+          <div className="panel p-6">
+            <h1 className="font-display text-2xl font-extrabold uppercase tracking-tight text-ink">
+              Sign in
+            </h1>
+            <p className="mt-1 text-muted">
+              Enter your staff username and password.
+            </p>
+            <LoginForm reason={reason} next={next} />
+          </div>
         </div>
       </div>
     </main>
