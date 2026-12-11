@@ -3,8 +3,8 @@ import Link from "next/link";
 import type { Category } from "@/lib/types";
 
 /**
- * Ангиллын хавтангийн сүлжээ. Brandbook: blush дэвсгэр, хоорондоо 3px зайтай,
- * hover дээр улаан хүрээ дотогшоо гарна.
+ * Ангиллын хавтангийн сүлжээ. Mockup: 3/4 харьцаа, бодит зураг бүтнээрээ,
+ * хоорондоо 3px зайтай, нэр нь доод буланд ivory pill дээр доогуур зураастай.
  */
 export function CategoryTiles({ categories }: { categories: Category[] }) {
   return (
@@ -13,16 +13,16 @@ export function CategoryTiles({ categories }: { categories: Category[] }) {
         <Link
           key={category.id}
           href={`/collections/${category.slug}`}
-          className="group relative flex aspect-square items-end bg-blush p-4 outline-red outline-offset-[-3px] transition-[outline-width] duration-200 hover:outline-[3px]"
+          className="group relative flex aspect-[3/4] items-end overflow-hidden bg-blush p-3.5"
         >
           <Image
             src={category.image}
             alt=""
             fill
             sizes="(min-width: 1024px) 17vw, (min-width: 768px) 33vw, 50vw"
-            className="object-cover opacity-90 transition-opacity duration-500 group-hover:opacity-100"
+            className="object-cover transition-transform duration-700 ease-[var(--ease-out-soft)] group-hover:scale-[1.04]"
           />
-          <span className="relative bg-ivory px-2.5 py-1.5 text-[13px] font-semibold text-ink">
+          <span className="relative z-[31] bg-ivory px-2.5 py-1.5 text-sm font-medium uppercase tracking-[0.03em] text-ink underline underline-offset-4">
             {category.name}
           </span>
         </Link>

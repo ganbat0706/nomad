@@ -2,138 +2,142 @@
 
 import { useEffect, useRef } from "react";
 import { STAR_PATH } from "@/components/brand/redline-shapes";
-import { beamState, gutter, verticalProgress } from "@/lib/beam-geometry";
+import { buildFlowPath, lengthAt, TIP_RATIO } from "@/lib/flow-geometry";
 
 /**
- * Scroll хийхэд гүйдэг гэрлийн шугам (brandbook §5).
- * Хэсгийн зааг бүр дээр (`[data-beam-anchor]`) дэлгэцийг хөндлөн огтолсон
- * цагаан-ivory гол шугам + улаан туяа; зүүн захад босоо шугам, үзүүрт нь од.
+ * Нүүр хуудсыг нэвт туулах нэг тасралтгүй улаан шугам (mockup §flow).
  *
- * Бүх байрлалыг DOM дээр шууд (style) бичнэ — scroll бүрт React render хийвэл
- * хуудас эвдэрнэ. `prefers-reduced-motion` үед бүх шугам анхнаасаа бүтэн.
+ * Эхний эгнээний хажуугаас эхэлж зүүн захаар доошоо, Categories-ийн дор
+ * хөндлөн гарч, баруун захаар хөл хүртэл үргэлжилнэ. Scroll хийх тусам
+ * зурагдаж, үзүүрт нь брэндийн од гүйнэ.
+ *
+ * Дөрвөн давхарга: halo → h2 → glow → core. Бүгд нэг `d`-тэй, зөвхөн
+ * зузаан/тунгалаг нь өөр — ингэснээр шугам гэрэлтэж байгаа мэт харагдана.
+ *
+ * Байрлалыг DOM дээр шууд (style) бичнэ — scroll бүрт React render хийвэл
+ * хуудас эвдэрнэ. `prefers-reduced-motion` үед шугам анхнаасаа бүтэн.
  */
 export function LightBeams() {
-  const hostRef = useRef<HTMLDivElement>(null);
+  const hostRef = useRef<SVGSVGElement>(null);
 
   useEffect(() => {
-    const host = hostRef.current;
-    if (!host) return;
+    const svg = hostRef.current;
+    if (!svg) return;
 
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let beams: { element: HTMLElement; top: number }[] = [];
-    let rails: { element: HTMLElement; top: number; height: number }[] = [];
-    let rider: HTMLElement | null = null;
+    const layers = [...svg.querySelectorAll<SVGPathElement>("path.rl-layer")];
+    const core = svg.querySelector<SVGPathElement>("path.rl-core");
+    const rider = svg.querySelector<SVGGElement>("g.rl-rider");
+    if (!core || !rider) return;
+
+    let keys: [number, number][] = [];
+    let total = 0;
+    let drawn = 0;
+    let goal = 0;
     let frame = 0;
+    let rebuildTimer = 0;
+
+    const anchorBottom = (selector: string) => {
+      const node = document.querySelector(selector);
+      if (!node) return 0;
+      return node.getBoundingClientRect().bottom + window.scrollY;
+    };
 
     const build = () => {
-      const anchors = [...document.querySelectorAll<HTMLElement>("[data-beam-anchor]")];
-      if (anchors.length === 0) return;
+      const width = document.documentElement.clientWidth;
+      const height = document.body.scrollHeight;
+      const startNode = document.querySelector("[data-flow-start]");
+      const endNode = document.querySelector("[data-flow-end]");
+      if (!startNode || !endNode) return;
 
-      const left = gutter(document.documentElement.clientWidth);
-      const tops = anchors.map(
-        (anchor) => anchor.getBoundingClientRect().bottom + window.scrollY,
-      );
+      const path = buildFlowPath({
+        width,
+        height,
+        viewportHeight: window.innerHeight,
+        startY: startNode.getBoundingClientRect().top + window.scrollY,
+        crossY: anchorBottom("[data-flow-cross]") - 36,
+        endY: endNode.getBoundingClientRect().top + window.scrollY - 30,
+      });
 
-      host.style.height = `${document.body.scrollHeight}px`;
-      host.innerHTML =
-        tops
-          .map((top, index) => {
-            const beam =
-              index > 0
-                ? `<i class="rl-beam" style="top:${top}px"><i class="rl-glow"></i><i class="rl-core"></i></i>`
-                : "";
-            const next = tops[index + 1];
-            if (next === undefined) return beam;
-            const railTop = top + (index ? 34 : 14);
-            const height = Math.max(0, next - top - (index ? 68 : 48));
-            return `${beam}<i class="rl-rail" style="left:${left}px;top:${railTop}px;height:${height}px"><i class="rl-glow"></i><i class="rl-core"></i></i>`;
-          })
-          .join("") +
-        `<svg class="rl-rider" viewBox="590 16 287 461" style="left:${left}px"><path d="${STAR_PATH}"/></svg>`;
+      svg.setAttribute("height", String(height));
+      svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
+      for (const layer of layers) layer.setAttribute("d", path.d);
 
-      beams = [...host.querySelectorAll<HTMLElement>(".rl-beam")].map((element) => ({
-        element,
-        top: parseFloat(element.style.top),
-      }));
-      rails = [...host.querySelectorAll<HTMLElement>(".rl-rail")].map((element) => ({
-        element,
-        top: parseFloat(element.style.top),
-        height: parseFloat(element.style.height),
-      }));
-      rider = host.querySelector(".rl-rider");
-      draw();
+      total = core.getTotalLength();
+      // Геометрийн урт ба SVG-ийн хэмжсэн урт зөрдөг тул түлхүүрүүдийг масштаблана
+      const scale = path.length > 0 ? total / path.length : 1;
+      keys = path.keys.map(([y, length]) => [y, length * scale]);
+
+      for (const layer of layers) {
+        layer.style.strokeDasharray = `${total} ${total + 10}`;
+      }
+      aim(true);
     };
 
-    const draw = () => {
+    const aim = (jump?: boolean) => {
+      const atEnd = window.scrollY + window.innerHeight >= document.body.scrollHeight - 4;
+      const tip = window.scrollY + window.innerHeight * TIP_RATIO;
+      goal = still || atEnd ? total : lengthAt(keys, tip, total);
+      if (jump || still) drawn = goal;
+      if (!frame) frame = window.requestAnimationFrame(tick);
+    };
+
+    const tick = () => {
       frame = 0;
-      const viewportHeight = window.innerHeight;
-      const scrollY = window.scrollY;
-      // Хуудасны ёроолд бүх шугам бүрэн зурагдсан байна
-      const atEnd = scrollY + viewportHeight >= document.body.scrollHeight - 4;
-      const frozen = still || atEnd;
-
-      for (const beam of beams) {
-        const { rotate, progress } = beamState(beam.top, scrollY, viewportHeight, frozen);
-        beam.element.style.transform = `rotate(${rotate}deg)`;
-        beam.element.style.clipPath = `inset(0 ${(1 - progress) * 100}% 0 0)`;
-        beam.element.style.opacity = progress > 0 ? "1" : "0";
+      drawn += (goal - drawn) * 0.14;
+      if (Math.abs(goal - drawn) < 0.5) drawn = goal;
+      for (const layer of layers) {
+        layer.style.strokeDashoffset = String(total - drawn);
       }
-
-      let tip: number | null = null;
-      for (const rail of rails) {
-        const progress = verticalProgress(
-          rail.top,
-          rail.height,
-          scrollY,
-          viewportHeight,
-          frozen,
+      if (drawn > 0 && total > 0) {
+        const point = core.getPointAtLength(drawn);
+        rider.style.display = still ? "none" : "";
+        rider.setAttribute(
+          "transform",
+          `translate(${point.x} ${point.y}) rotate(${(drawn * 0.5) % 360})`,
         );
-        rail.element.style.transform = `scaleY(${progress})`;
-        if (progress > 0 && (progress < 1 || tip === null)) {
-          tip = rail.top + progress * rail.height;
-        }
+      } else {
+        rider.style.display = "none";
       }
-
-      if (rider) {
-        const visible = tip !== null && !frozen;
-        rider.style.display = visible ? "" : "none";
-        if (visible && tip !== null) {
-          rider.style.top = `${tip}px`;
-          rider.style.transform = `rotate(${(scrollY * 0.35) % 360}deg)`;
-        }
-      }
+      if (drawn !== goal) frame = window.requestAnimationFrame(tick);
     };
 
-    const schedule = () => {
-      if (frame) return;
-      frame = window.requestAnimationFrame(draw);
-    };
-
-    let rebuildTimer = 0;
-    const observer = new ResizeObserver(() => {
+    const onScroll = () => aim();
+    const scheduleBuild = () => {
       window.clearTimeout(rebuildTimer);
       rebuildTimer = window.setTimeout(build, 120);
-    });
+    };
 
-    build();
+    const observer = new ResizeObserver(scheduleBuild);
     observer.observe(document.body);
-    window.addEventListener("scroll", schedule, { passive: true });
-    window.addEventListener("resize", schedule);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", scheduleBuild);
+    // Фонт ачаалагдаж өндөр өөрчлөгдөхөд зам шилжинэ
+    void document.fonts?.ready.then(scheduleBuild);
+    build();
 
     return () => {
       observer.disconnect();
       window.clearTimeout(rebuildTimer);
       if (frame) window.cancelAnimationFrame(frame);
-      window.removeEventListener("scroll", schedule);
-      window.removeEventListener("resize", schedule);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", scheduleBuild);
     };
   }, []);
 
   return (
-    <div
+    <svg
       ref={hostRef}
-      className="pointer-events-none absolute inset-x-0 top-0 z-30 overflow-hidden"
+      className="pointer-events-none absolute inset-x-0 top-0 z-30 overflow-visible"
       aria-hidden
-    />
+    >
+      <path className="rl-layer rl-halo" />
+      <path className="rl-layer rl-h2" />
+      <path className="rl-layer rl-glow" />
+      <path className="rl-layer rl-core" />
+      <g className="rl-rider" style={{ display: "none" }}>
+        <path d={STAR_PATH} transform="translate(-733.5 -246) scale(0.045)" />
+      </g>
+    </svg>
   );
 }

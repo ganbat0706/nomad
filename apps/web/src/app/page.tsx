@@ -5,6 +5,7 @@ import { HeroSlider } from "@/components/home/hero-slider";
 import { RedLine } from "@/components/home/red-line";
 import { ProductRail } from "@/components/home/product-rail";
 import { CategoryTiles } from "@/components/home/category-tiles";
+import { CollectionsAccordion } from "@/components/home/collections-accordion";
 import { BrandDuo } from "@/components/home/brand-duo";
 import { StoreList } from "@/components/home/store-list";
 import { Newsletter } from "@/components/home/newsletter";
@@ -22,7 +23,8 @@ export const metadata: Metadata = {
  * hero слайдер → улаан шугам + од → барааны эгнээ ×3 → ангиллын хавтан →
  * Community/Members → дэлгүүрүүд → newsletter.
  *
- * `data-beam-anchor` нь scroll-ын гэрлийн шугам хаана огтлохыг тэмдэглэнэ.
+ * `data-flow-*` нь нэг тасралтгүй улаан шугамын эхлэл, хөндлөн гарах цэг,
+ * төгсгөлийг тэмдэглэнэ (`light-beams.tsx`).
  */
 export default function HomePage() {
   const newArrivals = getNewArrivals(8);
@@ -36,11 +38,9 @@ export default function HomePage() {
     <>
       <LightBeams />
       <HeroSlider />
-      <div data-beam-anchor>
-        <RedLine />
-      </div>
+      <RedLine />
 
-      <section className="pb-10 pt-10" data-beam-anchor>
+      <section className="pb-10 pt-10" data-flow-start>
         <Reveal>
           <ProductRail
             products={newArrivals}
@@ -50,6 +50,8 @@ export default function HomePage() {
           />
         </Reveal>
       </section>
+
+      <CollectionsAccordion />
 
       <section className="pb-10">
         <Reveal>
@@ -62,7 +64,7 @@ export default function HomePage() {
         </Reveal>
       </section>
 
-      <section className="pb-10" data-beam-anchor>
+      <section className="pb-10">
         <Reveal>
           <ProductRail
             products={outerwear}
@@ -73,16 +75,14 @@ export default function HomePage() {
         </Reveal>
       </section>
 
-      <section className="pb-10">
+      <section className="pb-10" data-flow-cross>
         <div className="container-page mb-5">
           <SectionHead eyebrow="Categories" title="What are you looking for?" />
         </div>
         <CategoryTiles categories={tileCategories} />
       </section>
 
-      <div data-beam-anchor>
-        <BrandDuo />
-      </div>
+      <BrandDuo />
 
       <section className="container-page py-10">
         <div className="mb-6">
@@ -91,9 +91,7 @@ export default function HomePage() {
         <StoreList />
       </section>
 
-      <div data-beam-anchor>
-        <Newsletter />
-      </div>
+      <Newsletter />
     </>
   );
 }

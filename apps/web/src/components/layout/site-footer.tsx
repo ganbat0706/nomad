@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { RedlineWordmark } from "@/components/brand/redline-wordmark";
+import { GiantWordmark } from "@/components/brand/giant-wordmark";
 import { FOOTER_COLUMNS } from "@/lib/navigation";
 import { site } from "@/lib/site";
 import { LocaleButton } from "./locale-button";
@@ -57,11 +57,7 @@ export function SiteFooter() {
         </div>
 
         {/* Дэлгэцийн өргөнтэй үгийн тэмдэг — брэндийн гарын үсэг */}
-        <RedlineWordmark
-          className="mb-4 mt-10 block w-full text-red"
-          label={site.name}
-          preserveAspectRatio="xMidYMid meet"
-        />
+        <GiantWordmark label={site.name} />
 
         <div className="flex flex-wrap items-center justify-between gap-3 text-[13px] text-muted">
           <span>© {COPYRIGHT_YEAR} {site.name}</span>
