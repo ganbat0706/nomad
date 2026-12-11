@@ -6,6 +6,7 @@ import { PackagePlus, Warehouse as WarehouseIcon } from "lucide-react";
 import { DataTable } from "@/components/data-table";
 import { EmptyState } from "@/components/empty-state";
 import { PageHeader } from "@/components/page-header";
+import { Badge } from "@/components/ui/badge";
 import { Button, ButtonLink } from "@/components/ui/button";
 import { Select } from "@/components/ui/select";
 import { apiList, errorMessage } from "@/lib/api";
@@ -117,19 +118,28 @@ export function InventoryView({
   return (
     <>
       <PageHeader
-        title="Warehouses"
+        title="Inventory"
+        count={noWarehouse ? undefined : count || undefined}
         description={
           noWarehouse
             ? "Create a warehouse before recording stock."
-            : `${lowStock} rows on this page have less than ${LOW_STOCK_THRESHOLD} available.`
+            : "Stock on hand per variant and warehouse."
         }
         actions={
-          canAdjust && warehouses.length > 0 ? (
-            <Button type="button" size="sm" onClick={() => openAdjust(null)}>
-              <PackagePlus className="size-4" aria-hidden />
-              Add stock
-            </Button>
-          ) : null
+          <>
+            {/* Дуусаж буй барааны тоо — тайлбар биш, анхаарал татах тэмдэглэгээ */}
+            {!noWarehouse && lowStock > 0 ? (
+              <Badge tone="warning" dot>
+                {lowStock} running low
+              </Badge>
+            ) : null}
+            {canAdjust && warehouses.length > 0 ? (
+              <Button type="button" size="sm" onClick={() => openAdjust(null)}>
+                <PackagePlus className="size-4" aria-hidden />
+                Add stock
+              </Button>
+            ) : null}
+          </>
         }
         tabs={<InventoryTabs showWarehouses={canViewWarehouses} />}
       />
