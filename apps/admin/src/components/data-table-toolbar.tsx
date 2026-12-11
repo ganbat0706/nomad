@@ -13,7 +13,7 @@ import { Input } from "@/components/ui/input";
 export function DataTableToolbar({
   search,
   onSearchChange,
-  searchPlaceholder = "Хайх...",
+  searchPlaceholder = "Search...",
   children,
 }: {
   search?: string;

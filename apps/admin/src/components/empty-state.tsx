@@ -8,7 +8,7 @@ import { cn } from "@/lib/cn";
  * Гунигтай биш: юу хийхийг зөвлөж, боломжтой бол товч санал болгоно.
  */
 export function EmptyState({
-  title = "Мэдээлэл олдсонгүй",
+  title = "Nothing found",
   description,
   icon: Icon = Inbox,
   action,

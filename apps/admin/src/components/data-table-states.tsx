@@ -63,13 +63,13 @@ export function TableError({
         <CircleExclamationPoint className="size-4" aria-hidden />
       </span>
       <div className="space-y-1">
-        <p className="t-section text-ink">Мэдээлэл ачаалж чадсангүй</p>
+        <p className="t-section text-ink">Could not load data</p>
         <p className="max-w-md text-muted">{message}</p>
       </div>
       {onRetry ? (
         <Button variant="secondary" size="sm" type="button" onClick={onRetry}>
           <RefreshCw className="size-3.5" aria-hidden />
-          Дахин оролдох
+          Try again
         </Button>
       ) : null}
     </div>

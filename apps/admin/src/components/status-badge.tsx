@@ -9,31 +9,31 @@ type StatusMeta = { label: string; tone: BadgeTone };
  */
 const STATUS_MAP: Record<string, StatusMeta> = {
   // Захиалга
-  pending: { label: "Хүлээгдэж буй", tone: "warning" },
-  confirmed: { label: "Баталгаажсан", tone: "info" },
-  packed: { label: "Савласан", tone: "info" },
-  shipped: { label: "Хүргэлтэд гарсан", tone: "info" },
-  delivered: { label: "Хүргэгдсэн", tone: "success" },
-  cancelled: { label: "Цуцлагдсан", tone: "danger" },
-  refunded: { label: "Буцаасан", tone: "danger" },
+  pending: { label: "Pending", tone: "warning" },
+  confirmed: { label: "Confirmed", tone: "info" },
+  packed: { label: "Packed", tone: "info" },
+  shipped: { label: "Shipped", tone: "info" },
+  delivered: { label: "Delivered", tone: "success" },
+  cancelled: { label: "Cancelled", tone: "danger" },
+  refunded: { label: "Refunded", tone: "danger" },
   // Төлбөр
-  unpaid: { label: "Төлөгдөөгүй", tone: "warning" },
-  paid: { label: "Төлөгдсөн", tone: "success" },
-  failed: { label: "Амжилтгүй", tone: "danger" },
+  unpaid: { label: "Unpaid", tone: "warning" },
+  paid: { label: "Paid", tone: "success" },
+  failed: { label: "Failed", tone: "danger" },
   // Нийтлэг
-  active: { label: "Идэвхтэй", tone: "success" },
-  inactive: { label: "Идэвхгүй", tone: "neutral" },
-  draft: { label: "Ноорог", tone: "neutral" },
-  published: { label: "Нийтлэгдсэн", tone: "success" },
-  archived: { label: "Архивласан", tone: "neutral" },
-  approved: { label: "Зөвшөөрсөн", tone: "success" },
-  rejected: { label: "Татгалзсан", tone: "danger" },
+  active: { label: "Active", tone: "success" },
+  inactive: { label: "Inactive", tone: "neutral" },
+  draft: { label: "Draft", tone: "neutral" },
+  published: { label: "Published", tone: "success" },
+  archived: { label: "Archived", tone: "neutral" },
+  approved: { label: "Approved", tone: "success" },
+  rejected: { label: "Rejected", tone: "danger" },
   // Харагдах эсэх (ангилал, баннер, хуудас)
-  visible: { label: "Харагдана", tone: "success" },
-  hidden: { label: "Нуугдсан", tone: "neutral" },
-  expired: { label: "Хугацаа дууссан", tone: "danger" },
-  scheduled: { label: "Хүлээгдэж буй", tone: "warning" },
-  default: { label: "Анхдагч", tone: "info" },
+  visible: { label: "Visible", tone: "success" },
+  hidden: { label: "Hidden", tone: "neutral" },
+  expired: { label: "Expired", tone: "danger" },
+  scheduled: { label: "Scheduled", tone: "warning" },
+  default: { label: "Default", tone: "info" },
 };
 
 /** Төлөвийн түлхүүрээс өнгөний аяыг авах — цэг, зурвасанд хэрэгтэй. */

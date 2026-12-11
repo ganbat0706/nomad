@@ -21,7 +21,7 @@ export function PermissionDenied({
       <div className="panel">
         <EmptyState
           icon={ShieldAlert}
-          title="Хандах эрх алга"
+          title="No access"
           description={description}
         />
       </div>

@@ -17,7 +17,7 @@ const loginSchema = z.object({
 export async function POST(request: Request): Promise<NextResponse<ApiResponse<unknown>>> {
   const parsed = loginSchema.safeParse(await readBody(request));
   if (!parsed.success) {
-    return json(false, "Хэрэглэгчийн нэр, нууц үгээ бүрэн оруулна уу.");
+    return json(false, "Enter both your username and password.");
   }
 
   try {
@@ -28,11 +28,11 @@ export async function POST(request: Request): Promise<NextResponse<ApiResponse<u
     });
 
     if (!response.data?.token) {
-      return json(false, "Серверээс токен ирсэнгүй.");
+      return json(false, "The server did not return a token.");
     }
 
     const session = await saveSession(response.data);
-    return json(true, response.responseMsg || "Амжилттай нэвтэрлээ", {
+    return json(true, response.responseMsg || "Signed in", {
       user: session.user,
       permissions: session.permissions,
     });
@@ -40,7 +40,7 @@ export async function POST(request: Request): Promise<NextResponse<ApiResponse<u
     const message =
       error instanceof ApiError
         ? error.responseMsg
-        : "Серверт холбогдож чадсангүй. Сүлжээгээ шалгана уу.";
+        : "Could not reach the server. Check your connection.";
     return json(false, message);
   }
 }
@@ -48,7 +48,7 @@ export async function POST(request: Request): Promise<NextResponse<ApiResponse<u
 /** Гарах — cookie-г цэвэрлэнэ. */
 export async function DELETE(): Promise<NextResponse<ApiResponse<unknown>>> {
   await clearSession();
-  return json(true, "Системээс гарлаа");
+  return json(true, "Signed out");
 }
 
 async function readBody(request: Request): Promise<unknown> {

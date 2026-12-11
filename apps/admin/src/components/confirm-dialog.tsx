@@ -12,8 +12,8 @@ export function ConfirmDialog({
   onConfirm,
   title,
   description,
-  confirmLabel = "Устгах",
-  cancelLabel = "Болих",
+  confirmLabel = "Delete",
+  cancelLabel = "Cancel",
   danger = true,
 }: {
   open: boolean;

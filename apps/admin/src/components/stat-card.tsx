@@ -16,7 +16,7 @@ export function StatCard({
     <div className="panel flex items-start justify-between gap-3 p-4">
       <div className="min-w-0 space-y-1">
         <p className="t-label truncate">{label}</p>
-        <p className="text-[1.375rem] font-semibold leading-7 tracking-tight text-ink tabular-nums">
+        <p className="font-display text-[1.375rem] font-extrabold leading-7 tracking-tight text-ink tabular-nums">
           {value}
         </p>
         {hint ? <p className="truncate text-xs text-muted-soft">{hint}</p> : null}

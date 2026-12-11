@@ -14,7 +14,7 @@ async function handler(
   const token = await getToken();
   if (!token) {
     return NextResponse.json(
-      { responseCode: false, responseMsg: "Нэвтрэх шаардлагатай.", data: null, count: 0 },
+      { responseCode: false, responseMsg: "Authentication required.", data: null, count: 0 },
       { status: 401 },
     );
   }
@@ -43,7 +43,7 @@ async function handler(
     return NextResponse.json(
       {
         responseCode: false,
-        responseMsg: "Серверт холбогдож чадсангүй. Сүлжээгээ шалгана уу.",
+        responseMsg: "Could not reach the server. Check your connection.",
         data: null,
         count: 0,
       },

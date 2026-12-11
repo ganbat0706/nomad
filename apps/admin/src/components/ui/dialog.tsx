@@ -110,7 +110,7 @@ export function Dialog({
           <button
             type="button"
             onClick={onClose}
-            aria-label="Хаах"
+            aria-label="Close"
             className="-mr-1 shrink-0 rounded-[var(--radius-control)] p-1 text-muted transition-colors hover:bg-canvas hover:text-ink"
           >
             <X className="size-4" aria-hidden />

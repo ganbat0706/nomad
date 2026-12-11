@@ -39,13 +39,13 @@ export function DataTablePagination({
     <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-line px-4 py-2.5">
       <p className="t-meta tabular-nums">
         {count === 0 ? (
-          "Мөр алга"
+          "No rows"
         ) : (
           <>
             <span className="font-medium text-ink-soft">
               {formatNumber(from)}–{formatNumber(to)}
             </span>{" "}
-            / нийт {formatNumber(count)}
+            of {formatNumber(count)}
           </>
         )}
       </p>
@@ -53,13 +53,13 @@ export function DataTablePagination({
       <div className="flex items-center gap-2">
         {onPageSizeChange ? (
           <label className="hidden items-center gap-1.5 t-meta sm:flex">
-            <span>Мөр</span>
+            <span>Rows</span>
             <Select
               className="h-8 w-[4.5rem] pl-2.5 pr-7 text-xs"
               value={pageSize}
               onChange={(event) => onPageSizeChange(Number(event.target.value))}
               disabled={disabled}
-              aria-label="Нэг хуудсанд харуулах мөрийн тоо"
+              aria-label="Rows per page"
             >
               {PAGE_SIZES.map((size) => (
                 <option key={size} value={size}>
@@ -83,7 +83,7 @@ export function DataTablePagination({
             variant="secondary"
             size="icon"
             type="button"
-            aria-label="Өмнөх хуудас"
+            aria-label="Previous page"
             disabled={disabled || current <= 1}
             onClick={() => onPageChange(current - 1)}
           >
@@ -93,7 +93,7 @@ export function DataTablePagination({
             variant="secondary"
             size="icon"
             type="button"
-            aria-label="Дараах хуудас"
+            aria-label="Next page"
             disabled={disabled || current >= pageCount}
             onClick={() => onPageChange(current + 1)}
           >

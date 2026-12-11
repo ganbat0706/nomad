@@ -30,7 +30,7 @@ export default async function DashboardPage() {
   let data: DashboardData = EMPTY_DASHBOARD;
   let error: string | null = canView
     ? null
-    : "Таньд хяналтын самбар харах эрх олгогдоогүй байна.";
+    : "You do not have permission to view the dashboard.";
 
   if (canView) {
     try {
@@ -46,35 +46,35 @@ export default async function DashboardPage() {
   return (
     <>
       <PageHeader
-        title={`Сайн байна уу, ${session.user.name}`}
-        description="Өнөөдрийн болон энэ сарын борлуулалт, захиалгын товч байдал."
+        title={`Welcome, ${session.user.name}`}
+        description="Today\u2019s and this month\u2019s sales and orders at a glance."
       />
 
       {error ? <DashboardAlert message={error} /> : null}
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard
-          label="Өнөөдрийн захиалга"
+          label="Orders today"
           value={formatNumber(data.today.orderCount)}
-          hint="Цуцлагдсанаас бусад"
+          hint="Excluding cancelled"
           icon={ShoppingCart}
         />
         <StatCard
-          label="Өнөөдрийн орлого"
+          label="Revenue today"
           value={formatPrice(data.today.totalAmount)}
-          hint="Өнөөдөр ирсэн захиалгын дүн"
+          hint="Total of orders placed today"
           icon={Wallet}
         />
         <StatCard
-          label="Энэ сарын захиалга"
+          label="Orders this month"
           value={formatNumber(data.month.orderCount)}
-          hint="Сарын эхнээс өнөөдрийг хүртэл"
+          hint="From the first of the month to today"
           icon={CalendarDays}
         />
         <StatCard
-          label="Энэ сарын орлого"
+          label="Revenue this month"
           value={formatPrice(data.month.totalAmount)}
-          hint="Сарын нийлбэр дүн"
+          hint="Month-to-date total"
           icon={TrendingUp}
         />
       </div>

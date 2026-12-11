@@ -131,11 +131,14 @@
   /* ----- Хэмжээний шатлал (5 шат) -------------------------------- */
 
   /* 1. Хуудасны гарчиг */
+  /* Хуудасны гарчиг — брэндийн цорын ганц display фонт админд */
   .t-title {
+    font-family: var(--font-display);
     font-size: 1.125rem;
     line-height: 1.5rem;
-    font-weight: 600;
-    letter-spacing: -0.012em;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: -0.004em;
   }
 
   /* 2. Хэсгийн гарчиг — картын толгой, модалын нэр */

@@ -17,15 +17,15 @@ export function DensityToggle({
   onChange: (density: Density) => void;
 }) {
   const options: { id: Density; label: string; icon: typeof Rows2 }[] = [
-    { id: "compact", label: "Нягт харагдац", icon: Rows3 },
-    { id: "comfortable", label: "Тав тухтай харагдац", icon: Rows2 },
+    { id: "compact", label: "Compact rows", icon: Rows3 },
+    { id: "comfortable", label: "Comfortable rows", icon: Rows2 },
   ];
 
   return (
     <div
       className="hidden items-center gap-0.5 rounded-[var(--radius-control)] border border-line p-0.5 sm:flex"
       role="group"
-      aria-label="Мөрийн нягт"
+      aria-label="Row density"
     >
       {options.map((option) => {
         const Icon = option.icon;

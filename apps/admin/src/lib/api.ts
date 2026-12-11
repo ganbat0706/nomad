@@ -74,21 +74,21 @@ export async function apiFetch<T>(
       cache: "no-store",
     });
   } catch {
-    throw new ApiError("Серверт холбогдож чадсангүй. Сүлжээгээ шалгана уу.", 0);
+    throw new ApiError("Could not reach the server. Check your connection.", 0);
   }
 
   if (response.status === 401) {
     await handleUnauthorized();
-    throw new ApiError("Нэвтрэх хугацаа дууссан байна. Дахин нэвтэрнэ үү.", 401);
+    throw new ApiError("Your session has expired. Please sign in again.", 401);
   }
 
   const payload = await readJson(response);
   if (!isApiResponse<T>(payload)) {
-    throw new ApiError("Серверээс буруу бүтэцтэй хариу ирлээ.", response.status);
+    throw new ApiError("The server returned an unexpected response.", response.status);
   }
   if (!payload.responseCode) {
     throw new ApiError(
-      payload.responseMsg || "Хүсэлт амжилтгүй боллоо.",
+      payload.responseMsg || "The request failed.",
       response.status,
     );
   }
@@ -161,7 +161,7 @@ export async function apiDelete(
 export function errorMessage(error: unknown): string {
   if (error instanceof ApiError) return error.responseMsg;
   if (error instanceof Error && error.message) return error.message;
-  return "Тодорхойгүй алдаа гарлаа.";
+  return "Something went wrong.";
 }
 
 async function readJson(response: Response): Promise<unknown> {

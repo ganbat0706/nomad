@@ -68,7 +68,7 @@ export function DataTableHead({
                       aria-hidden
                     />
                   )}
-                  <span className="sr-only">— эрэмбэлэх</span>
+                  <span className="sr-only">— sort</span>
                 </button>
               ) : (
                 <span className="t-label">{header.render}</span>

@@ -38,37 +38,37 @@ export const NAV_GROUPS: NavGroup[] = [
   {
     label: null,
     items: [
-      { href: "/", label: "Хяналтын самбар", icon: LayoutDashboard, permission: null },
+      { href: "/", label: "Dashboard", icon: LayoutDashboard, permission: null },
     ],
   },
   {
-    label: "Худалдаа",
+    label: "Commerce",
     items: [
-      { href: "/orders", label: "Захиалга", icon: ShoppingCart, permission: "order.list" },
-      { href: "/customers", label: "Хэрэглэгч", icon: Users, permission: "customer.list" },
+      { href: "/orders", label: "Orders", icon: ShoppingCart, permission: "order.list" },
+      { href: "/customers", label: "Customers", icon: Users, permission: "customer.list" },
     ],
   },
   {
-    label: "Каталог",
+    label: "Catalog",
     items: [
-      { href: "/products", label: "Бараа", icon: Package, permission: "product.list" },
-      { href: "/categories", label: "Ангилал", icon: FolderTree, permission: "category.list" },
-      { href: "/inventory", label: "Агуулах", icon: Warehouse, permission: "inventory.list" },
+      { href: "/products", label: "Products", icon: Package, permission: "product.list" },
+      { href: "/categories", label: "Categories", icon: FolderTree, permission: "category.list" },
+      { href: "/inventory", label: "Inventory", icon: Warehouse, permission: "inventory.list" },
     ],
   },
   {
-    label: "Маркетинг",
+    label: "Marketing",
     items: [
-      { href: "/coupons", label: "Хөнгөлөлт", icon: TicketPercent, permission: "coupon.list" },
-      { href: "/reviews", label: "Сэтгэгдэл", icon: MessageSquareText, permission: "review.list" },
+      { href: "/coupons", label: "Coupons", icon: TicketPercent, permission: "coupon.list" },
+      { href: "/reviews", label: "Reviews", icon: MessageSquareText, permission: "review.list" },
     ],
   },
   {
-    label: "Систем",
+    label: "System",
     items: [
-      { href: "/content", label: "Контент", icon: FileText, permission: "banner.list" },
-      { href: "/settings", label: "Тохиргоо", icon: Settings, permission: "setting.list" },
-      { href: "/staff", label: "Ажилтан", icon: UserCog, permission: "user.list" },
+      { href: "/content", label: "Content", icon: FileText, permission: "banner.list" },
+      { href: "/settings", label: "Settings", icon: Settings, permission: "setting.list" },
+      { href: "/staff", label: "Staff", icon: UserCog, permission: "user.list" },
     ],
   },
 ];
@@ -97,21 +97,21 @@ export function activeNavItem(pathname: string): NavItem | undefined {
   return matches.sort((a, b) => b.href.length - a.href.length)[0];
 }
 
-/** Зам доторх нэмэлт сегментийн монгол нэр (breadcrumb-ийн сүүлийн хэсэг). */
+/** Зам доторх нэмэлт сегментийн нэр (breadcrumb-ийн сүүлийн хэсэг). */
 const SEGMENT_LABELS: Record<string, string> = {
-  new: "Шинэ",
-  warehouses: "Агуулахууд",
+  new: "New",
+  warehouses: "Warehouses",
 };
 
 export type Crumb = { label: string; href?: string };
 
 /**
- * Замаас breadcrumb үүсгэнэ: `/products/new` → Нүүр / Бараа / Шинэ.
- * ID сегментийг «Дэлгэрэнгүй» гэж нэрлэнэ — нэр нь зөвхөн хуудасны
+ * Замаас breadcrumb үүсгэнэ: `/products/new` → Home / Products / New.
+ * ID сегментийг "Details" гэж нэрлэнэ — нэр нь зөвхөн хуудасны
  * өгөгдлөөс мэдэгддэг тул энд таамаглахгүй.
  */
 export function buildCrumbs(pathname: string): Crumb[] {
-  const crumbs: Crumb[] = [{ label: "Нүүр", href: "/" }];
+  const crumbs: Crumb[] = [{ label: "Home", href: "/" }];
   if (pathname === "/") return crumbs;
 
   const active = activeNavItem(pathname);
@@ -122,7 +122,7 @@ export function buildCrumbs(pathname: string): Crumb[] {
   const base = active && active.href !== "/" ? active.href : "";
   const rest = pathname.slice(base.length).split("/").filter(Boolean);
   for (const segment of rest) {
-    crumbs.push({ label: SEGMENT_LABELS[segment] ?? "Дэлгэрэнгүй" });
+    crumbs.push({ label: SEGMENT_LABELS[segment] ?? "Details" });
   }
 
   // Сүүлийн мөчир нь одоогийн хуудас тул холбоосгүй байна.
