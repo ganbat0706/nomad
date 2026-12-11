@@ -76,6 +76,8 @@ func seedReviews(
 		return nil
 	}
 
+	now := time.Now()
+
 	for index := 0; index < demoReviewCount; index++ {
 		variant := variants[(index*17)%len(variants)]
 		customer := customers[index%len(customers)]
@@ -98,6 +100,9 @@ func seedReviews(
 			Rating:     rating,
 			AuthorName: customer.Name,
 			Status:     status,
+			// Бүгд нэг хормын огноотой бол жагсаалт зохиомол харагдана —
+			// сүүлийн 90 хоногт тарааж, эрэмбэ утгатай болгоно.
+			CreatedAt: now.AddDate(0, 0, -(index * 90 / demoReviewCount)),
 		}).FirstOrCreate(&review).Error; err != nil {
 			return fmt.Errorf("сэтгэгдэл %d: %w", index, err)
 		}

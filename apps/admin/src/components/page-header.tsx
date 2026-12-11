@@ -10,6 +10,7 @@ import { cn } from "@/lib/cn";
  */
 export function PageHeader({
   title,
+  count,
   description,
   actions,
   tabs,
@@ -17,6 +18,8 @@ export function PageHeader({
   className,
 }: {
   title: string;
+  /** Гарчгийн хажуугийн нийт тоо — "хэр том жагсаалт вэ" гэдгийг нэг харахад */
+  count?: number;
   description?: string;
   actions?: ReactNode;
   /** Гарчгийн доорх табын мөр — доод хүрээтэй нэг мөр болж наалдана. */
@@ -26,10 +29,17 @@ export function PageHeader({
   className?: string;
 }) {
   return (
-    <div className={cn("mb-5", className)}>
+    <div className={cn("mb-4", className)}>
       <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
         <div className="min-w-0 space-y-0.5">
-          <h1 className="t-title truncate text-ink">{title}</h1>
+          <h1 className="t-title flex items-baseline gap-2 text-ink">
+            <span className="truncate">{title}</span>
+            {count !== undefined ? (
+              <span className="font-sans text-sm font-medium tabular-nums text-muted-soft">
+                {new Intl.NumberFormat("en-US").format(count)}
+              </span>
+            ) : null}
+          </h1>
           {description ? (
             <p className="max-w-2xl leading-relaxed text-muted">{description}</p>
           ) : null}

@@ -34,7 +34,7 @@ export function reviewColumns({
       id: "product",
       header: "Product",
       cell: ({ row }) => (
-        <span className="block max-w-48 truncate font-medium text-ink">
+        <span className="block max-w-[16rem] truncate font-medium text-ink">
           {productDisplayName(
             productNames.get(row.original.productId),
             row.original.product?.slug,
@@ -46,7 +46,7 @@ export function reviewColumns({
       id: "author",
       header: "Customer",
       cell: ({ row }) => (
-        <span className="block max-w-40 truncate text-ink-soft">
+        <span className="block max-w-[12rem] truncate text-ink-soft">
           {row.original.customer?.name || row.original.authorName || "Guest"}
         </span>
       ),
@@ -59,8 +59,15 @@ export function reviewColumns({
     {
       id: "body",
       header: "Review",
+      // Тоймыг таслахаас өөр аргагүй — гэхдээ hover дээр бүтнээр нь үзүүлнэ,
+      // эс бөгөөс ажилтан мөр бүрийг нээж уншихаас өөр сонголтгүй болно.
       cell: ({ row }) => (
-        <span className="block max-w-xs truncate text-ink-soft">{excerpt(row.original.body)}</span>
+        <span
+          title={row.original.body}
+          className="block max-w-[44rem] truncate text-ink-soft"
+        >
+          {excerpt(row.original.body)}
+        </span>
       ),
     },
     {

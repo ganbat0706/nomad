@@ -114,6 +114,7 @@ export function CouponView({
     <>
       <PageHeader
         title="Coupons"
+        count={count || undefined}
         description="Discount codes shoppers can use at checkout."
         actions={
           canCreate ? (

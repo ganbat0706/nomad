@@ -163,6 +163,7 @@ export function WarehouseView({
     <>
       <PageHeader
         title="Warehouses"
+        count={count || undefined}
         description="Locations where stock is held. The storefront sells from the default warehouse."
         actions={
           canCreate ? (

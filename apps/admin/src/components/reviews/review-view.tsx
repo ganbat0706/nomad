@@ -86,6 +86,7 @@ export function ReviewView({
     <>
       <PageHeader
         title="Reviews"
+        count={count || undefined}
         description="Moderate shopper reviews and decide whether they appear in the store."
         actions={
           pendingCount > 0 ? (

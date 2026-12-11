@@ -1,0 +1,39 @@
+# Локал хөгжүүлэлтийн орчин. Нууц утгыг .env-ээс уншина — энд бичихгүй.
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: ${PSQL_USER:-postgres}
+      POSTGRES_PASSWORD: ${PSQL_PASS:-postgres}
+      POSTGRES_DB: ${PSQL_DBNAME:-nomad}
+    ports:
+      - "5433:5432"
+    volumes:
+      - nomad_db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${PSQL_USER:-postgres}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  admin:
+    build:
+      context: .
+      dockerfile: DockerfileAdmin
+    env_file: .env
+    environment:
+      PSQL_HOST: db
+      PSQL_PORT: 5432
+      PORT: ":9801"
+    ports:
+      - "9801:9801"
+    depends_on:
+      db:
+        condition: service_healthy
+    # RS256 түлхүүрийг image дотор биш, volume-оор өгнө.
+    volumes:
+      - ./private.key:/workspace/private.key:ro
+      - ./public.key:/workspace/public.key:ro
+
+volumes:
+  nomad_db:

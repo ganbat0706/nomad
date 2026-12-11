@@ -172,6 +172,7 @@ export function CategoriesView({
     <>
       <PageHeader
         title="Categories"
+        count={page.count || undefined}
         description="The category tree of the store catalog, with Mongolian and English names."
         actions={
           canCreate ? (
